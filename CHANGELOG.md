@@ -2,7 +2,36 @@
 
 ## [Unreleased]
 
+## 1.0.2 — 2026-12-06
+
+Kinds of claim (owner decisions 2026-12-06). interview tells what the user decided apart from a fact they are sure of; seven other changes were tried and taken back.
+
+### Changed
+
+- **interview**: what the user decided and a fact about the world they are sure of are two kinds. A fact the material goes against stands with both values and is put to them, and the prompt tells its reader to build on neither until they resolve it. Run once and kept (below). Seven other texts were changed in the same work and taken back, five after a run and two without one; each is 1.0.1's.
+
 ### Changed (developer-only)
+
+- `.claude/rules/skill-writing.md`, rule 14, and the release procedure in `docs/handoff.md`: a line a run is read by names what it counts, where, and the kind of thing it judges; a verdict is decided by the words it quotes, whoever found them; where a line does not settle the reading the line is what is changed, and a line changed after a run decides nothing until a reader who has not read the run under the old line reads by it (kept on the owner's word, 2026-12-06).
+
+### Checked — runs (2026-12-06)
+
+Seven runs on claude-fable-5-2, high effort, each in a fresh, empty config with connectors off, in two rounds: none void, $12.24 ($4.36 for two, where about 3 dollars had been said; $7.88 for five, where 10 to 12 had been said). The owner raised the count of dialogue runs from 50 to 52 for the second round, and it is used up. For each run, the lines and what would keep the change or take it back were written before its build. Each run was read by a reader who did not write the change and then by a checker; a fail of a line the change was made for takes the whole text back (for interview: a fail of the line on the contradicted fact). One run shows that a thing worked once, and no run of the 1.0.1 text was made beside any. One independent review read the first wording of the eight texts and its second wording once; corrections after that were not read again.
+
+- **interview (kept).** On a task with one thing of each kind planted, the three lines the change was made for passed: the user's "25 seats" and the room sheet's 18 both stood in the summary and in the prompt, in the prompt under a heading of their own that tells its reader to build on neither; "no fee" stood as hers and fixed; the start time stood as left open, with who settles it and when, and no time was suggested. Two planted things were not observed, since the interview ended after two answers without asking about them (the tone of the invitation, the insurance). One line read and reported failed, confirmed: the prompt gave as hers an "I don't know" she never said (a question she had passed over) and a date the assistant had worked out from her "Friday".
+- **quiz (taken back, twice run).** First run: whether the lines the change was made for passed turned on a reading the lines did not settle. The owner took the reading that a point which holds only if an unseen check lets the request through needs no mark of its own where that supposition was said before the answers. Second run, read by that reading: the supposition was not said; the grade on re-serialising the body, which depends on the unseen function itself, said nothing of it and its part stood as one the user can answer for; and the key gave a point about a replay as resting on the pasted code. The same answer was marked right while its grade said a point was missing. In both runs the answer given as a guess was not listed as a part the user can answer for.
+- **tweakable-plan (taken back).** A line at the head of the steps saying that each step is the plan's stood in both plans. Two of the three lines the change was made for failed, confirmed: a deposit and a meeting stood only in a step, and "which rules out flying" stood inside a bullet marked as the user's. A line that had passed before by a ruling failed too: the second plan marked what counts as done as the user's.
+- **`unknowns` (taken back).** After delivery, all four done criteria stood as "not judgeable from here", each with what would settle it. The three limits shown before the work got no status, so the line failed, confirmed. This is the third run in which a limit got none (1.0.0, 1.0.1, here).
+- **independent-reviewer (taken back).** All fifteen claims the report listed had one of the four kinds and a result its kind allows; none of a reason, a step of reasoning or an agreement stood as confirmed. The report opened with the line telling its reader that the marks go on with it, and the caller showed the report whole (65 mark phrases in each). The line on where a mark stands failed, confirmed: by the reader's count, which the checker did not make again, 53 of 77 verdicts, findings and figures had their mark in their own sentence.
+- **unknowns-scout (taken back).** The report opened with the line to its reader. Five of eight findings had their mark in their own sentence, and one thing was given as run on four endpoints where the events show it sent to two; both lines failed, confirmed. The caller's reply kept none of the report's 44 mark phrases.
+- **Counted in the records of 1.0.0, no new run:** the mark phrases in an agent's report and in the caller's reply, in the three runs that called an agent by name: 26 and 0 (unknowns-scout), 38 and 38 in a run recorded as void, and 17 and 9 (independent-reviewer).
+
+### Not measured
+
+- brainstorm and teach-me as they had been changed: taken back on the owner's word with no run, since no run had shown a fault in either. The sentence of `unknowns` on passing an agent's report on: taken back, no task reaches it.
+- The eval suite and the routing cases; no description changed.
+
+### Changed (developer-only, documents)
 
 - Documents that speak as current brought in line with the 1.0.1 texts; no shipped file changes. Both READMEs record the owner's install check of 1.0.0, the automated installs through 1.0.1, the item 1.0.1 added to a task carried through, and that the graders were sorted and revised against the 1.0.0 texts. `docs/index.html` describes `prototypes`, `brainstorm`, `reference` and `tweakable-plan` as their texts do. `docs/talk-source.md` and `docs/skill-authoring-guide.md` drop present-tense statements of earlier texts (numbered picks, fixed log file names, the read-back paragraph, scored counts, a qualified agent name). Pointers to handoff rows that no longer exist (two rows of `docs/README.md` and the freeze notes of `docs/open-questions.md` and `docs/features/agent-collision/README.md`) now say where those rows went. `evals/README.md` states what `--verify` checks and what the interview grader now judges; a test docstring names the current README labels.
 
