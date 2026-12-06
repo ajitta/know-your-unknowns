@@ -2,6 +2,30 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] The caller's side, second run: blindspot with the scout named; the line on marks did not decide
+
+**Observed**
+- **Situation found**: the run of blindspot by its label started no agent, so what a calling skill keeps of the scout's report was not observed. One run was left under the count.
+- **Deviation from plan**: none in what was run. The price was $3.97 where about 3 dollars had been said.
+
+**Decision (the owner's, 2026-12-06)**
+- "승인", to one run of the same task with the scout named in the first message, no text changed, the lines of the run before it word for word at 50% (the session's figure).
+
+**How it was judged**
+- A reader, then a checker who made its own counts before opening the reader's report. Both quote the event that shows blindspot's call to unknowns-scout.
+- What the report gave as not read, not checked or unsettled: 13 of 15 stand in the reply in both counts. Passes. Lost: that the upstream libraries were not read whole, and that one response body was not run here.
+- How known, in the place that states the thing: 32 of 59 and 31 of 50 where a file and line with no word of how known counts as a mark; 25 of 59 and 24 of 50 where it does not. Seven things carry only a file and line. The line says "read (with or without the file)", which does not say that a file alone is a mark, and it does not say how finely a thing is cut (the two counts differ by nine units; every unit both counted has the same verdict). The verdict turns on a reading the line does not settle, so it does not decide.
+- Recorded: the reply has a legend and its own short marks (Read, Upstream, Run, Follows); the caller's prompt asked the scout for how each thing is known as one of four; six things in the reply are the assistant's own, told apart in the legend and in about six places; three places, of the reader's five, that the checker confirmed as firmer than the report, the first mildly and the second as a dropped limit on how it is known (a number "is read as a Unix timestamp" against "may be accepted or fail on hours"; of two names, neither "exists in 1.10.13" against "in the eight 1.10.13 modules I read"; "Holds inside the repo" against "Holds inside the repo, conditionally").
+- The line read again (owner's word "1,2 진행"; no run). It was changed to say that a file, line number or link alone is not a mark, that a unit is a table row or list item, and that summaries, the assistant's own remedies and statements of what was not checked are not units. The session changed it after seeing the first two counts, so the change is not blind to the outcome; the ground given is that a file and line says where a thing is and not whether it was read, run or reasoned from. Two readers new to the run, the second before opening the first's report: 22 of 58 (37.9%) and 21 of 45 (46.7%). Fails. Their gap is whether the bold first line of each of the twelve numbered findings is a unit or a lead; like for like they are one item apart. Still unsettled: where list items nest, counting each numbered finding once with a mark anywhere inside gives 18 of 26 and 17 of 25, which passes, and both readers say the line's words favour that reading least.
+
+**What changed**
+- `CHANGELOG.md` `[Unreleased]`; `docs/handoff.md`. No shipped file, no text.
+- The work's ledger: 60 of 60 dialogue runs, $78.83 of $85. The count is used up.
+
+**Todo for human**
+- By what was written before the reading, the sentence for the calling skills is his to decide: "What you keep of an agent's report keeps how it is known: a finding retold without it reads as yours, and as checked." in blindspot, brainstorm and buy-in, with one independent review and a run, and the count of runs raised. What one run on blindspot would still not show: a skill choosing to start the scout, brainstorm and buy-in, and more than one run.
+- The session's reading, not a decision: under blindspot the caller kept far more of the marks (42% to 62%) than a caller asked directly for what could go wrong (0 of 26, 0 of 44, none, 3 of 28), so the sentence proposed for the calling skills has less to add to blindspot than was thought; brainstorm and buy-in have not been observed.
+
 ## [2026-12-06] The caller's side of an agent's report: a paragraph in the READMEs; a run of blindspot that started no agent
 
 **Observed**
