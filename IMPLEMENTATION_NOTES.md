@@ -2,6 +2,26 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] The caller's side of an agent's report: a paragraph in the READMEs; a run of blindspot that started no agent
+
+**Observed**
+- **Situation found**: three wordings in the agents did not bring the mark of how a thing is known into 70% of a report's sentences, and the scout's caller dropped the marks in every run. Those runs all called the agent by name, where no skill text is loaded; no run had a skill start an agent. `unknowns` has a sentence on passing a report on; blindspot, brainstorm and buy-in start an agent and have none.
+- **Deviation from plan**: none in what was run. The owner asked for the pass line to be lowered and named no figure; the session set 50% and said so.
+
+**Decision (the owner's, 2026-12-06)**
+- "권고대로 하고 합결 줄을 낮추자": the READMEs say that what the user reads is a retelling and that asking to be shown the report is what has brought it back whole; one run of blindspot where it can start the scout, on the released text, before any sentence is written for the calling skills.
+
+**How it was judged**
+- Lines written before the build in the work folder: first, that the events show the skill starting the scout; then the share of what the reply keeps from the scout's report that carries how it is known, and of what the scout left unchecked that the reply names, each counted apart by two.
+- The run started no agent: blindspot read the repository itself (thirteen files) in one reply. Not observed, as the line said beforehand, and not run again. The session had named this risk with the recommendation. Likely why, and not checked: the repository is small enough to read in full, and the texts give the scout "more sources than this conversation can hold read in full".
+
+**What changed**
+- Both READMEs; `CHANGELOG.md` `[Unreleased]`; `docs/handoff.md`. No shipped file.
+- The work's ledger: 59 of 60 dialogue runs, $74.86 of $85.
+
+**Todo for human**
+- The question is still open. What would observe it: the same task with a first message that asks for the blind spot pass and names the scout for the reading, so that blindspot is loaded and an agent runs (about 3 dollars; one run is left under the count), or a repository too large to read in one conversation.
+
 ## [2026-12-06] After 1.0.3: the release checked; the scout's marks moved out of the finding's list, run, and taken back
 
 **Observed**

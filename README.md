@@ -404,6 +404,8 @@ Agents are specialists that run in a separate context. Name them in natural lang
 
 The named agents run in Claude Code and, according to Anthropic's documentation, in Cowork (see What works where). Both declare no tool list, so they inherit every tool your session allows, and their prompts carry no read-only rules. If you want them confined, use your own permission settings or sandbox.
 
+What you read is your assistant's retelling of the agent's report, not the report itself. If you want each finding with how it is known (read, run, inferred, not checked), ask to be shown the report as it came back. In the runs made for 1.0.0 to 1.0.3, a request to show the reviewer's report brought it back whole in four runs of five, and a request to the scout for what could go wrong brought back a summary with nearly all of those marks gone in four runs of four. The two requests went to different agents on different tasks, so the wording of the request is the likely cause and not a measured one.
+
 **unknowns-scout** (the search):
 ```
 Use the unknowns-scout agent — investigate what I'm missing in the funding call and our draft
