@@ -25,8 +25,6 @@ What a term changes shows in a contrast: the same thing at two settings of it, w
 
 Recognising is cheaper than producing. So what transfers best is how to judge: what a good result looks like and what a bad one looks like or does, said in the terms taught, in a form the user can hold against a result without you. The same holds for choosing: a whole combination they can recognise is easier to pick than its settings one by one.
 
-What counts as good in a field is in part settled practice and in part what its practitioners still argue over, and said in one voice the second reads as the first.
-
 A precise term can make a wrong premise sound right, and a source named from memory reads as one that was opened. What is stable in a field (what a term means) differs from what an outside party sets (a standards body, a vendor, a regulator, a licensor): a figure, a limit or a rule of theirs changes without notice to you. Given from memory, it is general knowledge until it has been verified, and it reads as verified unless it is marked, also after the user has chosen an option that contains it.
 
 A term of the field put in place of the user's own words is your reading of what they meant. A user who has just met the term cannot tell that it is the wrong one unless they see which words of theirs it stands for.
@@ -41,7 +39,7 @@ The shape of the field as far as this task needs it: what is settled before what
 
 The terms the task turns on, those the user named and those they did not, each with what choosing it one way or another changes for the thing made or for the people it is for. A term whose usage you are not sure of is marked as that.
 
-A way to judge that the user can apply themselves, in the terms taught: to what they asked about, where they asked something, and to a result of the work (what a good one looks like, what a bad one looks like or does). Where the field's practitioners do not agree on what is good, the way to judge says whose it is (one school's among others, or your own view) and is not given as the field's common practice.
+A way to judge that the user can apply themselves, in the terms taught: to what they asked about, where they asked something, and to a result of the work (what a good one looks like, what a bad one looks like or does).
 
 How each fact is known. What was read here stands with where it can be opened. What is given from memory stands as general knowledge; within it, each figure, limit and rule that an outside party sets is marked as not verified, to verify before anything is fixed on it, with who sets it or where its current value stands, named as not opened; where you can name no such place, that is said and none is supplied. One mark may cover a group of the same kind. Nothing stands as read or looked up that was not.
 
