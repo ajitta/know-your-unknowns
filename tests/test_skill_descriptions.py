@@ -121,7 +121,8 @@ class SkillZipBuildTest(unittest.TestCase):
                     body = zf.read("%s/SKILL.md" % archive.stem).decode("utf-8")
                 self.assertNotIn(
                     "/references/", body,
-                    "%s points at a references/ folder; a skill ships only SKILL.md and agents/openai.yaml"
+                    "%s points at a references/ folder, and no skill has a reference file yet; "
+                    "add the file and change this test with it (docs/skill-authoring-guide.md)"
                     % archive.name,
                 )
                 self.assertNotIn("$ARGUMENTS", body)

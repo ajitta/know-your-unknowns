@@ -17,7 +17,7 @@ python3 scripts/build-skill-zips.py
 
 ## Layout and editing rules
 
-- Source skills live in skills/. Each SKILL.md is self-contained: there are no shared reference files. Deliverables are Markdown in the conversation, except the files a skill names (the deviation log, the quiz key, a runnable prototype or full-length draft).
+- Source skills live in skills/. Each skill folder is self-contained: nothing is shared between skills. At 1.0.1 no skill has a reference file; adding one is a decision (docs/skill-authoring-guide.md) made together with the tests that hold the current file set. Deliverables are Markdown in the conversation, except the files a skill names (the deviation log, the quiz key, a runnable prototype or full-length draft).
 - Claude Code agent sources live in claude-code/agents/. The plugin ships no hooks or executable code. Only Markdown, YAML, JSON, SVG, LICENSE, and NOTICE files are allowed, plus one PNG: `.claude-plugin/icon.png`, the Claude listing icon. SVG assets are for the OpenAI listing.
 - plugin-manifest.json is the source manifest. packaging/ contains the shipped README, the Claude listing icon (icon.png), and OpenAI interface fields and SVG assets.
 - plugins/unknowns/, releases/know-your-unknowns.zip, releases/know-your-unknowns-openai.zip, and plugin-release.json are generated and committed. Edit sources and run tools/package.py; never edit generated output by hand.

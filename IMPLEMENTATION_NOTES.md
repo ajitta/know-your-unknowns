@@ -36,11 +36,29 @@
 - The work's ledger: 52 of 52 dialogue runs, $62.62 of $75. This work: 7 runs, $12.24.
 
 **Todo for human**
-- interview is the one shipped change. Merging it needs the version bump (1.0.2) and his word.
+- interview is the one shipped change. He took the recommendation to merge it ("1. 권고대로", 2026-12-06): version 1.0.2, by pull request. No tag was asked for or made.
 - Whether any of the three things that held and went back with their texts is worth a change of its own, each with a run: the reviewer's four kinds of claim, the fourth status of `unknowns` (with a line that covers limits), the head line over tweakable-plan's steps. Any run needs the count raised again.
 - interview: the prompt gave as hers two things she had not said. An open row, for its next change.
 - quiz: marking an answer right while saying a point is missing, seen in three of the six runs of this task since 1.0.0 (one of three on 1.0.0, none on 1.0.1's try, both here). An open row.
 - The reviewer's two questions stay as answered in the recommendation he took: no passing-on wording in blindspot, brainstorm or buy-in until a run shows a caller of theirs dropping marks; a fact the user stated and nobody checked should keep a mark in what `unknowns` hands over, and no sentence is written for it yet. The interview run did not reach a hand-over to another skill.
+## [2026-12-06] Reference files and scripts looked at again; the wording of the guards corrected
+
+**Observed**
+- **Situation found**: the owner asked whether the skills should gain `scripts/*.py` and `references/` folders, and pointed out that "self-contained: there are no shared reference files" forbids shared files, not reference files. The guards written in 0.11.0 (`bf45ca5`), when the shared reference files were removed, hold every skill folder to `SKILL.md` and `agents/openai.yaml` and keep `/references/` out of the bodies, and their comment and message said so as a principle. `tools/package.py` already validates a skill's own `references/` paths and tells whoever passes 500 lines to decide on a reference file and update the tests.
+- **Deviation from plan**: none.
+
+**Decision (the owner's, 2026-12-06)**
+- The wording is corrected in five places; the assertions stay, since with no reference file in any skill a loosened guard would allow a path nothing exercises (the single-skill zips, the OpenAI zip, the path validation). The guard is changed in the change that adds the first reference file.
+
+**How it was judged**
+- By reading, with no paid run. The 1.0.1 bodies (47 to 82 lines) hold almost no prose a script would replace, and a body that has to work where nothing can be run keeps its text whether or not a script exists. The parts read only on some runs are three agent hand-off paragraphs (159, 186 and 309 words) and the two sections of `unknowns` that serve a task carried through; none was moved.
+- One free test: a prototype that lists values the plan chose where they stand again without a mark, run on the recorded 1.0.1 tweakable-plan output against the five places its second reader named. The rule fixed before the run found one of five, with most of its flags noise, and failed the line set beforehand (half of the five, half of the flags true). A rule added after reading the key found two more. Nothing of it is in the repository.
+
+**What changed**
+- `AGENTS.md`, the comment in `tests/test_portability.py`, the message in `tests/test_skill_descriptions.py` and rule 13 of `.claude/rules/skill-writing.md` say that no skill has a reference file as the state at 1.0.1 and name what changes with the first one. No shipped file, no assertion and no version changed.
+
+**Todo for human**
+- None. "The plugin ships no executable code" stands: no script candidate was found worth adding.
 
 ## [2026-12-03] 1.0.1: the open handoff rows after 1.0.0; one change kept, two taken back
 

@@ -2,9 +2,13 @@
 
 ## [Unreleased]
 
-### Changed (on a work branch; not released)
+## 1.0.2 — 2026-12-06
 
-- **interview**: what the user decided and a fact about the world they are sure of are two kinds. A fact the material goes against stands with both values and is put to them, and the prompt tells its reader to build on neither until they resolve it. Run once and kept (below). Seven other texts were changed in the same work and taken back: five after a run, two without one.
+Kinds of claim (owner decisions 2026-12-06). interview tells what the user decided apart from a fact they are sure of; seven other changes were tried and taken back.
+
+### Changed
+
+- **interview**: what the user decided and a fact about the world they are sure of are two kinds. A fact the material goes against stands with both values and is put to them, and the prompt tells its reader to build on neither until they resolve it. Run once and kept (below). Seven other texts were changed in the same work and taken back, five after a run and two without one; each is 1.0.1's.
 
 ### Changed (developer-only)
 

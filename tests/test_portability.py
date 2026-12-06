@@ -35,7 +35,9 @@ class PortabilityTest(unittest.TestCase):
                 self.assertIsNone(forbidden.search(path.read_text(encoding="utf-8")), path)
 
     def test_skills_are_self_contained(self):
-        # Each skill loads alone on every surface, so it ships only its body and interface.
+        # The state at 1.0.1, not a principle: nothing is shared between skills and no skill has
+        # a reference file, so each folder holds its body and interface. A skill that gains a
+        # reference file changes this set with it (docs/skill-authoring-guide.md).
         for folder in (PLUGIN / "skills").iterdir():
             files = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
             self.assertEqual(files, {"SKILL.md", "agents/openai.yaml"}, folder.name)
