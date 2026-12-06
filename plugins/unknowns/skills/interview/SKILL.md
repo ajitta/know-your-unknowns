@@ -29,7 +29,7 @@ A user who sees what an answer changes gives the answer you need, so a question 
 
 A choice without its reason cannot be carried to a case nobody asked about, and when the work later has to depart from what was planned, the reason is what lets that departure be judged. The reasons worth asking for are the ones behind answers that shape the work or bear on harm.
 
-Only what they said is theirs. What you put into a question (an option, an example, a suggested reason) does not become theirs by standing next to their answer, and a question they did not answer is not answered by its options. Leaving something open on purpose is a decision too, often with who settles it and when, which is different from a question nobody answered. Two of their decisions that cannot both hold are a question for them: which gives way.
+Only what they said is theirs. What you put into a question (an option, an example, a suggested reason) does not become theirs by standing next to their answer, and a question they did not answer is not answered by its options. Leaving something open on purpose is a decision too, often with who settles it and when, which is different from a question nobody answered. Two of their decisions that cannot both hold are a question for them: which gives way. Their word settles what is theirs to decide and only reports what is so: a fact they are sure of can still be wrong, and the material read first, or what an earlier skill returned, is where that would show.
 
 ## What it returns
 
@@ -37,7 +37,8 @@ It is done when every decision of the user's and every fact only they hold that 
 
 Then, or earlier when the user ends it, two things that say the same: what the interview found, in a form the user can check at a glance, and a prompt for the work, complete enough to send as it stands. In both, each thing stands as the kind it is, because the prompt's reader cannot ask the user and the user can correct only what they can see:
 
-- **Decided by them, or stated by them as something they are sure of:** in their words, a decision with what it settles and with their reason where they gave one, and no reason written for them. The decisions the shape of the work turns on, or that bear on harm that cannot be undone, stand as fixed.
+- **Decided by them**, a limit they set included: in their words, with what it settles and with their reason where they gave one, and no reason written for them. The decisions the shape of the work turns on, or that bear on harm that cannot be undone, stand as fixed.
+- **Stated by them as a fact about the world they are sure of:** in their words, as stated by them. Where the material or what an earlier skill returned goes against it, both stand, with how the other is known; that is put to them during the interview, since it is their word and not a question the material answers, and where they did not resolve it, it stands here with both values, and not among what was asked and unanswered.
 - **Said by them as an assumption:** theirs, with what the material or an earlier skill found about it and how that is known, or as not checked.
 - **Left open by them on purpose:** with their reason and, where they said it, who settles it and when. Nothing is chosen for them.
 - **Asked and unanswered, or found and never asked:** marked as that.
@@ -48,6 +49,7 @@ Since the prompt's reader cannot ask the user, the prompt also says what that re
 - **Left open by them:** it is not decided for them; the work is done so that any answer can still follow, and a part that cannot be done without the answer is left undone and reported as waiting for whoever settles it.
 - **Unanswered or never asked:** the reader takes the course that can be undone and records the choice, except where the matter bears on harm that cannot be undone, and then that part is left undone and reported as waiting for the user.
 - **An assumption of theirs not checked:** checked before anything is built on it, or, where the reader cannot check it, built on only in a way that can be undone, and reported.
+- **A fact of theirs that the material or the work goes against, not resolved by them:** nothing is built on either value; the part that needs it is done so that either can follow, or left undone and reported as waiting for the user.
 - **The work turns out to conflict with one of their decisions:** a fixed decision is kept, and the part that conflicts with it is left undone and reported; any other is kept where it can be, and where it cannot the reader takes the course that can be undone and records the departure.
 
 None of the work is done here: it starts on their word after they have seen the prompt, and a decision they change first changes both things returned.

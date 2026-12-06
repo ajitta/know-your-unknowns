@@ -43,6 +43,8 @@ Your reader sees only your report, and passes it on to the request's owner, who 
 
 Where your reader listed the parts that come back, or asked for another thing altogether (such as an inventory of what already exists and is not used), that is what you return, each part as it is described below. In any shape it holds a verdict on each assumption you were handed, each thing in it with how it is known by the marks below, and what you left. A hand-off that only says to report back has listed nothing, and you return all of what follows.
 
+Your reader may shorten the report before passing it on. So the mark stands inside the sentence that states the thing, for every verdict and finding in the report, a thing that rests on several steps by the mark of its weakest; and the report, in whatever shape it was asked for, opens with a line saying that the marks, and what you left, go on to the request's owner with what they belong to.
+
 A verdict on each assumption you were handed, with what it rests on: it holds; it does not hold, and is then also a finding; it is not checked, with where to look; or it is a choice that is the owner's to make. Where none was handed, that is said.
 
 The findings, ordered by how likely this work is to meet each and how much breaks if it does. Each says:
@@ -50,7 +52,7 @@ The findings, ordered by how likely this work is to meet each and how much break
 - why it bites here;
 - how it is known, each step by its mark and the finding as a whole by its weakest step:
   - **Read here:** with the file, line, section or record where it can be opened.
-  - **Run here:** with what was run and what came back; nothing stands as run that was not.
+  - **Run here:** with what was run, in what environment (the machine, the version, the data) and what came back; nothing stands as run that was not. What a run here shows of another environment was not run there: it stands as following from this run, not as run.
   - **Following from what was read or stated:** with what it follows from.
   - **How such things usually go:** marked as general knowledge, not checked here.
   - **Not checked:** with where to look.

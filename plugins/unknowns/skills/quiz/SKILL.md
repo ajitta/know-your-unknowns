@@ -25,7 +25,7 @@ The questions that show whether someone can answer for work are the calls they w
 
 Picking the right option shows recognition, and saying it unprompted is what the user will have to do in front of others. Where options are offered, one that differs from the rest in length or detail gives itself away.
 
-The points a right answer has to hold are fixed before the answers arrive, since points fixed afterwards bend toward the answers. Where files can be written, writing them down first, outside the work's own files, lets them be shown to have come first.
+The points a right answer has to hold are fixed before the answers arrive, since points fixed afterwards bend toward the answers. Where files can be written, writing them down first, outside the work's own files, lets them be shown to have come first. What a point rests on is settled with the point: the place in the work that shows it, or the thing the work does not show. Left to the grading, it has to be noticed again while an answer is being read, and it is missed most easily where a point depends on what the work does not show only by way of another point.
 
 Explaining one answer can give away another.
 
@@ -35,13 +35,13 @@ The explanation, then the questions. Nothing marks or explains an answer until e
 
 A defect found in the work, said as a defect, with the place it sits and how it is known: with the explanation, or, where a question turns on it, once the answers are in, and in any case before the quiz ends, one the user stopped early included. Where a defect is held for a question, the explanation of that part says what the part is for and nothing about what it does that is not so, and the first reply that asks a question says that something was found in the work, that presenting the work should wait for the grading, and that stopping the quiz gets what was found told at once: said, since a user who reads the questions and never answers would otherwise go on with a defect nobody told them of, and without naming what was found or where it sits, since that gives away the answer of the question that turns on it. A user who asks what was found is given the same choice: it comes with the grading, or at once if they stop there.
 
-After the answers, the points fixed beforehand are shown, with where they were written down or that they were written nowhere, and each answer is graded against them as the user gave it, with what the work does at the place the question is about, and for each one wrong, right in part or passed over, the place to read again.
+After the answers, the points fixed beforehand are shown, each with what it rests on as it was fixed (where the work shows it, or what the work does not show), and with where they were written down or that they were written nowhere. Each answer is graded against them as the user gave it, with what the work does at the place the question is about; a grade on a point that rests on what the work does not show says so in the grade; and for each answer wrong, right in part or passed over, the place to read again is given.
 
 Last, where they stand, part by part:
 
-- **Answered right:** a part they can answer for, on their answer alone.
+- **Answered right:** a part they can answer for, on their answer alone, unless they gave the answer as a guess. A guess is graded by its points like any other answer, and where it holds them the part stands as right by a guess, which by their own word is not yet a part they can answer for.
 - **Answered wrong or in part, or passed over:** a part they cannot answer for yet, whatever the rest shows.
-- **Turning on what the work does not show:** theirs to verify; no answer shows it either way.
+- **Turning on what the work does not show:** theirs to verify, as far as a point of the part rests on it; no answer shows that point either way. A part can stand here and under one of the two above at once, and what they got wrong in it stays wrong.
 - **Not asked about:** not known.
 
 Another try is theirs to take, and the reply says so. A try asks new questions on the parts they missed, since the grading has shown the answers to the old ones, with its points fixed beforehand and neither shown nor pointed to until its answers are in, as with the first.
