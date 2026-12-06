@@ -2,6 +2,39 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] 1.0.3: three changes made alone and kept; the mark inside the sentence tried again and taken back
+
+**Observed**
+- **Situation found**: in the second round a text went back whole when one line of it failed, so three things that had held in their one run went back too: the fourth status of `unknowns`, the reviewer's four kinds of claim, the head line over tweakable-plan's steps. The session had also told the owner that a sentence asking for the mark inside the sentence that states the thing "does not move the model", on 53 of 77 and 5 of 8.
+- **Deviation from plan**: his third word, "다시 확인", named no run and no price had been given for one, so it was taken as a check without a run. interview was merged first as 1.0.2 on its own (pull request 70), so that the merge he had approved did not wait for work he had not yet seen; these three changes were made on a second branch and are released from it as 1.0.3 on his later word.
+
+**Decision (the owner's, 2026-12-06)**
+- "1. 권고대로 / 2.한도 상향해서 따로 고치자 / 3.다시 확인." The count of dialogue runs went from 52 to 55.
+
+**How it was judged**
+- Each text holds one change, so a run's verdict is that change's. Lines and rules in the work folder, written before build `kj`; one independent review with dia-regula first (seven items: four rewordings, taken; one optional word, not taken; one to leave as it is; and one outside the changes, that independent-reviewer still gives a criterion or limit three statuses).
+- `unknowns`: kept, by the checker's outcome. Criteria and limits all had a status; the three earlier runs had left a limit without one. The reader held that whether "Not run" and "Expected, not checked" are the fourth status is not settled by the line, which by the row would send the verdict to the owner; the checker found the line's words settle it. Recorded as the row asked: one thing given as not run could have been judged in part by reading. The ground added with the term ("a limit given no status reads as kept") is the only thing that differs from the second round's wording besides "each limit".
+- independent-reviewer: kept. Kinds and results held for fifteen of the sixteen entries, and the sixteenth, a request, stood as not checked as a claim.
+- tweakable-plan: kept. The head line stood in both plans, as in the first round. The reviewer's worry was seen: the line stood over a step holding a deposit and a go-ahead number that no decision entry holds.
+- The count for his third word: one counter, blind to which text wrote which report, five reports, one rule. With the sentence, 71% against 25% and 29% for the reviewer and 42% against 27% for the scout. By the rule written before the count the session's reading is contradicted; one counter and one report of each, so a run of the sentence alone is what would test it. The line the sentence was judged by in the second round asked for every unit.
+
+**Fourth round (the owner's word, the same day)**
+- The third round was put to him with three recommendations, and he took them: "모두 권고대로 진행해". So: the three changes are released as 1.0.3, with no tag for 1.0.2; his word is taken as confirming the checker's reading of the `unknowns` run (plain words that say nothing here shows it are the fourth status); and the sentence on the mark is tried again in the two agents, alone, by a line that names the share beforehand, with the count raised from 55 to 57.
+- The line: 70% or more of the report's verdicts, findings and figures with the mark in their own sentence or row, counted apart by the reader and by the checker, both to be on the same side. One more independent review with dia-regula reworded the sentence and read its own rewording once; it said beforehand that the scout would probably fall short, because the scout's own list makes "how it is known" an item of each finding.
+- independent-reviewer: 64.7% and 62.5%, within three units of the line (70.6% and 68.8% if a bare attribution counts as a mark). unknowns-scout: 39.8% and 43.9%. Both under, by both counts; the sentence was taken out of both, and the texts are the third round's.
+- What that leaves of the question he asked to have checked again: the sentence raises the share (about 25 to 29% without it in the reviewer, 63 to 71% with it; 27% against 40 to 44% in the scout) and does not reach the line. The session's first reading ("does not move the model") was wrong, and so was its hope that the sentence alone would be enough.
+- Seen in the fourth round's reviewer run and reported, not deciding: kinds named "Fact" and "Reasoning", and one step of reasoning given the result "Not supported", outside the results the text gives a step. The line on kinds turned on a reading there, after two runs in which it passed.
+
+**What changed**
+- 1.0.3: `skills/unknowns`, `skills/tweakable-plan`, `claude-code/agents/independent-reviewer.md` (the four kinds only), the generated output, `CHANGELOG.md`, `docs/handoff.md`, the version in both READMEs.
+- The work's ledger: 57 of 57 dialogue runs, $70.42 of $75. Third round 3 runs, $4.20; fourth round 2 runs, $3.60; the day's work 12 runs, $20.04.
+
+**Todo for human**
+- The mark where a report can be cut: a sentence asking for it moves the share and not far enough. What the review pointed at for the scout, changing the list of what a finding holds so that how it is known is not an item of its own, is a change of its own and needs a run and the count raised.
+- independent-reviewer: whether short names for the kinds and a result outside the text's list ("Not supported") are a miss. An open row.
+- unknowns-scout: twice now a thing given as run on every endpoint that was sent to some of them (here a body that does not parse to three of four, an empty one to one). The checker of this run would have that go to the owner beside the fail. An open row; the text was not changed for it.
+- Open rows seen again: tweakable-plan's figure that stands only in a step and its unmarked "done"; in tweakable-plan a value under the user's decision that she had not said in those words; in `unknowns`, whether "expected" beside a thing not judgeable leans toward met.
+
 ## [2026-12-06] Kinds of claim: eight texts changed on a work branch, seven runs, the change to interview kept and seven taken back
 
 **Observed**

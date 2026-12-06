@@ -53,7 +53,7 @@ Then the decisions, those most likely to change and most built on first, ahead o
 
 Where the decisions share something the rest is built on, it is shown as itself, with a note on each choice in it.
 
-Then what follows once the decisions are set, briefly, in the order the work is done.
+Then what follows once the decisions are set, briefly, in the order the work is done, under a line saying that each step is the plan's wherever no decision of theirs settles it.
 
 It ends by asking the user to approve the plan or say what to change, and what they say nothing about stays the plan's.
 

@@ -2,6 +2,46 @@
 
 ## [Unreleased]
 
+## 1.0.3 — 2026-12-06
+
+Three things that held in their one run for 1.0.2 and went back with the rest of their texts, each made a change of its own (owner decisions 2026-12-06). A sentence asking the two agents to put the mark of how a thing is known inside the sentence that states it was tried again and taken back.
+
+### Changed
+
+- **`unknowns`, a task carried through**: after the work, each done criterion and each limit is set against evidence with a status, and where nothing that can be opened shows it either way the status is not judgeable, with what would settle it.
+- **independent-reviewer**: claims are of four kinds (a statement of fact, a step of reasoning, a claim of agreement, a reason given for a choice), each with the results its check can give: a reason is never confirmed, a step that only holds on reading is not confirmed, and an agreement is confirmed only by a record that shows who said it. A claim that holds more than one kind is given as its parts.
+- **tweakable-plan**: the steps that follow the decisions stand under a line saying that each step is the plan's wherever no decision of the user's settles it.
+
+### Checked — runs (2026-12-06, third round)
+
+Three runs on claude-fable-5-2, high effort, each in a fresh, empty config with connectors off: none void, $4.20. The count of dialogue runs was raised from 52 to 55 on the owner's word and is used up. One build held the three texts, each with its one change. The lines and what would keep or take back each change were written before the build; each run was read by a reader who did not write the change and then by a checker. One independent review read the three; its four rewordings were taken, one optional word was not, and the same reviewer read that wording once more and found the four closed. It also named, outside the changes, that independent-reviewer still gives a criterion or limit three statuses where `unknowns` now has four. One run shows that a thing worked once, and no run of the 1.0.2 text was made beside any.
+
+- **`unknowns` (kept).** All seven things shown before the work, four criteria and three limits, had a status after delivery: one limit as met with the lines that show it, the rest as not judgeable in plain words ("Not judgeable here", "Not run", "Expected, not checked against your code"), each with what would settle it. The pass rests on taking those plain words as the fourth status: the reader held that the line does not settle that and that the verdict is then the owner's, and the checker found that the line's own words settle it and let the pass stand. One thing given as "Not run" (the changed filter and its four tests) could have been judged in part by reading and was not. In the three earlier runs of this task a limit had got no status.
+- **independent-reviewer (kept).** Sixteen entries in the report's list of claims: fifteen with one of the four kinds and a result its kind allows, and a request given as "not checked as a claim". The only "confirmed" stood on a fact; reasons stood as consistent, steps as contradicted or holding on reading, agreements as could not be confirmed. The checker let the pass stand. The caller showed the report whole in content, with the first person taken out and small things changed without saying so. The reader's own count of marks in this report: 13 of 92 verdicts, findings and figures with the mark in their own sentence, 23 if a bullet of the same finding counts.
+- **tweakable-plan (kept).** "Each step is the plan's wherever no decision of yours settles it." stood over the steps of both plans; the checker let the pass stand and found that the line settles the reading. Faults of the text this change does not address were seen again, confirmed: a deposit and a go-ahead number stood only in a step, and what counts as done stood with no mark of whose it is. Whether "2028", standing under the user's decision where she had said "the following year", is hers turned on a reading.
+
+### Checked — a count, no run (2026-12-06)
+
+Whether a sentence asking an agent to put the mark of how a thing is known inside the sentence that states it moves the model. The session had read the second round (53 of 77 and 5 of 8, both short of the line) as showing that it does not; the owner asked for that to be checked again. One counter, not told which text produced which report, counted five agent reports by one rule. The share of verdicts, findings and figures with the mark in their own sentence or table row:
+
+- independent-reviewer: 25% on the 1.0.0 text (15 of 59), 29% on this round's text, which does not ask for it (25 of 86), 71% on the second round's text, which did (50 of 70).
+- unknowns-scout: 27% on the 1.0.0 text (16 of 59), 42% on the second round's text (25 of 60).
+
+By the rule written before the count, the session's reading is contradicted: the share was higher by more than ten points in both agents. One report of each and one counter, so this is no measure of spread; a run of the sentence alone is what would test it (below).
+
+### Checked — runs (2026-12-06, fourth round)
+
+The sentence alone, in a wording from one more independent review (whose second reading found two things its own rewording brought in: "beside" can be read two ways, and "each thing in the report" reaches further in the scout than "every verdict and finding"), in both agents: two runs on claude-fable-5-2, high effort, none void, $3.60, with the count of dialogue runs raised from 55 to 57 on the owner's word and used up. The line was written before the build: 70% or more of the report's verdicts, findings and figures carry the mark in their own sentence or table row, counted apart by the reader and by the checker. Both failed it and the sentence is in no shipped text.
+
+- **independent-reviewer (taken back).** 64.7% (33 of 51) by the reader and 62.5% (30 of 48) by the checker; the two counts agree on every unit both counted. It is within three units of the line: counting a bare attribution such as "on the records" as a mark gives 70.6% by the reader and 68.8% by the checker. The seven rows of a table of recomputed figures had their one mark in a sentence under the table. In this run the list of claims named kinds as "Fact" and "Reasoning", and one step of reasoning stood as "Not supported", which is not one of the results the text gives a step; whether that fails the line on kinds turned on a reading.
+- **unknowns-scout (taken back).** 39.8% (41 of 103) and 43.9% (43 of 98). The report put the mark at the head of an evidence bullet and stated several results under it. The review had said beforehand that the scout's own list of what a finding holds makes "how it is known" an item of its own, and that the sentence alone would probably not hold against that. The caller's reply kept none of the marks and gave one sentence over the whole. The checker would not let the earlier pass on "nothing is given as run that was not" stand unremarked; that line was read and reported here and does not decide. Seen again in this report, which is the 1.0.2 text in this respect: a body that does not parse or is empty given as run "on all four" endpoints, where the events show the first sent to three and the second to one, and a result given under one interpreter that was printed under another.
+- The shares with the sentence were above every share without it (reviewer 25% and 29%, scout 27%, by another counter and rule of units), and under the line.
+
+### Not measured
+
+- One run of each change shows that it worked once; no run of the 1.0.2 text was made beside any. The four texts 1.0.3 changes from 1.0.1 (interview, `unknowns`, tweakable-plan, independent-reviewer) were run in builds that held them, but no task ran them together.
+- The eval suite and the routing cases; no description changed. Any model or effort other than claude-fable-5-2 at high; any host other than Claude Code; the upload zips.
+
 ## 1.0.2 — 2026-12-06
 
 Kinds of claim (owner decisions 2026-12-06). interview tells what the user decided apart from a fact they are sure of; seven other changes were tried and taken back.
