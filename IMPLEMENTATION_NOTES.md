@@ -2,6 +2,29 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] After 1.0.3: the release checked; the scout's marks moved out of the finding's list, run, and taken back
+
+**Observed**
+- **Situation found**: after 1.0.3 two things were left with the owner: a change the fourth round's review had pointed at (the scout's list makes "how it is known" an item of each finding, which puts the mark on a line of its own), and the documents after the release. The session had recommended leaving the first for the scout's next change.
+- **Deviation from plan**: the run cost $3.01 where about 2 dollars had been said. Nothing was said of merging the change, so a pass would have been put to him first; it did not pass.
+
+**Decision (the owner's, 2026-12-06)**
+- "1.2 도 진행해": make the scout change and run it once with the count raised to 58, and write the documents after the release.
+
+**How it was judged**
+- The line was the fourth round's, written again before build `kl`: 70% of units with the mark in their own sentence or row, two counts made apart. One independent review with dia-regula, its rewording taken and read once more by the same reviewer.
+- 29% and 31%. The text is 1.0.3's again. Moving the marks did less than adding a sentence beside the list had (40 to 44%): the model still wrote one line of how a finding is known over several statements, and where the text now named verdicts first it marked every row of the verdict table.
+- Across the day: in neither agent did a wording reach 70% (reviewer 71% once by one counter on an earlier wording, then 62 to 65%; scout 42%, 40 to 44%, 29 to 31%).
+
+**What changed**
+- No shipped file. `CHANGELOG.md` `[Unreleased]`, `docs/handoff.md`, both READMEs (the releases the automated install covers), this entry.
+- The work's ledger: 58 of 58 dialogue runs, $73.43 of $75. The day's work: 13 runs, $23.05.
+
+**Todo for human**
+- Whether the mark has to survive a caller's shortening at all by the agent's doing. Three wordings did not get there, and in every scout run the caller dropped all or nearly all of the marks whatever the report held (of the report's mark phrases 0 of 26, 0 of 44 and none kept in three runs; in the fourth, a mark with 3 of the 28 things the reply kept). The other end is the caller: `unknowns` and the skills that start an agent, where no run has yet started one.
+- unknowns-scout: a thing given for every endpoint and run on some, three times now.
+- The dollars left under the work's ceiling are $1.57: any further run needs both ceilings raised.
+
 ## [2026-12-06] 1.0.3: three changes made alone and kept; the mark inside the sentence tried again and taken back
 
 **Observed**
