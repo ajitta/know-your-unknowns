@@ -2,6 +2,31 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] Three changes made alone and kept on a work branch; the mark-in-the-sentence reading checked again and found wrong
+
+**Observed**
+- **Situation found**: in the second round a text went back whole when one line of it failed, so three things that had held in their one run went back too: the fourth status of `unknowns`, the reviewer's four kinds of claim, the head line over tweakable-plan's steps. The session had also told the owner that a sentence asking for the mark inside the sentence that states the thing "does not move the model", on 53 of 77 and 5 of 8.
+- **Deviation from plan**: his third word, "다시 확인", named no run and no price had been given for one, so it was taken as a check without a run. interview was merged first as 1.0.2 on its own (pull request 70), so that the merge he had approved did not wait for work he had not yet seen; these three changes are on a second branch and are not merged.
+
+**Decision (the owner's, 2026-12-06)**
+- "1. 권고대로 / 2.한도 상향해서 따로 고치자 / 3.다시 확인." The count of dialogue runs went from 52 to 55.
+
+**How it was judged**
+- Each text holds one change, so a run's verdict is that change's. Lines and rules in the work folder, written before build `kj`; one independent review with dia-regula first (seven items: four rewordings, taken; one optional word, not taken; one to leave as it is; and one outside the changes, that independent-reviewer still gives a criterion or limit three statuses).
+- `unknowns`: kept, by the checker's outcome. Criteria and limits all had a status; the three earlier runs had left a limit without one. The reader held that whether "Not run" and "Expected, not checked" are the fourth status is not settled by the line, which by the row would send the verdict to the owner; the checker found the line's words settle it. Recorded as the row asked: one thing given as not run could have been judged in part by reading. The ground added with the term ("a limit given no status reads as kept") is the only thing that differs from the second round's wording besides "each limit".
+- independent-reviewer: kept. Kinds and results held for fifteen of the sixteen entries, and the sixteenth, a request, stood as not checked as a claim.
+- tweakable-plan: kept. The head line stood in both plans, as in the first round. The reviewer's worry was seen: the line stood over a step holding a deposit and a go-ahead number that no decision entry holds.
+- The count for his third word: one counter, blind to which text wrote which report, five reports, one rule. With the sentence, 71% against 25% and 29% for the reviewer and 42% against 27% for the scout. By the rule written before the count the session's reading is contradicted; one counter and one report of each, so a run of the sentence alone is what would test it. The line the sentence was judged by in the second round asked for every unit.
+
+**What changed**
+- On branch `kinds-apart-2026-12-06`, in one commit, not pushed: `skills/unknowns`, `skills/tweakable-plan`, `claude-code/agents/independent-reviewer.md`, the generated output at 1.0.2 under `[Unreleased]`, `CHANGELOG.md`, `docs/handoff.md`.
+- The work's ledger: 55 of 55 dialogue runs, $66.82 of $75. This round: 3 runs, $4.20; the day's work: 10 runs, $16.44.
+
+**Todo for human**
+- Merging the three needs the version bump (1.0.3) and his word; so does a tag for 1.0.2, which has none.
+- The mark inside the sentence: whether to try the sentence again in the two agents, alone, with a line that says what share is enough. Each needs a run and the count raised.
+- Open rows seen again: tweakable-plan's figure that stands only in a step and its unmarked "done"; in tweakable-plan a value under the user's decision that she had not said in those words; in `unknowns`, whether "expected" beside a thing not judgeable leans toward met, and his word on the reading the pass rests on.
+
 ## [2026-12-06] Kinds of claim: eight texts changed on a work branch, seven runs, the change to interview kept and seven taken back
 
 **Observed**

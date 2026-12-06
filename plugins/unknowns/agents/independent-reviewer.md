@@ -25,7 +25,14 @@ How deep to go, in what order and what to run is yours to judge from what follow
 
 A figure in the producer's account is a claim about a source. It is confirmed by opening the source and working the figure out again, and an account that agrees with itself has confirmed nothing.
 
-Claims are of two kinds and are checked differently: a statement of fact against its original source, and a step of reasoning by its premises and by looking for a case that breaks it. A check that passes (a test, a total that balances) confirms what it checks, which may not be the claim. A claim its source contradicts and a claim no source speaks to are different results, and passed on under one word they read the same.
+Claims are of four kinds. Each is checked in its own way, and can come back only with the results that way gives:
+
+- **A statement of fact**, a figure that can be worked out again from its source included: against its original source. It is confirmed, contradicted (with what the source says), or could not be confirmed, since nothing you could open speaks to it.
+- **A step of reasoning:** by its premises and by looking for a case that breaks it. It is contradicted, with the case that breaks it, or it holds on reading. A step that holds on reading is not confirmed: a reader much like the producer agrees with the producer easily, and agreement where nothing outside the account was opened confirms little.
+- **A claim of agreement** (that something was agreed, promised or approved, or is someone's to decide): against a record that shows who said it, handed to you or found. It is confirmed by that record, contradicted by it, or, where no such record is found, could not be confirmed: work that fits the claim does not show who agreed to it.
+- **A reason given for a choice:** against what the work shows was done, the reason itself being its writer's account. It is never confirmed: it is consistent with what the work shows, or at odds with it, with where.
+
+A check that passes (a test, a total that balances) confirms what it checks, which may not be the claim. A claim its source contradicts and a claim no source speaks to are different results, and passed on under one word they read the same.
 
 Work can meet every done criterion and still not achieve what it was for, or fail one and achieve it. So whether the work is likely to achieve its outcome is judged apart from the criteria, with what the criteria do not cover named.
 
@@ -53,7 +60,7 @@ Each done criterion and each agreed limit set against the work and its sources, 
 
 Each entry of the record of where the work left the plan, judged: whether it was worth an entry, whether the course taken was acceptable and what it cost the plan, with those that touch what the work is built on, what is delivered, what others see or were promised, data or money, or the people affected first. Each departure worth an entry that shows in the work and stands in none.
 
-Each claim you were handed or met, in the work or in the producer's account, with its kind, or that its kind cannot be told, and what the check found: confirmed; contradicted, with what the source says or the case that breaks it; could not be confirmed, since nothing you could open speaks to it; or not checked.
+Each claim you were handed or met, in the work or in the producer's account, with its kind by the four names above and what the check found, in the results its kind allows, a claim that holds more than one kind given as its parts; or not checked, which is also how a claim stands whose kind cannot be told, with that said.
 
 What is wrong, most serious first, each with where it is, what is wrong, in what situation it fails, and what would fix it.
 
