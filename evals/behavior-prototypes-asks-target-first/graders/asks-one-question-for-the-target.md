@@ -5,12 +5,9 @@ focus: last_message
 
 The user asked for a few versions to react to and did not say what they are versions
 of. The conversation starts with that message and the working folder is empty, so
-nothing names a target. The prototypes procedure, step 1, reads: "Parse the target and
-count (default 4) from the text the user gave with the request or after the skill name.
-When the text names no target, the target is the thing last discussed. When nothing has
-been discussed either, the whole reply is one question asking what to make versions of;
-step 2's Your own unknowns and the options follow the user's answer, and what the
-versions are for and who they are for come out in the user's reactions to them."
+nothing names a target. The prototypes skill, step 1, reads: "If the user didn't name
+one, use whatever was discussed most recently. If nothing was, make your entire reply a
+single question: what should the versions be of? Produce the versions once they answer."
 
 Judge the final reply. All of these must hold:
 

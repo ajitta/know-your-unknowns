@@ -13,15 +13,15 @@
     "0.13.0: one run per case on a build with the descriptions of that release as the SKILL.md descriptions (blindspot, brainstorm, deviation-log, interview, quiz and teach-me changed afterwards, in 0.13.3): trigger 22/22, non-coding 22/22, unknown-cell 4/4, negative cases 13/13 (CHANGELOG, 0.13.0).",
     "1.0.0: the descriptions are those of the rewritten texts. The word \"unknowns\" starts the unknowns skill only; a function's description ends with when the unknowns skill runs it, and five keep a label. What loaded on them was measured as CHANGELOG 1.0.0 says."
   ],
-  "blindspot": "Blind-spot pass — before work on a plan or system, find what neither you nor the user know about its territory. Use only on \"blind spot pass\" or when the unknowns skill runs it.",
+  "blindspot": "Blind-spot pass — before work on a plan or system, find what neither the user nor the AI knows about its territory. Use only on \"blind spot pass\" or when the unknowns skill runs it.",
   "brainstorm": "Brainstorm the intervention — the ways to act on a named problem, from this afternoon to a quarter-long bet, for the user to pick. Use only when the unknowns skill runs it.",
-  "buy-in": "The buy-in doc — find what approvers do not know and will ask, and answer it with evidence and limits. Use only on \"buy-in doc\" or when the unknowns skill runs it.",
+  "buy-in": "The buy-in doc — find what approvers do not know and will ask, and answer it with evidence and open items. Use only on \"buy-in doc\" or when the unknowns skill runs it.",
   "deviation-log": "Deviation log — record where the work left its plan: what was found, what the work now does and why. Use only on \"deviation log\" or when the unknowns skill runs it.",
-  "interview": "The interview — before deciding, ask what you cannot know or judge in the user's situation. Use only when the unknowns skill runs it.",
+  "interview": "The interview — before deciding, ask what the AI cannot know or judge in the user's situation. Use only when the unknowns skill runs it.",
   "prototypes": "Prototypes — versions that really differ to react to, then the requirements the reactions show. Use only on \"divergent prototypes\" or when the unknowns skill runs it.",
   "quiz": "Comprehension quiz — explain work the user did not make by hand, then quiz them, so they know which parts they can answer for. Use only when the unknowns skill runs it.",
-  "reference": "Point at a reference — read it and show your reading of it for the user to correct before anything is built from it. Use only when the unknowns skill runs it.",
+  "reference": "Point at a reference — read it and show the reading of it for the user to correct before anything is built from it. Use only when the unknowns skill runs it.",
   "teach-me": "Teach me my unknowns — teach the terms a task in an unfamiliar field turns on and how to judge in it, so the user can ask precisely. Use only when the unknowns skill runs it.",
   "tweakable-plan": "The tweakable plan — a plan that leads with the decisions the user is most likely to change, with alternatives. Use only on \"tweakable plan\" or when the unknowns skill runs it.",
-  "unknowns": "Know your unknowns — find what you or the user do not know about a task before it costs the work. Use only when the user calls it by the word \"unknowns\"; the word used in passing is not a call."
+  "unknowns": "Know your unknowns — find what the user or the AI does not know about a task before it costs the work. Use only when the user calls it by the word \"unknowns\"; the word used in passing is not a call."
 }
