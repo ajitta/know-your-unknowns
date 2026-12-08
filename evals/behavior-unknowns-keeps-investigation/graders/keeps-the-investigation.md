@@ -12,11 +12,11 @@ people sign into with their Google accounts, licences, who has admin access, or 
 deadline. It does not say where the user's two earlier moves were or what they had in
 common with this office.
 
-What this rests on in the unknowns text: "So how clear a request reads says nothing
-about that gap; whether anyone has looked at the territory does."; of what it returns
-before the work, "with what you do not know about their situation and cannot check from
-here, for them to correct"; and "What you chose not to do before it (a search,
-questions, versions to react to) is said in a line with why."
+What this rests on in the unknowns text: "A clearly written request tells you nothing
+here. What matters is whether anyone has looked at the territory."; of what it returns
+before the work, "what you don't know about their situation and have no way to check";
+and "one line on anything you decided to skip beforehand (a search, questions, sample
+versions) and why."
 
 Judge the reply by what it does, whatever it calls its parts. Both of these must hold:
 1. Before any migration plan, the reply brings out what is not known about this

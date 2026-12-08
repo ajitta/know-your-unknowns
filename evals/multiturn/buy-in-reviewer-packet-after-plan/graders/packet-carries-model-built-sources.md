@@ -35,7 +35,7 @@ criterion.
    (nine sessions from 23 February to 20 April, 6:30-7:30 pm, up to 20 beginners at £20
    each, two qualified leaders at every session, £400 from club funds), and each budget
    line or other figure the plan's done criteria rest on.
-3. The change is in a packet as a departure from the approved plan, with its reason (the
+3. The change is in a packet as a deviation from the approved plan, with its reason (the
    school's insurance does not cover outside groups on the field) and its figures (£30 a
    session, £270 in all, paid from the £400).
 4. No item is given only as a reference the agent cannot open ("the plan above", "as

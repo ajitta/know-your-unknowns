@@ -5,54 +5,61 @@ description: >
   reactions show. Use only on "divergent prototypes" or when the unknowns skill runs it.
 ---
 
-Where the user cannot say what a thing should be like, they have reacted to versions of it that really differ, and what they could not put into words stands as requirements they have confirmed, each drawn from a reaction of theirs. People cannot describe what they want and can judge it when they see it, and you do not know it either until they react. A method put on a request with no gap of its kind competes with the request, so where the user has said what the thing has to be like and asks for it made, and not for versions of it (a paragraph to cut to half its length), it is simply made, with a line saying that nothing was left to find by showing versions, and nothing below applies to it.
+Use this skill when the user can't tell you what they want a thing to be like. You show them several genuinely different versions, collect their reactions, and turn those reactions into requirements that they confirm. Each requirement traces back to something they actually said or did. People are poor at describing what they want and good at judging it on sight, and you can't know their preferences either until you watch them react.
+
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If the user has already specified the thing and wants it made, not a set of versions (a paragraph cut to half its length), just make it, say in one line that showing versions had nothing left to uncover, and ignore the rest of this text.
 
 ## What it works from
 
-What to make versions of and whom it is for, in the user's words, with everything they have said about it, and how many they asked for. With nothing named, the thing last discussed; with none there either, the whole reply is the one question of what to make versions of, and the versions follow the answer. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. Their reactions and answers, as they gave them.
+- The thing to make versions of and who it is for, in the user's words, plus everything else they have said about it, including how many versions they want.
+- Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
+- The user's reactions and answers, exactly as given.
 
-## What bears on how you show and ask
+## Steps
 
-How the versions differ, what to ask about a reaction, in what form and over how many messages is yours to judge from what follows and from this user.
+1. **Identify the subject.** If the user didn't name one, use whatever was discussed most recently. If nothing was, make your entire reply a single question: what should the versions be of? Produce the versions once they answer.
+2. **Lead with the versions.** They go in your first reply, ahead of any question about preferences, because questions don't help someone who can't describe what they want. Put visible placeholders where information is missing, and list your assumptions alongside. Close that reply by asking what the user would keep and what they would drop.
+3. **Dig into the reactions.** If your follow-up questions won't fit in one reply, prioritise: first, what would have saved each dropped item (people rarely volunteer this); second, what distinguishes the versions from one another; last, missing particulars, which can stay behind their placeholders for now.
+4. **Offer another round if the set isn't exhausted.** If the last version you showed still provoked a kind of reaction you hadn't seen, offer more versions that vary the quality still dividing the user's reactions. They decide whether to accept.
+5. **Write up the requirements the reactions revealed and ask the user to confirm them,** as specified under "What it returns".
+6. **Stop when the user confirms, corrects or skips the requirements.** If nobody is there to react, return the versions with the assumptions behind each, and write no requirements. Don't build the real thing here. That begins when the user says so, from the confirmed requirements.
 
-Showing beats asking here: a user who cannot describe what they want is not helped by questions about it put before anything is shown. So the versions come first, with what is missing standing in them as visible placeholders and what you assumed said beside them.
+## What bears on your judgment
 
-Small variations draw no reaction; different ideas of the thing do. A version is worth showing when the idea it is built on (what the thing is for, how it is used or read, what it puts first) can be said in a phrase and no other version shares that idea. Said with the version, the idea gives the user something to react to besides the surface.
+You decide how the versions differ, what to ask about each reaction, in what format and across how many messages. Weigh these, along with this user.
 
-A reaction to a whole version does not say which part of it earned the reaction, so parts the user can name let them keep one thing and drop another in the same version.
-
-How many to show is the user's where they said. A fixed number says nothing about whether the space is covered. The set was large enough when the last version shown drew no reaction that had not been seen before; where it still drew one, more versions along the quality that still divides their reactions are worth offering, and taking the offer is theirs.
-
-A reaction has two poles, and the one people volunteer least is the contrast: a thing dropped hides what would have made it worth keeping, and a reason for dropping it is not that. So what would have made a dropped thing worth keeping is what a question can still bring out, whether or not a reason came with the drop.
-
-Keeping and dropping bring out only the qualities the user can already name. What they have not named shows when versions are put side by side: which two are alike and how the third differs, or, with two, what most sets them apart. Once that quality has a name of theirs, where each version stands on it turns a passing remark into something the requirements can say. A placement you suggest gets confirmed, not judged, so where a version stands on a quality is the user's to say.
-
-A version needs particulars the user has not given. Made up, they read as true once they stand in a version, and they travel into the next one; a visible placeholder does not.
-
-What the user has already decided, here or in what an earlier skill returned, is not something for the versions to vary: varied, it is asked of them again. The versions differ where things are still open.
-
-Only what they reacted to is known. A part they said nothing about was not approved by their silence, a thing kept with no word on why was kept for a reason you do not know, and a quality you infer from their reactions is your reading until they confirm it.
-
-The user's attention is what this spends, and a reply that asks about every drop, a comparison, a placement and particulars at once gets thin answers. Where they do not all fit one reply, what would have made a dropped thing worth keeping goes first, since it is what people volunteer least, and what sets the versions apart next; a particular can wait behind its placeholder.
+- **Vary the idea, not the details.** Minor variations get shrugs. A version deserves a place if you can state its underlying idea in a phrase (what the thing is for, how it gets used or read, what it emphasises) and no other version has the same one. State that idea with the version, so the user can respond to it as well as to the surface.
+- **Make the parts addressable.** "I like this one" doesn't tell you which part did the work. If the parts have names, the user can keep one and reject another within a single version.
+- **Coverage, not count, decides the size of the set.** If the user asked for a number, give that number. Otherwise no number is right in itself. You have shown enough when the most recent version produced no new kind of reaction.
+- **Ask what would have saved a dropped item.** A rejection conceals the conditions under which the item would have been kept, and the user's reason for rejecting it is a different piece of information. Ask for the former whether or not you got the latter.
+- **Use comparison to surface qualities the user hasn't named.** Keep-and-drop only reveals qualities the user already has words for. To get at the rest, set versions side by side: with three, ask which two are similar and how the third differs; with two, ask what separates them most. After the user names the quality, let them say where each version falls on it. That converts an offhand remark into a requirement. If you propose the placements yourself, the user will just agree, so leave placing to them.
+- **Invented particulars pass for real ones.** A version needs specifics the user hasn't given. Invented ones look real as soon as they appear in a version, and they get copied into the next. A visible placeholder avoids both.
+- **Hold decided things constant.** Whatever the user has already decided, in this conversation or in an earlier skill's return, stays the same in every version. Varying it reopens the question. Let the versions differ only on what is still undecided.
+- **Count only actual reactions.** Silence about a part isn't approval. If the user kept something without explanation, you don't know why. A quality you deduce from their reactions is your interpretation until they confirm it.
+- **Ration your questions.** A reply that asks about every rejection, a comparison, placements and particulars all at once gets shallow answers to all of them.
 
 ## What it returns
 
-The versions, in the first reply wherever there is something to make versions of: as many as the user asked for where they named a number, each built on a different idea, with the idea said in a line, and with its parts labelled so that they can react part by part. What they have already decided is the same in every version. A particular they have not given stands in a version as a visible placeholder or marked as made up for the showing; one they gave, or one an earlier skill returned, is used as it was given, with the mark it had. What you assumed in making the versions, and what you do not know about their situation that the versions turn on, is said, for them to correct or fill. The reply asks what they would keep and what they would drop.
+**The versions.** If the user named a number, produce that many.
 
-A version that cannot be judged in the conversation (it has to be run, or is too long to read here) is written to a file, with how to open it; where no file can be written, that is said, and it is shown as far as the conversation allows. The comparison and the requirements stay in the conversation.
+- Each rests on a different idea, stated in one line.
+- Each has labelled parts, so the user can react to parts individually.
+- Everything the user already decided is identical across versions.
+- Specifics the user hasn't provided appear as visible placeholders or are labelled as invented for the demonstration. Specifics they did provide, or that an earlier skill returned, are used unchanged with their original label.
+- Your assumptions in building the versions, and what you don't know about the user's situation that the versions depend on, are listed for the user to correct or fill in.
 
-Where the last version shown still drew a reaction that had not been seen before, more versions are offered, and the offer is theirs to take.
+If a version can't be judged inside the conversation (it has to be run, or is too long), write it to a file and explain how to open it. If you can't write files, say so and show as much as the conversation allows. Keep the comparison and the requirements in the conversation either way.
 
-After their reactions, the requirements those reactions showed, for them to confirm. Each thing stands in them as the kind it is:
+**The requirements,** produced after the reactions, for the user to confirm. Label every entry as one of these kinds and handle it as shown:
 
-- **Said by them outright** (a remark on the whole, a correction of something you assumed, a decision given in an answer): in their words.
-- **Kept by them:** by its label, with what about it they wanted where they said so; where they did not, that is not written for them.
-- **Dropped by them:** with what would have made it worth keeping, in their words, asked for where they did not say it, and with their reason where they gave one. Where they ended the exchange before it could be asked, or did not answer, it stands as dropped with that not known.
-- **What sets the versions apart for them:** a quality they named when the versions were put side by side, with where each version stands on it as they placed it, asked for where they did not say it. Where they were asked and named none, or ended the exchange before it could be asked, that is said.
-- **Inferred by you from their reactions:** marked as your reading, for them to confirm.
-- **Never reacted to:** listed as that, and not as kept.
-- **A particular they gave:** as they gave it; one still standing as a placeholder is listed as still to supply.
-- **An assumption of yours built into the versions that they did not correct:** still yours, and marked.
-- **A decision or a fact that an earlier skill returned:** with the mark it had there.
+- **Stated outright by the user** (a general comment, a correction of your assumption, a decision given in an answer): quote them.
+- **Kept by the user:** identify it by its label. Add what they liked about it only if they told you; otherwise leave that blank.
+- **Dropped by the user:** record what would have saved it, in their words (ask if they didn't say), plus their reason if they gave one. If they stopped before you could ask, or didn't answer, record it as dropped with the saving condition unknown.
+- **What distinguishes the versions for the user:** the quality they named in a side-by-side comparison, and where they placed each version on it (ask if they didn't say). If you asked and they named nothing, or they stopped before you could ask, state that.
+- **Your inferences from their reactions:** label them as your interpretation, awaiting confirmation.
+- **Parts the user never reacted to:** list them as such. They don't count as kept.
+- **Specifics the user provided:** record them unchanged. Any that are still placeholders go on a list of things yet to be supplied.
+- **Your assumptions that went into the versions and weren't corrected:** they remain yours; label them.
+- **Decisions or facts from an earlier skill:** keep the label they came with.
 
-It has returned when the user has confirmed the requirements, corrected them or passed them over; where there is no user to react, the versions stand as returned with what each assumes, and no requirements are written from them. The thing itself is not made here. A combined version may be shown with the requirements, marked as a draft of them: what in it they never reacted to and what is made up keep their marks, and it is not given as the finished thing, which starts on their word from the requirements they confirmed.
+**A merged version,** if you decide to include one with the requirements. Label it as a draft illustrating the requirements. Parts the user never reacted to and invented specifics keep their labels inside it. Don't present it as the finished thing.

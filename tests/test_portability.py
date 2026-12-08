@@ -1,7 +1,7 @@
 """Guard the portable package: self-contained skills, agents that inherit tools, the descriptions' gate.
 
-Since 1.0.0 a skill text is a contract and the grounds for judgment, with no procedure given as
-instructions, so no test here pins a sentence or a step of a skill body. What a body does is
+A skill text says what it is for, what it works from, its steps, the grounds for judgment and what
+it returns (.claude/rules/skill-writing.md), and no test here pins a sentence or a step of a skill body. What a body does is
 judged by running it (docs/handoff.md).
 """
 import re

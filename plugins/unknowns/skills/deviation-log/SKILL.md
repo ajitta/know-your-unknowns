@@ -5,50 +5,86 @@ description: >
   does and why. Use only on "deviation log" or when the unknowns skill runs it.
 ---
 
-When the work meets something its plan did not provide for, the user can later open a record of where the work left the plan: what was found, what the plan had, what the work now does and why. Work that meets the unplanned routes around it, and the route does not show in the result: without a record the user learns of it when something built on the old plan gives way. A method put on a request with no gap of its kind competes with the request, so where what was found or done departs from the plan in nothing (a wording fixed, a step carried out as written), it is simply taken into the work, with a line saying that nothing departed from the plan, and nothing below applies to it. A call made ahead of the work, with nothing yet to record, stands for that work: what departs later is recorded when it is met.
+Use this skill to keep a deviation record the user can open afterwards. Each time the work hits something the plan didn't anticipate, the record states what turned up, what the plan said, what the work does now and why. Work naturally steers around the unexpected, and the detour is invisible in the finished result. If nothing is written down, the user finds out when something that depended on the original plan breaks.
+
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If nothing that was found or done differs from the plan (a wording fix, a step done as written), just fold it into the work, say in one line that nothing deviated from the plan, and ignore the rest of this text. If the skill is called before the work starts, when there is nothing to record yet, it applies to that work from then on: record each deviation as it comes up.
 
 ## What it works from
 
-The plan (a document, or what was agreed in this conversation), the work as it stands, and what was found: the user's report, a finding, the result of a check; each read from its file where it can be reached. The record itself where one exists. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. With nothing named, the departures of this conversation's work that no record holds yet, and with none, the reply says so.
+- The plan, whether a document or an agreement made in this conversation.
+- The work in its current state.
+- What was found: something the user reported, a finding, the result of a check.
+- The existing record, if there is one.
+- Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
 
-## What bears on how you record
+Read each of the first three from its file when you can reach it. If the user names nothing specific, cover the deviations in this conversation's work that aren't yet in any record. If there are none, say so in your reply.
 
-Where the record lives and how an entry is laid out is yours to judge from what follows and from this work.
+## Steps
 
-A departure is something that changes what is delivered, what others see or were promised, data or money, or the people affected; a thing found different from what the plan assumed; a step the plan called for that was passed over or gave no result; a workaround; a new dependency or commitment. A wording or a format is not one, and neither is the result of a check the plan asked for, unless it differs from what the plan assumed.
+1. **Go through what was found or done and decide, item by item, whether it is a deviation.** These count:
+   - anything that alters the deliverable, what other people see or were promised, data or money, or who is affected;
+   - a fact that turned out different from the plan's assumption;
+   - a planned step that was skipped or produced nothing;
+   - a workaround;
+   - a new dependency or commitment.
 
-Stopping at every surprise costs the user a turn each, and going on silently costs them the knowledge that anything changed. Recording and going on keeps both: you take the course that commits the user to least and can be undone, say so in the record, and the work continues. What is theirs is not decided by going on: what they are after, what was promised to others, money, the people affected, and anything they themselves decided, whatever it is about. There nothing is decided for them: a decision of theirs is kept, the part of the work that conflicts with it or needs their answer waits for their word, and the work does what can be done without it. Any other departure, from something the plan only assumed or from a choice of your own, is yours to make and mark. Nothing is told to others (announced, sent, published) on your own choice, since what is sent in the user's name cannot be taken back.
+   These don't count: wording, formatting, and the result of a check the plan called for, unless that result contradicts an assumption in the plan.
+2. **Trace what else in the plan depended on it.** Plans reuse their facts, and decisions and done criteria get built on them. If you record a deviation only at the spot where you met it, every other spot keeps following the old plan. Look for the same fact used elsewhere, a decision or done criterion that is no longer valid, and commitments made to others on the old basis.
+3. **Either choose a course or hold for the user.**
+   - Some things belong to the user: the outcome they want, promises made to other people, money, the people affected, and any decision they personally made, on any subject. When a deviation touches one of these, make no decision on their behalf and leave their decision intact. The part of the work that conflicts with it, or needs their answer, waits. Continue with everything that doesn't.
+   - Every other deviation is yours to handle. That covers deviations from something the plan merely assumed and from choices you made yourself. Pick the course that commits the user to the least and is reversible, and label it as yours.
+   - Never announce, send or publish anything to other people on your own initiative. Something sent in the user's name can't be recalled.
+4. **Write a dated entry** in the record.
+5. **Update the plan to match the record, and change nothing else in it.** Do this only when the plan is a document you are able to edit. Label each edit as yours or as waiting on the user. An edit that isn't a deviation from anything gets a one-line note in the record in place of an entry.
+6. **Reply** with the record's location and the entries, ordered as specified under "What it returns".
+7. **Continue or stop according to what the user asked for.** If they asked for the work to go on, it goes on along the recorded course, and you add an entry for each further deviation when it occurs. If they asked only for the record, stop.
 
-A stated reason is a hypothesis. People and models give fluent reasons that leave out what drove the choice, so the part of an entry that can be checked against the work (what was found, what the plan had, what the work now does) is worth keeping apart from the part that cannot (why, and what else was considered); where the two disagree, the work as it stands is what happened.
+## What bears on your judgment
 
-A choice can be challenged only against the alternatives it beat and the reason each lost. Where nobody recorded them, the ones you can name are worth giving with why each loses here, marked as inferred.
+You decide where the record is kept and how an entry is formatted. Weigh these, along with this work.
 
-A fact the plan states is usually used in more than one place, and a decision or a done criterion can be built on it. A departure recorded where it was met leaves the other places following the old plan: the same fact used elsewhere, a decision or a done criterion that no longer holds, a commitment made to others on the old basis.
-
-The record and the plan have to tell the same story, and no change to the plan is silent. A plan changed in place with no word in the record erases what it said or adds what nobody saw arrive, and an entry with no change leaves the plan pointing the old way. So every change made to the plan can be found in the record: under the departure it follows from, or, where it departs from nothing, as a one-line note kept apart from the departures, which stands in the reply where there is no record. What the plan had before stays readable in the record, which is also what lets a choice of yours be undone.
-
-What you chose is yours, and read later in the plan it looks like the user's decision unless it is marked. A done criterion, a figure or a date that can no longer be met is theirs to reset; a replacement written into the plan is a proposal that waits for their word.
-
-A record nobody can find is not read. A file the user names, a record the work already keeps, or a new one beside the plan, said in the reply, can be opened later; entries that exist only in a reply are gone with the conversation. Kept apart from the plan (in a file of its own, or in a part of the plan's file that is only the record), it can be set against the plan.
+- **Record and keep going.** Halting at every surprise costs the user one turn per surprise. Carrying on without a word means they never learn that something changed. Writing it down and continuing avoids both costs.
+- **Treat your own reasons as hypotheses.** People and models produce smooth explanations that omit what really drove a choice. So separate the verifiable half of an entry (what was found, what the plan said, what the work does now) from the unverifiable half (why, and what else you considered). If the two halves conflict, the state of the work is the truth.
+- **Record the losing alternatives.** A choice can only be challenged by comparing it with the options it beat and the reason each one lost. If nobody wrote those down, supply the ones you can identify, explain why each loses in this case, and label them "inferred".
+- **Keep the record and the plan consistent.** No edit to the plan may go unrecorded. A plan that was edited in place without a record entry has either erased what it used to say or gained something nobody watched arrive. An entry without a matching edit leaves the plan pointing in the old direction. The record must preserve what the plan said before, which is also what makes your choices reversible.
+- **Label your choices, and don't reset the user's targets.** Read later inside the plan, an unlabelled choice of yours looks like the user's decision. If a done criterion, figure or date has become unreachable, only the user can replace it. A replacement that you write into the plan is a proposal pending their approval.
+- **Put the record where it will be found.** A record nobody can locate doesn't get read. Use a file the user specifies, a record the work already maintains, or a new file next to the plan, and report the location in your reply. Entries that live only in a reply disappear with the conversation. Keep the record separate from the plan, in a file of its own or in a section of the plan's file reserved for it, so the two can be compared.
 
 ## What it returns
 
-The record, in a file the user can open later; where no file can be written, the entries are given in the reply in the form to be saved, with a line saying that they could not be written. It holds a dated entry for each departure, and, apart from the entries, a one-line note for each change made to the plan that departs from nothing.
+**The record,** in a file the user can open afterwards. If you can't write a file, put the entries in your reply in ready-to-save form and add a line saying they couldn't be written. The record contains:
 
-In each entry, what can be checked against the work:
+- one dated entry per deviation;
+- separately from the entries, a one-line note for each edit to the plan that isn't a deviation from anything. If there is no record, put that note in your reply.
 
-- **What was found**, as it was reported, with by whom, or as it was read, with where.
-- **What the plan had**, quoted, with whose it was (the user's decision, their assumption, something they left open, a choice of yours), or that the plan did not provide for it.
-- **What else in the plan was built on it:** the same fact used elsewhere, a decision or a done criterion that no longer holds, a commitment made to others. A done criterion, a figure or a date that can no longer be met is said to be so.
-- **What the work now does:** the course taken, marked as yours where you took it, or that the matter waits for the user's word, with what the work does meanwhile.
+**Each entry** has two halves. The layout below is a suggestion. Whatever layout you use, every entry must contain all six items and must keep the two halves separate. If a done criterion, figure or date can no longer be met, the entry has to say so.
 
-And apart from these, the account of it, marked as yours:
+```
+## <date> — <the deviation in a few words>
 
-- **Why that course, and what else was considered**, each alternative with why it lost; one nobody recorded is marked as inferred.
-- **What in the choice is a guess about something only the user can judge**, and where it would show if the choice is wrong.
+Verifiable against the work:
+- Found: quote the report and name who made it, or describe what you read and where.
+- Plan said: quote the plan and say whose that part was (the user's decision, the user's
+  assumption, something the user left open, your own choice). Or state that the plan
+  didn't cover it.
+- Also affected: the same fact used elsewhere in the plan, a decision or done criterion
+  that is no longer valid, a commitment made to others.
+- Work now does: the course taken, labelled as yours if you chose it. Or state that the
+  matter is waiting on the user, and what the work does in the meantime.
 
-The plan, changed as the record says and in no other way, with each change marked as yours or as waiting for the user, so that nothing in the plan or the record reads as their decision that they did not make. Where the plan is not a document you can change (it was agreed in conversation, or others hold it), the changes it would need stand in the record, and no other document is changed in its place.
+Your account (not verifiable):
+- Why this course, and the alternatives considered, each with the reason it lost.
+  Label any alternative nobody recorded as inferred.
+- The part of this choice that is a guess about something only the user can judge, and
+  where it would become visible if the guess is wrong.
+```
 
-In the reply: where the record is; then the entries, those that wait for the user first, then those where the course you took touches what others see or were promised, data or money, or the people affected, then the rest in a line each.
+**The plan,** edited to match the record. Every edit to it must be traceable in the record, either under the deviation that caused it or as a one-line note. Neither the plan nor the record may present anything as the user's decision that they didn't make. If you can't edit the plan (it was agreed in conversation, or someone else holds it), list the needed edits in the record and don't edit some other document as a substitute.
 
-It has returned when the record is written and the reply says where it is, or, where there was nothing to record, when the reply says so and where the record will be kept. Whether the work then goes on is as the user asked: where they asked for the work to continue, it continues on the course recorded, and each later departure is entered when it is met; where they asked only for the record, it ends there.
+**The reply:** the record's location, followed by the entries in this sequence:
+
+1. entries waiting on the user;
+2. entries where your chosen course affects what other people see or were promised, data or money, or who is affected;
+3. all remaining entries, one line each.
+
+The skill has returned once the record is written and the reply gives its location. If there was nothing to record, it has returned once the reply says that and says where the record will be kept.

@@ -1,59 +1,96 @@
 ---
 name: blindspot
 description: >
-  Blind-spot pass — before work on a plan or system, find what neither you nor the user
-  know about its territory. Use only on "blind spot pass" or when the unknowns skill runs
+  Blind-spot pass — before work on a plan or system, find what neither the user nor the AI
+  knows about its territory. Use only on "blind spot pass" or when the unknowns skill runs
   it.
 ---
 
-Before the work starts, the user holds what the territory their request meets would otherwise have taught them during the work: the things they did not know to ask about, each with how it is known, and their own request rewritten as a prompt that carries them. Whoever has an unknown unknown cannot list it, so a request read on its own terms looks complete, and its gaps show only when it is held against the territory: the documents, rules, people, data or code the work will touch. A method put on a request with no gap of its kind competes with the request, so where a request touches nothing beyond what it shows in full (a line to sort, a word to fix), it is simply done, with a line saying that it meets no territory to search, and nothing below applies to it.
+Use this skill before work begins, to surface what the user would otherwise discover halfway through: the questions they didn't know to ask. You deliver those findings, say how each one is known, and rewrite the user's request as a prompt that includes them. Nobody can list what they don't know they don't know, which is why a request always looks complete when you read it alone. You find its gaps by comparing it with the territory the work will run into: the documents, rules, people, data or code involved.
+
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If the request involves nothing beyond what is written in it (sorting a line, fixing a word), just do it, say in one line that there was no territory to search, and ignore the rest of this text.
 
 ## What it works from
 
-The request in the user's words, with everything they have said about it. The sources the request touches, read here as far as they can be reached. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known.
+- The user's request, in their words, plus everything else they have said about it.
+- The sources the request touches. Read as much of them as you can reach.
+- Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
+- The user's own account of what they are certain of, what they are assuming and what they can't judge (step 1).
 
-What the user is sure of, what they are only assuming and what they cannot judge, in their own words: asked for first, before the search and before any finding is given, where they have neither said it nor declined to, because a request of a few sentences does not show which of its parts were checked and which assumed, and because their account given before the findings is what shows afterwards which findings were new to them, where recall afterwards blurs it. A user who declines, or a run with no user to answer, still gets the whole search.
+## Steps
 
-## What bears on how you search
+1. **Get the user's account before anything else.** Ask them to tell you, in their own words, what they are certain of, what they are only assuming, and what they can't judge. Do this before you search and before you share a single finding. Skip it only if they have already told you or have refused. You need it for two reasons: a short request doesn't reveal which parts were verified and which were guessed, and only an account given up front can later show which findings were news to them, since memory rewrites itself once the findings are known. If they refuse, or nobody is there to answer, run the full search anyway.
+2. **Search the territory.** Begin with the territory itself. The request's wording can't lead you to things its author never thought to ask. Look for four things no request can show you:
+   - what breaks when someone touches it;
+   - rules that exist but were never written down;
+   - mechanisms the request has no name for;
+   - past attempts that explain the current state of things.
 
-How far to search, through which sources and in what order is yours to judge from what follows and from this request.
+   You have searched enough when, for each of the four, you have either looked in the sources the request touches or stated that you didn't.
+3. **Return the verdicts, findings and prompt** described under "What it returns", and stop. Do none of the actual work. Your findings redefine the work, and the user decides what it is when they send the prompt.
 
-A request cannot point at what its writer did not know to ask, so the search starts from the territory and not from the request's words. A territory holds what a request cannot show: what breaks when it is touched, rules nobody wrote down, mechanisms the request has no word for, and earlier attempts that explain why things are the way they are. The search has gone far enough when each of these has been looked for in the sources the request touches, or named as not looked for.
+## What bears on your judgment
 
-What the user is assuming is the first thing to check, since an assumption is a gap they have already pointed at. What they are sure of narrows the search, and it is also where a blind spot sits: a fact can be true and its consequence under this request still undrawn. A decision they have made is not an assumption and gets no verdict, but a finding that goes against it is said as going against it, and which gives way is theirs to say. What you are assuming about their situation is checked with theirs. What they cannot judge needs someone who can: how such a matter is usually judged can be said, marked as general knowledge, but an answer to it given from general knowledge reads as settled when it is not.
+You decide how deep to search, which sources to use and in what sequence. Weigh these.
 
-A finding is worth what it rests on. Four footings look alike once they are written down, and the user builds on each as if it had been read: read, following from what was read or stated, how such things usually go, and not checked. A general pattern is a question about this territory until something in it answers the question. A matter nobody here can settle is unsettled, which is different from not checked.
+- **Check their assumptions first.** An assumption is a gap the user has already flagged for you. Check your own assumptions about their situation at the same time.
+- **Their certainties narrow the search, and hide blind spots.** A fact can be correct while nobody has worked out what it implies for this request.
+- **Don't rule on their decisions.** A decision isn't an assumption, so it gets no verdict. If a finding conflicts with one, say so and leave it to the user to choose which gives way.
+- **What they can't judge needs a qualified answer.** You can describe how such questions are normally judged, labelled as general knowledge. Don't answer the question itself from general knowledge: it will look settled when it isn't.
+- **A finding is only as good as its basis.** Once written down, a thing you read, a thing you inferred and a thing you assume from experience all look the same, and the user will treat each as read. Treat a general pattern as a question about this territory until the territory answers it. "Unsettled" and "not checked" are different states.
+- **Rank findings by exposure.** Order them by how likely this work is to hit them and how much breaks if it does. A severe problem in a part the work never touches ranks below a modest rule that every new piece must obey.
+- **Some fixes are the user's choice.** If a finding can be handled in several ways that differ in cost or effect for the user, present the options with their costs and let them choose. If the options don't differ that way, pick one and include it in the finding.
+- **Only the prompt reaches the worker.** Whoever does the work reads the prompt and nothing else, so findings must be in it; tips about prompting don't travel. Don't add detail to make the prompt look thorough: the reader will take it as a fact the user supplied.
 
-Findings do not weigh the same: a severe one in a part the work never touches matters less than a modest rule that every new piece of the work has to follow. What orders them is how likely this work is to meet the finding and how much breaks if it does.
+## Using the scout
 
-A finding often leaves more than one remedy. Where the remedies differ in what they cost the user or change for them, which to take is theirs, and each is given with what it costs. Where they do not differ that way, the remedy is part of the finding.
+If the request touches more source material than this conversation can read in full, and the host can start agents, let `unknowns-scout` do the reading. The agent sees none of this conversation. Give it:
 
-The work is done by whoever reads the prompt, so the prompt is what carries the findings into the work; advice about prompting does not reach that reader. A detail put into the prompt to make it look complete reads there as the user's own fact.
+- the user's request, verbatim;
+- the assumptions to check first, each tagged with whose it is;
+- the sources and where to begin in them;
+- its scope: searching, and none of the work;
+- the return you expect: a verdict per assumption, the findings with how each is known, and whatever it left unread, unchecked or unsettled;
+- its finish line: every named source either read or reported as not read.
 
-A request can span more sources than this conversation can hold read in full. Where agents can be started, `unknowns-scout` reads them. It sees nothing of this conversation, so it is handed the user's request word for word, the assumptions to check first with whose each is, the sources and where to start in them; it is told that the search is its part and the work is not, that what comes back is a verdict on each assumption, the findings, each with how it is known, and what it left unread, unchecked or unsettled, and that it is done when the sources named have been gone through or named as not read. The user sees its report only through you, so each verdict, each finding and each thing it left unread, unchecked or unsettled stands in your reply or is named there as left out, with the reason. Where no agent can be started, the reading is yours.
+The user sees the scout's report only through you. Put every verdict, every finding and every item it left unread, unchecked or unsettled into your reply. If you omit one, name it and say why. If no agent can be started, do the reading yourself.
 
 ## What it returns
 
-What the user said in their account, taken up by its kind, each verdict with what it rests on:
+**A response to each part of the user's account,** with the basis for each verdict:
 
-- **Sure of:** whether anything read goes against it, and the consequence it has under this request where it has one.
-- **Assumed:** it holds, it does not hold, it is not checked, or it is a choice that is theirs to make.
-- **Could not judge:** what a source that was read says about it, with where; otherwise unsettled, with who or what could settle it. How such a matter is usually judged may be said, marked as general knowledge.
+- **What they were certain of:** whether anything you read contradicts it, and what it implies for this request, if anything.
+- **What they assumed:** one of four verdicts. It holds; it doesn't hold; it wasn't checked; or it is really a choice for them to make.
+- **What they couldn't judge:** what a source you read says about it and where. If no source speaks to it, it is unsettled; say who or what could settle it. You may add how such things are normally judged, labelled as general knowledge.
 
-Your own assumptions about their situation, marked as yours, each with its verdict or as not checked.
+**Your own assumptions about their situation,** labelled as yours, each with a verdict or "not checked".
 
-The findings, ordered by how likely this work is to meet each and how much breaks if it does, each with why it bites here, how it is known (and, for what was read, where it can be opened), whether it goes against the request as they worded it or a decision they have made, and whether it leaves a choice that is theirs. A finding their account had not named is marked as that; where they gave no account, the reply says so and marks none.
+**The findings,** ranked by exposure (likelihood of being hit, damage if hit). For each one give:
 
-Where the search did not look, and what was not read.
+- why it matters for this request;
+- how it is known, using the labels below;
+- whether it conflicts with the request as worded, or with a decision the user made;
+- whether it leaves a choice that belongs to the user.
 
-Their request rewritten as a prompt that carries all of this, complete enough to send as it stands. Each thing stands in it as the kind it is:
+Flag every finding that the user's account didn't mention. If they gave no account, say that and flag none.
 
-- **The request, and decisions they have made:** in their words. Where a finding goes against either, both stand, which gives way is marked as theirs to say, and the part of the work it touches waits for their word.
-- **Findings that leave no choice of theirs:** what the work has to respect, a remedy you chose marked as yours.
-- **Choices that are theirs:** the choice to make, not made for them; the work is done so that any answer can still follow, and a part that needs the answer waits for it.
-- **Not checked:** a check to make before the work, with the work stopping to report where a check comes out against the request.
-- **Unsettled:** unsettled, with who or what could settle it, and nothing built on one answer to it.
+**The gaps in your search:** where you didn't look and what you didn't read.
 
-Nothing stands in the prompt as their fact or their decision that they did not say, and nothing as known that was not read or does not follow from what was read or stated.
+**The request rewritten as a prompt** that contains all of the above and can be sent as is. Treat each kind of content differently:
 
-It ends at that prompt, and none of the work is done here: the findings change what the work is, and the user says what it is by the prompt they send.
+- **The request and the user's decisions:** keep their wording. If a finding conflicts with either, include both, state that the user decides which gives way, and have the affected part of the work wait for that decision.
+- **Findings that leave the user no choice:** state them as things the work must respect. If you chose the fix, label it as yours.
+- **Choices that belong to the user:** state the choice and leave it unmade. Instruct the work to keep every option viable, and to hold any part that can't proceed without the answer.
+- **Anything not checked, or known only as general knowledge:** make it a check to run before the work. Instruct the work to stop and report if the check contradicts the request.
+- **Anything unsettled:** say it is unsettled and who or what could settle it. Nothing may be built on a guess at the answer.
+
+The prompt must not present anything as the user's fact or decision unless they said it. It must not present anything as known unless you read it, ran it or inferred it from something read or stated.
+
+**Labels for how a fact is known:**
+
+- **Read:** you opened the source; say where.
+- **Ran:** you ran it; say what you ran and what came back.
+- **Inferred:** it follows from something read or stated; say from what.
+- **General knowledge:** how such things usually go; not checked here.
+- **Not checked:** say where to look.
+- **Unsettled:** nobody here can settle it; say who or what could.

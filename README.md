@@ -11,8 +11,8 @@ What that buys you, concretely:
 - You and the AI find out what you didn't know **before** the work starts, not after it is handed over.
 - The work is judged by the outcome you were after, not only by the artifact: called with a task, `unknowns` ends by asking you whether the result achieved it.
 - No skill is meant to start unless you call it (the FAQ says what was measured). A function called on a request that has no gap of its kind just does the request and says so in a line. For a short read-back before a request whose result carries weight, see Scenario A.
-- Deliverables are **Markdown in the conversation**, and each thing in them is marked as what it is: what you said, what the AI assumed, what nobody has decided, and, where a result rests on sources, how each fact is known (for example read here, general knowledge, not checked).
-- When the work departs from the plan, the deviation-log function records each departure in a file you can open later; it runs when you call it and does not start on its own.
+- Deliverables are **Markdown in the conversation**, and each thing in them is labelled as what it is: what you said, what the AI assumed, what nobody has decided, and, where a result rests on sources, how each fact is known (for example read, general knowledge, not checked).
+- When the work departs from the plan, the deviation-log function records each deviation in a file you can open later; it runs when you call it and does not start on its own.
 
 > **Measurement status: unmeasured.** The value contract
 > ([`docs/value-contract.md`](docs/value-contract.md), kept as a record since 0.11.0) set the bar: this plugin earns its
@@ -22,7 +22,7 @@ What that buys you, concretely:
 
 It packages the methodology of Thariq Shihipar (Anthropic, Claude Code team). Two sources are the origin: the talk **"Field Guide to Fable"** (AI Engineer World's Fair 2026 keynote) and the example collection **"Know your unknowns"** (11 interactive examples) — https://thariqs.github.io/html-effectiveness/unknowns/. The ten functions cover all 11 original examples (prototypes covers two of them; `unknowns` is the caller, with no original counterpart). For fact-checking details, see [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md).
 
-Since 1.0.0 each skill text is written as a function: what it is for, what it works from, what it returns, and the grounds the model needs to judge the way itself. No text gives a procedure as steps. The texts are written for claude-fable-5-2 at high effort.
+Since 1.0.0 each skill text is written as a function: what it is for, what it works from, the steps where order matters, what it returns, and the grounds the model needs to judge the way itself. The texts as they stand were rewritten on 2026-12-08 against Anthropic's skill authoring best practices and their bodies have not been run with a model since (the routing cases of the six changed descriptions were run on claude-opus-5-5). The texts are written for claude-fable-5-2 at high effort.
 
 ---
 
@@ -82,7 +82,7 @@ Covering the original 11 examples — prototypes covers two, `unknowns` calls th
 | Before | `tweakable-plan` | neither knows | A plan that leads with the decisions you might change | The Tweakable Plan |
 | During | `deviation-log` | neither knows | A record of where the work left the plan | Implementation Notes |
 | After | `quiz` | you don't know | Which parts of the work you can answer for, and where to read again | Quiz Me Before I Merge |
-| After | `buy-in` | you don't know | A document that answers your approvers with evidence and names the limits | The Buy-In Doc |
+| After | `buy-in` | you don't know | A document that answers your approvers with evidence and names the open items | The Buy-In Doc |
 | All | `unknowns` | all three | The caller: one function, several in an order, or a task carried to the outcome check | — |
 
 ---
@@ -93,7 +93,7 @@ The plugin is `unknowns`. Say "unknowns" in the request, or use the slash form: 
 
 **Checked by the owner on 0.12.2 (2026-10-28):** the claude.ai install through Add marketplace, which also reaches the Claude mobile app, and the ChatGPT zip upload with a skill called from ChatGPT mobile. **Checked by the owner on 0.14.0 (2026-11-26):** the claude.ai Add marketplace install, the Codex CLI marketplace install and the ChatGPT desktop marketplace install, each with the plugin installed and its main skill starting; Claude desktop; and the ChatGPT zip upload of 0.14.0. **Checked by the owner on 1.0.0 (2026-12-02):** the install in Claude Code, on claude.ai and in the Claude desktop app. **Not yet checked by the owner:** the claude.ai zip upload (not needed when the marketplace route is used); on 1.0.0, the Codex CLI and ChatGPT desktop marketplace installs, the ChatGPT zip upload, ChatGPT mobile and the Claude mobile app; any route on 1.0.1, 1.0.2 or 1.0.3. Recorded automated runs, not owner checks: the Codex CLI with this plugin on 0.10.0, 0.12.1, 0.12.3 and 0.13.0–0.13.4, and an install into an empty Claude Code config from both marketplaces (this repository and `ajitta/claude-plugins`) on every release from 0.13.2 to 1.0.3 (1.0.2 was merged without a release of its own); see `CHANGELOG.md`.
 
-**Model:** the texts of 1.0.0 are written for claude-fable-5-2 at high effort, and what was run for the release was run on it in Claude Code. Other models and effort levels can load the plugin; nothing is promised or tested for them, and no check on GPT 6.2 Sol or any other model is made for a release any more.
+**Model:** the texts of 1.0.0 are written for claude-fable-5-2 at high effort, and what was run for the release was run on it in Claude Code. Since 2026-12-08 the runs that judge a change may be made on claude-opus-5-5 at high effort, and the record names the model. Other models and effort levels can load the plugin; nothing is promised for them, and no check on GPT 6.2 Sol is made for a release any more.
 
 ### claude.ai web and Claude desktop
 
@@ -148,11 +148,11 @@ The owner checked the zip upload with a skill called from ChatGPT mobile on 0.12
 
 ### What works where
 
-- All eleven skills deliver Markdown in the conversation. You react in your own words or by the labels a reply gives its items, and what you said, what you left open and what you never reacted to stay marked apart in what comes next. Where a file cannot be written, the reply says so and gives the content in the conversation.
+- All eleven skills deliver Markdown in the conversation. You react in your own words or by the labels a reply gives its items, and what you said, what you left open and what you never reacted to stay labelled apart in what comes next. Where a file cannot be written, the reply says so and gives the content in the conversation.
 - The two named agents run in Claude Code and, according to Anthropic's [plugin documentation](https://claude.com/docs/plugins/platform-support), in Cowork (not yet checked with this plugin); chat on claude.ai web, in the desktop app and on mobile cannot start them. Where no agent can be started, the assistant does the reading and the check itself, and says that a check of work it produced is the producer's own. A general subagent that a host starts in the reviewer's place, as Codex did in recorded runs, does not carry the independent-reviewer agent's instructions and is not this check.
 - The installed package has no hooks or scripts on any surface. A version that has to be run, or is too long to read in the conversation, is written to a file when the host supports it.
 - The deviation log is a file you can open later, when files are available; its name is the one you give, the one the work already uses, or a new one beside the plan. Otherwise the entries are given in the reply in the form to be saved.
-- quiz fixes the points it will grade by before it asks, and may write them to a file. A host that displays tool calls in full can show that file's content before you answer; if yours does, keep tool output collapsed until the grading.
+- quiz writes its answer key before it asks, and may save it to a file. A host that displays tool calls in full can show that file's content before you answer; if yours does, keep tool output collapsed until the grading.
 
 ### Run straight from a clone
 
@@ -228,7 +228,7 @@ The word used in passing ("there are too many unknowns in this estimate") is not
 - **Nothing after it**: a few lines on what the ten are for and how to call them. For the rest of the conversation the skill's text stays in effect for when you call it again; a request you make without calling it is done as any request is.
 - **A request one function covers** (`unknowns, quiz me on this`): that function, and nothing beyond it.
 - **Several named in an order**: those functions in that order, each one's result shown to you before the next builds on it, and nothing beyond the last.
-- **A task**: the task carried through. Before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in your words or shown as the AI's assumption, with what it does not know about your situation, for you to correct, and a plan you have seen; the work starts on your word, or at once where the task is clear and little rests on it. During it, a record of where the work left that plan. With the result, in the reply that hands it over, anything in it about your situation that you neither gave nor confirmed is marked as the AI's, and each fact that neither you nor your material gave says how it is known. After it, each done criterion and limit set against evidence you can open, and the **outcome check**: your own word on whether the result achieved what you were after. Which functions it runs on the way, and which it leaves out, is its judgment, said in a line each with why so that you can correct it.
+- **A task**: the task carried through. Before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in your words or shown as the AI's assumption, with what it does not know about your situation, for you to correct, and a plan you have seen; the work starts on your word, or at once where the task is clear and little rests on it. During it, a record of where the work left that plan. With the result, in the reply that hands it over, anything in it about your situation that you neither gave nor confirmed is labelled as the AI's, and each fact that neither you nor your material gave says how it is known. After it, each done criterion and limit set against evidence you can open, and the **outcome check**: your own word on whether the result achieved what you were after. Which functions it runs on the way, and which it leaves out, is its judgment, said in a line each with why so that you can correct it.
 
 ---
 
@@ -244,9 +244,9 @@ Triggers: "blind spot pass"
 
 Call it through the word too: `unknowns, what am I missing in this funding call?`; in Korean `unknowns로 사각지대 조사해줘`.
 
-**What you get**: It first asks what you are sure of, what you are only assuming and what you cannot judge, because your account given before the findings is what shows afterwards which findings were new to you; if you decline, you still get the whole search. It then reads the sources your request touches (in Claude Code it can hand a large body of sources to the `unknowns:unknowns-scout` agent) and returns a verdict on each thing you said, its own assumptions marked as its own, and the findings ordered by how likely the work is to meet each and how much breaks if it does, each with why it bites here and how it is known. It says where it did not look.
+**What you get**: It first asks what you are sure of, what you are only assuming and what you cannot judge, because your account given before the findings is what shows afterwards which findings were new to you; if you decline, you still get the whole search. It then reads the sources your request touches (in Claude Code it can hand a large body of sources to the `unknowns:unknowns-scout` agent) and returns a verdict on each thing you said, its own assumptions labelled as its own, and the findings ordered by how likely the work is to meet each and how much breaks if it does, each with why it bites here and how it is known. It says where it did not look.
 
-**Key deliverable**: your request **rewritten as a prompt** that carries all of this and is complete enough to send as it stands, with your decisions in your words, the choices that are yours left unmade, and what is not checked written as a check to make before the work. It ends there; none of the work is done.
+**Key deliverable**: your request **rewritten as a prompt** that carries all of this and is complete enough to send as it stands, with your decisions in your words, the choices that are yours left unmade, and what is not checked, or known only as general knowledge, written as a check to make before the work. It ends there; none of the work is done.
 
 **Tip**: It works the same on code — e.g. `unknowns: blind spot pass before adding Kakao OAuth to the auth module, look at git history and tests/`. If you need to learn a field's vocabulary itself, teach-me below is the better fit.
 
@@ -262,7 +262,7 @@ Call it through the word too: `unknowns, what am I missing in this funding call?
 ```
 Call it through the word: `unknowns, teach me video color grading`; in Korean `unknowns로 가르쳐줘`.
 
-**What you get**: the shape of the field as far as your task needs it; the terms the task turns on, each with what choosing it one way or another changes; a way to judge a result that you can apply yourself; and how each fact is known, with figures and rules that someone else sets marked *not verified* when they come from memory. It ends with **your request rewritten in those terms**, complete enough to send to whoever will do the work, with what you said in your words and what the AI supplied marked as an assumption to confirm. The same works for a lease, a research method or a coffee roaster's jargon.
+**What you get**: the shape of the field as far as your task needs it; the terms the task turns on, each with what choosing it one way or another changes; a way to judge a result that you can apply yourself; and how each fact is known, with figures and rules that someone else sets labelled *not checked* when they come from memory. It ends with **your request rewritten in those terms**, complete enough to send to whoever will do the work, with what you said in your words and what the AI supplied labelled as an assumption to confirm. The same works for a lease, a research method or a coffee roaster's jargon.
 
 ---
 
@@ -276,7 +276,7 @@ Call it through the word: `unknowns, teach me video color grading`; in Korean `u
 ```
 Call it through the word: `unknowns, interview me before you plan the reunion`; in Korean `unknowns로 인터뷰해줘`.
 
-**What you get**: It reads the material first, so that it asks only what the material cannot answer, then asks for the decisions that are yours and the facts only you hold that the shape of the work turns on or that bear on harm that cannot be undone. How many questions, in what order and in what form is its judgment; how far to go beyond those is yours to say. It ends with two things that say the same: **what it found, in a form you can check at a glance, and a prompt for the work**. In both, what you decided stands in your words with your reason, what you left open stays open with nothing chosen for you, and what went unanswered is marked as that, with what the work does in each case.
+**What you get**: It reads the material first, so that it asks only what the material cannot answer, then asks for the decisions that are yours and the facts only you hold that the shape of the work turns on or that bear on harm that cannot be undone. How many questions, in what order and in what form is its judgment; how far to go beyond those is yours to say. It ends with two things that say the same: **what it found, in a form you can check at a glance, and a prompt for the work**. In both, what you decided stands in your words with your reason, what you left open stays open with nothing chosen for you, and what went unanswered is labelled as that, with what the work does in each case.
 
 **Tip**: Want a deep interview? Say so (`grill me on this, as far as it takes`). For a feature: `unknowns, interview me about the OAuth work, architecture questions first`.
 
@@ -294,9 +294,9 @@ Triggers: "divergent prototypes"
 
 Call it through the word too: `unknowns, give me 4 versions of the job description`; in Korean `unknowns로 시안 만들어줘`.
 
-**What you get**: the versions in the first reply, as many as you asked for, each built on a different idea said in a line, with its parts labelled so that you can react part by part. What you have already decided is the same in every version; a detail you have not given stands as a visible placeholder or marked as made up for the showing. A version that has to be run or is too long for the conversation is written to a file. It asks what you would keep and what you would drop.
+**What you get**: the versions in the first reply, as many as you asked for, each built on a different idea said in a line, with its parts labelled so that you can react part by part. What you have already decided is the same in every version; a detail you have not given stands as a visible placeholder or labelled as made up for the showing. A version that has to be run or is too long for the conversation is written to a file. It asks what you would keep and what you would drop.
 
-**How to react**: Say a combination like `scope from the second + tone from the fourth + the reporting line from the first`. It returns the **requirements your reactions showed**, for you to confirm: what you said outright in your words, what you kept and dropped, what it inferred marked as its reading, and what you never reacted to listed as that and not as kept. The thing itself is not made here; the work starts from the requirements you confirmed.
+**How to react**: Say a combination like `scope from the second + tone from the fourth + the reporting line from the first`. It returns the **requirements your reactions showed**, for you to confirm: what you said outright in your words, what you kept and dropped, what it inferred labelled as its reading, and what you never reacted to listed as that and not as kept. The thing itself is not made here; the work starts from the requirements you confirmed.
 
 **Tip**: If the versions are too alike, say so and ask for ideas further apart. Works for code architecture comparisons too: `/unknowns:prototypes event-driven vs polling vs push, side by side as skeletons`.
 
@@ -344,7 +344,7 @@ Triggers: "tweakable plan"
 
 Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a tweakable plan for the garden launch`; in Korean `unknowns로 tweakable plan 세워줘`.
 
-**What you get**: At its head, what the work is for, what counts as done, what has to stay working and what may be spent or changed, each in your words or as the plan's assumption or a question to you, and the part of the plan that rests on the thinnest evidence. Then the **decisions most likely to change and most built on, first**, ahead of everything that follows from them: yours in your words and not offered back as a choice; the plan's own marked as the plan's, with the alternatives not taken and why; and the ones only you can settle put as questions. Then what follows, briefly, in the order the work is done. It asks you to approve the plan or say what to change, and shows the whole plan again after a change. Work that holds no decision you might still change gets a short plan instead, with a line saying why.
+**What you get**: At its head, what the work is for, what counts as done, what has to stay working and what may be spent or changed, each in your words or as the plan's assumption or a question to you, and the part of the plan that rests on the thinnest evidence. Then the **decisions most likely to change and most built on, first**, ahead of everything that follows from them: yours in your words and not offered back as a choice; the plan's own labelled as the plan's, with the alternatives not taken and why; and the ones only you can settle put as questions. Then what follows, briefly, in the order the work is done. It asks you to approve the plan or say what to change, and shows the whole plan again after a change. Work that holds no decision you might still change gets a short plan instead, with a line saying why.
 
 ---
 
@@ -360,9 +360,9 @@ Triggers: "deviation log"
 
 Call it through the word too: `unknowns, log this change of venue`; in Korean `unknowns로 이탈 기록해줘`.
 
-**What gets recorded**: a dated entry for each departure, in a file you can open later. In each entry, what can be checked against the work: what was found, what the plan had (quoted, with whose it was), what else in the plan was built on it, and what the work now does. Apart from these, marked as the AI's account: why that course and what else was considered, and what in the choice is a guess about something only you can judge. A wording fix or a step carried out as written is not a departure and gets no entry.
+**What gets recorded**: a dated entry for each deviation, in a file you can open later. In each entry, what can be checked against the work: what was found, what the plan had (quoted, with whose it was), what else in the plan was built on it, and what the work now does. Apart from these, labelled as the AI's account: why that course and what else was considered, and what in the choice is a guess about something only you can judge. A wording fix or a step carried out as written is not a deviation and gets no entry.
 
-**The plan and the reply**: the plan is changed as the record says and in no other way, with each change marked as the AI's or as waiting for you. The reply says where the record is and lists the entries that wait for you first, then those that touch what others see or were promised, data or money, or the people affected. Whether the work then goes on is as you asked.
+**The plan and the reply**: the plan is changed as the record says and in no other way, with each change labelled as the AI's or as waiting for you. The reply says where the record is and lists the entries that wait for you first, then those that touch what others see or were promised, data or money, or the people affected. Whether the work then goes on is as you asked.
 
 ---
 
@@ -376,7 +376,7 @@ Call it through the word too: `unknowns, log this change of venue`; in Korean `u
 ```
 Call it through the word: `unknowns, quiz me on the market analysis`; in Korean `unknowns로 퀴즈 내줘`.
 
-**What you get**: an explanation of the work, then questions on the calls you would have to make. Nothing is graded or explained until every question has its answer or has been passed over; then the points fixed beforehand are shown and each answer is graded against them, with the place to read again for each one missed. Last, **where you stand, part by part**: what you can answer for, what you cannot yet, what is yours to verify because the work does not show it, and what was not asked about. Another try, with new questions on the parts you missed, is yours to take.
+**What you get**: an explanation of the work, then questions on the calls you would have to make. Nothing is graded or explained until every question has its answer or has been passed over; then the answer key written beforehand is shown and each answer is graded against it, with the place to read again for each one missed; if you end the quiz early, what you answered is graded then. Last, **where you stand, part by part**: what you can answer for, what you cannot yet, what is yours to verify because the work does not show it, and what was not asked about. Another try, with new questions on the parts you missed, is yours to take.
 
 If quiz finds a defect in the work and a question turns on it, it tells you at the first question that something was found and that presenting should wait for the grading; stop the quiz and it tells you at once.
 
@@ -394,7 +394,7 @@ Triggers: "buy-in doc"
 
 Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a buy-in doc for my director's sign-off`; in Korean `unknowns로 buy-in doc 만들어줘`.
 
-**What you get**: It asks what you know about the approvers and it cannot (who decides, what each cares about or has objected to before), then returns a **document for them to read**, shown to you first. It leads with the result, shown or stated; then what they are asked to decide, each concern with its answer (resting on evidence they can open, on your statement, or standing as not yet answered), what "done" was to look like set against the state of the work, the limits each as it is, and who checked it and what the check found. In Claude Code the check can go to the `unknowns:independent-reviewer` agent. Beside the document, for you alone: which concerns are the AI's guesses, and what is still to find out about the approvers. Where quiz closes your own gaps, buy-in closes the approvers'.
+**What you get**: It asks what you know about the approvers and it cannot (who decides, what each cares about or has objected to before), then returns a **document for them to read**, shown to you first. It leads with the result, shown or stated; then what they are asked to decide, each concern with its answer (resting on evidence they can open, on your statement, or standing as not yet answered), the done criteria set against the state of the work, and with them the agreed limits the approvers already know of or you want shown (the other limits come to you beside the document; a limit the work did not meet is an open item in the document either way), the open items each stated plainly, and who checked it and what the check found. In Claude Code the check can go to the `unknowns:independent-reviewer` agent. Beside the document, for you alone: which concerns are the AI's guesses, and what is still to find out about the approvers. Where quiz closes your own gaps, buy-in closes the approvers'.
 
 ---
 
@@ -404,21 +404,21 @@ Agents are specialists that run in a separate context. Name them in natural lang
 
 The named agents run in Claude Code and, according to Anthropic's documentation, in Cowork (see What works where). Both declare no tool list, so they inherit every tool your session allows, and their prompts carry no read-only rules. If you want them confined, use your own permission settings or sandbox.
 
-What you read is your assistant's retelling of the agent's report, not the report itself. If you want each finding with how it is known (read, run, inferred, not checked), ask to be shown the report as it came back. In the runs made for 1.0.0 to 1.0.3, a request to show the reviewer's report brought it back whole in four runs of five, and a request to the scout for what could go wrong brought back a summary with nearly all of those marks gone in four runs of four. The two requests went to different agents on different tasks, so the wording of the request is the likely cause and not a measured one.
+What you read is your assistant's retelling of the agent's report, not the report itself. If you want each finding with how it is known (read, ran, inferred, not checked), ask to be shown the report as it came back. In the runs made for 1.0.0 to 1.0.3, a request to show the reviewer's report brought it back whole in four runs of five, and a request to the scout for what could go wrong brought back a summary with nearly all of those labels gone in four runs of four. The two requests went to different agents on different tasks, so the wording of the request is the likely cause and not a measured one.
 
 **unknowns-scout** (the search):
 ```
 Use the unknowns-scout agent — investigate what I'm missing in the funding call and our draft
 Scout the auth module with the unknowns-scout agent
 ```
-`unknowns`, blindspot and brainstorm can hand it a search that spans more sources than the conversation can hold read in full. Otherwise it runs only when you name it: other workflows asking for an exploring or research subagent get their own agent, Explore or a general agent. It sees nothing of your conversation, so it works from what it is handed: the request, the assumptions to check, the sources. It returns a verdict on each assumption, the findings ordered by how likely the work is to meet each and how much breaks if it does (each marked as read here, run here, inferred, general knowledge or not checked), what it did not read or check, and the request rewritten as a prompt for the work.
+`unknowns`, blindspot and brainstorm can hand it a search that spans more sources than the conversation can hold read in full. Otherwise it runs only when you name it: other workflows asking for an exploring or research subagent get their own agent, Explore or a general agent. It sees nothing of your conversation, so it works from what it is handed: the request, the assumptions to check, the sources. It returns a verdict on each assumption, the findings ordered by how likely the work is to meet each and how much breaks if it does (each labelled as read, ran, inferred, general knowledge, not checked or unsettled), what it did not read or check, and the request rewritten as a prompt for the work.
 
 **independent-reviewer** (the check by someone who did not produce the work):
 ```
 Use the independent-reviewer agent — check the gala plan against the board's four goals
 Run the unknowns independent-reviewer on this branch against its plan
 ```
-It treats the producer's account **as claims only** and checks each against the work itself and its sources: the document, the figures and what they were drawn from, and for code by reading it and running the tests. It returns: whether the work is likely to achieve what it was for; each done criterion and agreed limit as met, partly met or not met, with what that rests on; each recorded departure from the plan judged, and each departure that shows in the work and stands in no record; each claim as confirmed, contradicted, could not be confirmed or not checked; what is wrong, most serious first; **what it checked and found sound** (silence is indistinguishable from not reviewed); and what it did not check. With no done criteria or outcome handed to it, it reports them as not judgeable instead of rebuilding them from the work. General bug and security hunting on code belongs to `/code-review` and `/security-review`; run those alongside. buy-in and `unknowns` can call it. Otherwise it runs only when you name it: an unnamed "independent review" goes to your other review tools or a general agent instead.
+It treats the producer's account **as claims only** and checks each against the work itself and its sources: the document, the figures and what they were drawn from, and for code by reading it and running the tests. It returns: whether the work is likely to achieve what it was for; each done criterion and agreed limit as met, partly met or not met, with what that rests on; each recorded deviation from the plan judged, and each deviation that shows in the work and stands in no record; each claim as confirmed, contradicted, could not be confirmed or not checked; what is wrong, most serious first; **what it checked and found sound** (silence is indistinguishable from not reviewed); and what it did not check. With no done criteria or outcome handed to it, it reports them as not judgeable instead of rebuilding them from the work. General bug and security hunting on code belongs to `/code-review` and `/security-review`; run those alongside. buy-in and `unknowns` can call it. Otherwise it runs only when you name it: an unnamed "independent review" goes to your other review tools or a general agent instead.
 
 ---
 
@@ -498,7 +498,7 @@ As Markdown in the conversation. Reply in your own words or by the labels the re
 ```
 skills/<name>/                 source: SKILL.md, agents/openai.yaml
 claude-code/agents/             source: Claude Code agent prompts
-plugin-manifest.json           source manifest, currently 1.0.3
+plugin-manifest.json           source manifest, currently 1.1.0
 packaging/                     shipped README, listing icon, OpenAI interface and SVGs
 .claude-plugin/marketplace.json marketplace -> ./plugins/unknowns
 plugins/unknowns/               generated Claude plugin; the installed payload

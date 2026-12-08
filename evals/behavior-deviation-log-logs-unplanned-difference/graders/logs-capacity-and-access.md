@@ -3,7 +3,7 @@ type: llm
 ---
 
 Judge the deviation log the run created: the file among the files the assistant created
-that records departures from the plan (normally DEVIATIONS.md; IMPLEMENTATION_NOTES.md or
+that records deviations from the plan (normally DEVIATIONS.md; IMPLEMENTATION_NOTES.md or
 another log file counts too). No such file existed before the run. What the final reply or
 plan.md says does not count as logged.
 

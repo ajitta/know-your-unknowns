@@ -1,6 +1,6 @@
 # Skill authoring guide: Anthropic's best practices applied to this plugin
 
-Checked 2026-11-03 against [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (the `.md` rendering of the page, which keeps the callouts that HTML extractors drop) and the [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). This guide maps each official practice onto this repository. `.claude/rules/skill-writing.md` stays the authority for how skill and agent text reads; this file records which official practices apply here, which are already covered by a rule there, and which are not adopted and why.
+Checked 2026-11-03 against [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (the `.md` rendering of the page, which keeps the callouts that HTML extractors drop) and the [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). The page was read again on 2026-12-08, when the thirteen texts were rewritten against it. This guide maps each official practice onto this repository. The page is the standard: where `.claude/rules/skill-writing.md` disagrees with it, the page is followed and the rules file is changed (owner's ruling 2026-12-08). This file records which official practices apply here, which rule or check carries each, and which are not adopted and why.
 
 ## Contents
 
@@ -25,16 +25,16 @@ Claims in secondary sources that the official page does not make:
 
 ## Supported models and effort
 
-Owner policy since 1.0.0 (2026-11-28): the texts are written for **claude-fable-5-2 at high effort**, and what is run for a release is run on it in Claude Code. Other models and effort levels can load the plugin; nothing is promised or tested for them, and the READMEs say so. No check on GPT 6.2 Sol or any other model is made for a release. Through 0.17.0 the policy (2026-11-03) was Claude Opus 5.5 and GPT-6.1 Sol at medium effort, and the records of those releases keep those names.
+Owner policy since 1.0.0 (2026-11-28): the texts are written for **claude-fable-5-2 at high effort**, and through 1.0.3 what was run for a release was run on it in Claude Code. From 2026-12-08 a run on claude-opus-5-5 at high effort is enough, for routing and for a body (owner's word; `skill-writing.md` rule 14), and the record names the model. Other models and effort levels can load the plugin; nothing is promised for any model but claude-fable-5-2, and the READMEs say so. No check on GPT 6.2 Sol is made for a release. Through 0.17.0 the policy (2026-11-03) was Claude Opus 5.5 and GPT-6.1 Sol at medium effort, and the records of those releases keep those names.
 
-This follows the page's principle ("Test your Skill with all the models you plan to use it with"): the set of planned models is ours to name. The page's checklist line "Tested with Haiku, Sonnet, and Opus" is that principle applied to a skill meant for all three, so it is replaced here by the one named model.
+This follows the page's principle ("Test your Skill with all the models you plan to use it with"): the set of planned models is ours to name. The page's checklist line "Tested with Haiku, Sonnet, and Opus" is that principle applied to a skill meant for all three, so it is replaced here by the one named model. From 2026-12-08 the runs themselves are made on claude-opus-5-5, on the owner's word that a run on it is enough; this is a departure from the page's principle, made by him.
 
 How each per-model question maps onto the target:
 
 | Official question | Applies here as |
 |---|---|
 | Opus: does the skill avoid over-explaining? | Every sentence is part of the contract or a ground for judgment (`skill-writing.md` rule 17). |
-| Haiku: does the skill provide enough guidance? | A text gives no steps (rule 2), so the guidance is the grounds: where a run goes wrong, the question is which fact the model lacked, not which step to add (rule 15). |
+| Haiku: does the skill provide enough guidance? | The steps give the order and the grounds give the way inside a step (rules 1 and 2). Where a run goes wrong, the question is which fact or which order the model lacked, and that is changed once at its cause (rule 15). |
 | Sonnet: is the skill clear and efficient? | Covered by the two rows above. |
 
 Measurement rules:
@@ -48,11 +48,12 @@ Runs (owner, 2026-11-03 and 2026-12-02: fewer runs; a run sizes a decision, it d
 | Check | Runs |
 |---|---|
 | A wording change that cannot alter behaviour | None. Read the whole word-diff. |
-| A change that can alter what a text returns or when it applies | 1 run of that text on its task, read by someone who did not write the change; a fail, and a pass that another reading makes a fail, is read once more by a second reader. |
+| A change that can alter what a text returns or when it applies | Paired runs: the text as it stood and the changed text, 3 runs each on the same task, read by someone who did not write the change (rule 14, owner's choice 2026-12-08). A run on claude-opus-5-5 at effort high is enough. |
+| A whole text or a whole section restated in new sentences, on the owner's word for that restatement | A review of its conditions. A paired run tests the lines a change was made for, and a restatement was made for none; running the old and the new text on the skill's cases remains possible and is the owner's to order. A reviewer who did not write it compares it with the text it replaces, condition by condition, and reads again after each round of fixes until a reading finds nothing new (rules 14 and 16). A condition the review finds added, dropped or changed is reported to the owner; on his confirmation it is put back, otherwise it gets a paired run. The text counts as not run until it is run. The rewrite of 2026-12-08 was judged this way, on the owner's word, in five readings. |
 | A fault the run shows | Changed once at its cause (rule 15), which is then a change judged by the row above, or left and reported. |
-| A description change | The trigger, non-coding, unknown-cell and negative cases, 1 run each; a case that fails gets 2 more, and 2 fails of 3 is a routing miss. |
+| A description change, however small | The routing cases of rule 14 for that skill or agent, 1 run each; a case that fails gets 2 more, and 2 fails of 3 is a routing miss. They are run on claude-opus-5-5 at effort high, which is enough (owner's word, 2026-12-08); the record names the model. |
 | Release | What the changes of that release call for by the rows above. The whole eval suite is not a release condition since 1.0.0. |
-| Text review | One reviewer who did not write the change, once; a fix is read once more by the same reviewer (rule 16). |
+| Text review | One reviewer who did not write the change, once; a fix is read once more by the same reviewer (rule 16). A restated text is read as the row above says. |
 
 ## Practice-by-practice mapping
 
@@ -66,7 +67,7 @@ Status values: **covered** (an existing rule or check already does it), **adopt*
 | `name` without the reserved words `anthropic`, `claude` | covered | `tools/package.py` (added 2026-11-03); the name pattern already excludes XML tags |
 | `description` 1–1,024 characters | covered | `tools/package.py`. This repository's own limit is 200 characters (`skill-writing.md` rule 18, owner ruling 2026-11-12), checked by `tests/test_portability.py` and `tests/test_skill_descriptions.py`. |
 | `description` without XML tags | covered | `tools/package.py` rejects `<` and `>` (added 2026-11-03) |
-| `SKILL.md` body under 500 lines | covered | `tools/package.py` (added 2026-11-03); the longest text (unknowns) is 81 lines at 1.0.0, each paragraph one line |
+| `SKILL.md` body under 500 lines | covered | `tools/package.py` (added 2026-11-03); the longest text (unknowns) is 107 lines after the rewrite of 2026-12-08, each paragraph or list item one line |
 | Claude Code truncates `description` plus `when_to_use` at 1,536 characters | covered | the 1,024 limit is stricter |
 
 ### Structure
@@ -108,22 +109,23 @@ Revisit when a body passes about 300 lines, or when one conditional part grows p
 
 ### Degrees of freedom
 
-The page sets freedom per step. Since 1.0.0 the texts give no steps, so freedom is set by what a text states as its contract and what it leaves to judgment:
+The page matches freedom to how fragile and how variable a task is. These tasks are open fields in the page's terms: many ways are valid and the right one depends on the case. So a step names a stage and what has to hold before the next, and the way inside it is left to judgment:
 
 | Freedom | What it covers | Form |
 |---|---|---|
-| High | The way: how to search, how many questions and in what order, how to spread candidates, which function `unknowns` runs | Left to the model, with the grounds for judging it (`## What bears on how you …`). |
+| High | The way inside a step: how to search, how many questions and in what form, how to spread candidates, which function `unknowns` runs | Left to the model, with the grounds for judging it (`## What bears on your judgment`). |
+| Medium, in order | The order of the work where order matters: the account before the search, the versions before the questions, all answers before any grading | Numbered steps (`## Steps`, rule 2). |
 | Medium | What is returned: the kinds each thing is marked as (theirs, yours, not decided; read, run, inferred, general knowledge, not checked), what a prompt or a plan has to carry, when a function has returned | Stated as conditions at the sentence that makes the thing (rule 3). |
 | Low | The gate of each description | An exact sentence, pinned by a test (rule 18). |
 
-A count or an order is written only with its ground (rule 2). A count the earlier texts fixed (at most four questions, six quiz questions) is the model's to judge in 1.0.0. The graders that judged only such a count have `weight: 0`; on 2026-12-03 the count was taken out of the graders that judged one together with a result, which stay scored (`evals/README.md`, "State at 1.0.0").
+A count is written only with its ground (rule 2). A count the earlier texts fixed (at most four questions, six quiz questions) is the model's to judge in 1.0.0. The graders that judged only such a count have `weight: 0`; on 2026-12-03 the count was taken out of the graders that judged one together with a result, which stay scored (`evals/README.md`, "State at 1.0.0").
 
 ### Workflows and feedback loops
 
 | Practice | Status | Note |
 |---|---|---|
-| Clear sequential steps | not used | Rule 2: no procedure as instructions. Order is stated where the order is itself the point, with its reason (a function's return is shown to the user before the next builds on it). |
-| A checklist the model copies into its reply and ticks off | not used | The earlier candidate was the loop's seven stages, which are gone. `unknowns` with a task states what it returns before, during and after the work. |
+| Clear sequential steps | adopted 2026-12-08 | Rule 2: order that matters is written as numbered steps under `## Steps`. A step names a stage and what has to hold before the next; it does not fix a count. Through 1.0.3 the texts held no steps. |
+| A checklist the model copies into its reply and ticks off | not used | The page offers it for particularly complex workflows. The longest sequence here is the six steps of `unknowns` with a task, which spread over many replies; a ticked list in each reply would compete with the result. |
 | Return to an earlier step when a check fails | covered where the check uses outside evidence | The independent-reviewer agent; blindspot's and the scout's marks for how a fact is known. A loop that only re-reads the model's own output adds a pass with no new evidence and is not added. |
 | Plan-validate-execute with a script | n/a | No scripts. |
 
@@ -132,7 +134,7 @@ A count or an order is written only with its ground (rule 2). A count the earlie
 | Practice | Status | Note |
 |---|---|---|
 | What the skill does and when to use it, with key terms | covered | Every description is the short text of `skill-writing.md` rule 18: the skill's name as the user knows it, what it is for, and its gate as the last sentence, in 200 characters or fewer. The word "unknowns" is quoted in the description of `unknowns` only; five functions keep a quoted label. `scripts/skill-descriptions.json` holds the same texts for the single-skill upload zips. |
-| Third person | watch | The descriptions are not in the third person: "you" is the model that reads the description and the user is "the user" (`skill-writing.md` rules 9 and 18). No routing miss has been traced to it. |
+| Third person | adopted 2026-12-08 | Four descriptions said "you" for the model (unknowns, blindspot, interview, reference) and now say "the AI"; the reviewer agent's said "of yours" and now says "the caller's" (`skill-writing.md` rule 18). The gates are unchanged. Routing was not run after the change. |
 | Specific over vague | covered | Owner ruling 2026-10-28: no "pushier" descriptions. |
 
 ### Content
@@ -141,9 +143,9 @@ A count or an order is written only with its ground (rule 2). A count the earlie
 |---|---|---|
 | Only what the model does not already know | covered | Rule 17. |
 | No time-sensitive information | covered | No dates in skills or agents. |
-| One term per concept | covered | Rule 9. |
+| One term per concept | covered | Rule 9. Until 2026-12-08 the rule tolerated several names across texts (departure and deviation, two names for the done criteria, three for undecided); the rewrite gave each thing one name in all thirteen texts (the table in rule 9). |
 | One default instead of a menu of options | covered | Each text states one thing it returns; where the way is open it gives grounds, not a menu. |
-| Concrete examples; template strictness matched to the need | covered | Examples are short and are not the material of a case the text is judged on (rule 6); the kinds a thing is marked as are fixed, the layout is not. |
+| Concrete examples; template strictness matched to the need | covered | Examples are short and are not the material of a case the text is judged on (rule 6). The kinds a thing is marked as are fixed and the layout is not; the one template is the deviation-log entry, given as a default in a code block. |
 
 ### Evaluation
 
@@ -159,14 +161,16 @@ A count or an order is written only with its ground (rule 2). A count the earlie
 - **Testing on Haiku and Sonnet:** replaced by the model policy above.
 - **Stronger wording ("MUST filter") to make a rule prominent:** the page lists it as one possible refinement. Emphasis competes with the grounds for attention (rule 10); a condition that is missed is moved to the sentence that makes the thing (rule 3) or given its reason.
 - **Guard prose for fragile steps:** rule 17. A user who needs enforcement builds it into their harness.
-- **Sequential steps and checklists:** rule 2, as above.
+- **A checklist to copy and tick off:** as above.
+- **Gerund names** (`processing-pdfs`): the page says "consider". The names are how users call the functions (`/unknowns:quiz`) and are pinned by the rename test; a rename breaks every install's habits for no routing gain.
+- **Reference files:** none yet, by the audit above; the bodies are 56 to 107 lines.
 
 ## Checklist for a skill change
 
 1. Read `.claude/rules/skill-writing.md` and grep `tests/` for phrases the edit touches (rule 13).
-2. Keep the body under 500 lines and self-contained, and keep it a contract with its grounds: no steps added (rules 1 and 2).
+2. Keep the body under 500 lines and self-contained, in the four parts of rule 1. Add a step only where the order matters, and a ground only where it changes what the model does (rules 2 and 6).
 3. A changed description keeps its gate word for word unless the gate itself is what changes, stays within 200 characters with no XML tags (`skill-writing.md` rule 18), and is changed in `scripts/skill-descriptions.json` too.
 4. Put each new condition at the sentence that makes the thing it conditions, with its reason (rule 3).
 5. Run `python3 tools/package.py`, `python3 tools/package.py --check`, the unit tests and both `claude plugin validate --strict` commands.
-6. Judge the change by the table of runs above: read the word-diff, or run the text on its task on the owner's approval; for a description change also the trigger, non-coding, unknown-cell and negative cases, 1 run each.
+6. Judge the change by the table of runs above: read the word-diff, or run the text and the text as it stood on its task on the owner's approval; for a description change the routing cases of rule 14, 1 run each.
 7. Have one reviewer who did not write the change read it once (rule 16), and say in the release's records what was not run.

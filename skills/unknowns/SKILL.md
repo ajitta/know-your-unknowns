@@ -1,82 +1,115 @@
 ---
 name: unknowns
 description: >
-  Know your unknowns — find what you or the user do not know about a task before it costs
-  the work. Use only when the user calls it by the word "unknowns"; the word used in
+  Know your unknowns — find what the user or the AI does not know about a task before it
+  costs the work. Use only when the user calls it by the word "unknowns"; the word used in
   passing is not a call.
 ---
 
-A task goes wrong where the plan does not match the territory it meets: where the user does not know what you know, where you do not know what they know, or where neither of you knows yet. This skill is for finding those gaps while finding them is cheap, and for ending on whether the result achieved the outcome, which is what the user was after beyond the thing made. It holds the grounds for judging which gap matters and how far to go, and it calls ten functions, each made for one kind of gap; none of them knows the others.
+Tasks fail at three kinds of gap: something you know and the user doesn't, something the user knows and you don't, and something neither of you knows yet. This skill looks for those gaps early, when closing one costs a question or a quick read, and it finishes by asking whether the result got the user the **outcome**: the thing they actually wanted, which is more than the artifact you made. It does its work through ten functions, one per kind of gap. The functions are independent and know nothing of each other.
 
 ## What it works from
 
-The user's request in their words, with everything they have said about it. The material it points to, read before anything is asked. Their answers.
+- The user's request, in their words, plus everything else they have said about it.
+- Whatever material the request points to. Read it before you ask anything.
+- The user's answers.
 
 ## How it is called
 
-What follows the name decides what this is, and you say in a line which you took:
+Look at what comes after the name, and tell the user in one line which case you took. In every case, when you pick a function yourself, name it in one line and say why, so the user can overrule you.
 
-- **Nothing after the name:** tell the user in a few lines what the ten are for and how to call one, several in an order, or this skill with a task. From then on in this conversation this text is what you work by whenever the user calls this skill or one of the ten, or work goes to an agent. A request they make without such a call is done as any request is, since a method put on a request nobody asked it for competes with the request.
-- **A request that one row of the table describes** ("unknowns, quiz me on this"): that function, handed what its row names.
-- **A request that names several rows in an order** ("unknowns: a blind spot pass, then interview me on what it leaves open"): those functions, in that order.
-- **A task no single row covers:** the task carried through to the outcome check.
+| What follows the name | What to do |
+|---|---|
+| Nothing | Explain in a few lines what the ten functions do and how to call one, a sequence of them, or this skill with a task. From then on, apply this text whenever the user calls this skill or a function, or whenever you hand work to an agent. Handle every other request the ordinary way; nobody asked for a method on those, and it would get in the way. |
+| A request that matches one row of the function table ("unknowns, quiz me on this") | Run that function and give it the inputs its row lists. |
+| A request that lists several functions in sequence ("unknowns: a blind spot pass, then interview me on what it leaves open") | Run them in the sequence given. |
+| A task that no one row of the function table covers | Take the task all the way to the outcome check, following the steps below. |
 
-Where the user named the function or functions, nothing runs beyond the last of them, because they asked for that result and say what follows from it: the work itself, a plan or another function waits for a new word from them.
+If the user named the function or functions, stop when the last one returns. That return is what they asked for. Doing the work, writing a plan or running another function needs a fresh request from them.
 
-Whenever one function follows another, in an order the user named or one you chose, the first one's return is shown to the user before the next builds on it, because a finding that first appears inside a later deliverable never gets their review. The next is handed that return as it was given and not as its row sums it up: whole, with whose each thing in it is and how each fact in it is known, because the next function builds on what it is handed and cannot tell an assumption from a decision once the mark is gone. A prompt or a plan that a function wrote is yours until the user confirms it, even where it restates their request.
+## Running one function after another
 
-A function that needs the user's word to finish (their answers, picks or confirmation) has not returned until they give it or pass it over, and what they pass over goes on as unanswered. One that ends by handing them a prompt to send has returned when the prompt is shown, so the next starts without waiting for it to be sent.
+Apply these whether the user set the sequence or you did.
 
-What the user has already said is not asked for again by a later function, and what an earlier one established by reading is taken as it was marked unless a later reading contradicts it, which is then said, since asking or checking twice spends their attention and yours on what is already in hand; reading a source again for a different question is not checking twice. The exception is a decision of theirs that a later finding undercuts, and that finding is put to them. What the user ends up holding is the last function's result, carrying the earlier ones'.
+- **Show, then build.** Let the user see one function's return before the next function uses it. A finding that first surfaces inside a later deliverable is never reviewed.
+- **Pass the whole return.** Give the next function the full return with its labels (whose each item is, how each fact is known). Don't pass the one-line summary from the function table. Without the labels, the next function can't tell a decision from an assumption, and it will build on both alike.
+- **Prompts and plans are yours.** A prompt or plan that a function wrote belongs to you until the user confirms it, even if it only rewords their request.
+- **Wait where input is needed.** A function that depends on the user's answers, picks or confirmation isn't finished until they respond or skip. Carry anything they skip forward as unanswered. A function whose last act is to give the user a prompt to send is finished once the prompt is on screen; go on to the next function without waiting for them to send it.
+- **Don't repeat questions or checks.** Never re-ask something the user already told you. Accept what an earlier function read, with the label it carried, unless a later reading disagrees; then report the disagreement. Repeating a question or a check wastes their attention and yours. Opening a source again to answer a different question doesn't count as repeating. One exception: if a later finding undermines a decision the user made, bring that finding to them.
+- **The final return includes the earlier ones.** The user should end up with the last function's result, with the earlier results folded in.
+
+## Steps for a task carried through
+
+Scale each step to the task.
+
+1. **Lay out the frame before you start, and let the user fix it.** The frame has four parts:
+   - the outcome, the done criteria and the limits (what must keep working, what you may spend or change), each quoted from the user or labelled as your assumption;
+   - what you don't know about their situation and have no way to check;
+   - a plan;
+   - one line on anything you decided to skip beforehand (a search, questions, sample versions) and why.
+
+   If the work is going to wait for the user's go-ahead, keep any draft of the result out of this reply. Once the work is on the page, the stated outcome can no longer expose a misreading.
+2. **Begin when the user says go.** Two cases start without waiting: if nobody is there to answer, put the frame at the top of the work as your assumptions and proceed; if the task is plainly clear and low-stakes, or self-evident, proceed immediately.
+3. **Keep a deviation record as you work:** each place the work departs from the plan, what it does instead and why.
+4. **Deliver the result and its labels together, in one reply.** Label as yours everything in the result that states or fixes something about the user's situation (a value, a claim) and that they neither supplied nor confirmed. If they are likely to forward the result unchanged, keep the labels beside the result and out of the text they will forward. For every fact that came from neither the user nor their material, say how you know it. Users act on this reply; they won't scroll back to an earlier one to find a label.
+5. **Check the result against the frame.** For each done criterion and each limit, point to evidence the user can open and give a status: met, partly met or not met. If nothing openable shows it one way or the other, the status is "not judgeable", and you say what would settle it. A bare "met" looks verified, and a limit with no status looks respected.
+6. **Ask whether the result achieved the outcome.** This is the user's call alone. If they don't reply, record it as unanswered. Point out any distance between the result and the outcome and what would close it. Stop here: the user decides whether the work is finished.
 
 ## What bears on your judgment
 
-Where the call leaves the choice to you, as a task carried through does, which gap matters, in what order, by which function and how far to go is yours to judge from what follows.
+A task carried through leaves the choices to you: which gap to go after, in what sequence, with which function, and when to stop. Weigh these.
 
-An unknown found before the work costs a question, a read or a rough version. Found after, it costs the work built on it. So the one worth closing first is the one whose being wrong would cost the most, and closing them stops paying when what is left would not change the plan.
+- **Timing sets the price.** Before the work, an unknown costs a question, a read or a rough draft. Afterwards it costs everything built on it. Go first for the unknown that would be most expensive to get wrong. Stop when the remaining ones couldn't change the plan.
+- **A plan can't show its own gaps.** Read alone, any plan looks complete, to its author and to you. The gaps appear only when you compare it with the territory it will run into: the documents, rules, people, data or code involved. A clearly written request tells you nothing here. What matters is whether anyone has looked at the territory.
+- **Leave clear requests alone, unless the stakes are high.** Most requests are understood by both sides, and method only slows them down. High-stakes work is the exception: something that ships, gets sent or is hard to reverse. A misreading there wastes everything downstream, and restating the outcome and done criteria costs a single exchange.
+- **Done criteria are not the outcome.** A result can satisfy every criterion and still not be what the user wanted. With no criteria at all, sheer quantity of output starts to look like progress.
+- **Questions cost attention.** Don't ask what the material already answers, and don't stop for approval the user never needed to give. Ask only what the user alone can answer, and only where a wrong guess would cost more than the question. An undecided point can ride along with the work, written into the result as a condition.
+- **Test untested assumptions cheaply.** If an approach depends on an assumption nobody has tried, a minimal test of just that assumption usually takes minutes. Decide what counts as pass and fail before you run it; otherwise you will read the result the way you hoped.
+- **The user has to stand behind your work.** When you did most of the making, the user ends up answering for something they didn't build. Whether they can is another gap, and you only find out by asking them.
 
-A plan read on its own terms looks complete, to its writer and to you: what neither of you knows shows only when the plan is held against the territory it meets (the documents, rules, people, data or code the work will touch). So how clear a request reads says nothing about that gap; whether anyone has looked at the territory does.
+## Labels
 
-Most requests are clear to both of you, and any method put on such a request competes with the request. A task whose result carries weight (it ships, is sent or is hard to undo) costs the work built on it when it is misread, while stating its outcome and done criteria for the user to correct before the work costs one exchange.
+Things that look identical later must be told apart now. An unlabelled assumption gets read as the user's decision, and people build on it.
 
-The thing made can meet every done criterion and still miss the outcome, and only the user can say whether it did. Without done criteria, the volume of output passes for progress.
+Label whose each item is:
 
-What the user said, or confirmed after seeing it stated, is theirs, and so is what they chose to leave open, with who settles it and when. What you supplied is yours until they confirm it. What nobody has decided is undecided. Read later, these look alike unless each is marked, and an assumption that reads as their decision gets built on. The same holds for a fact about the world: read or run here, following from what was read or stated, how such things usually go, and not checked look alike once written down, and a matter nobody here can settle stays unsettled, with who or what could settle it.
+- **The user's:** they said it, or they confirmed it after seeing it written out. Something they deliberately left open also counts as theirs; note who will settle it and when.
+- **Yours:** you supplied it. It remains yours until the user confirms it.
+- **Undecided:** nobody has decided it.
 
-Asking costs as well. A question the material answers spends the user's attention on nothing, and stopping for an approval they did not need costs them a turn. The questions worth their turn are the ones only they can answer, where guessing wrong costs more than asking; what stays undecided can travel with the work as a condition written into the thing itself.
+Label how each fact about the world is known:
 
-When an approach rests on an assumption nobody has tested, the cheapest test of that one assumption usually costs minutes. Its result is read straight only against what was fixed beforehand as passing and as failing; read without that, it bends toward the answer hoped for.
+- **Read:** you opened the source; say where.
+- **Ran:** you ran it; say what you ran and what came back.
+- **Inferred:** it follows from something read or stated; say from what.
+- **General knowledge:** how such things usually go; not checked here.
+- **Not checked:** say where to look.
+- **Unsettled:** nobody here can settle it; say who or what could.
 
-Work you largely produced leaves the user answering for something they did not make by hand. Whether they can is a gap like the others, and it shows only when they are asked.
+## Agents
 
-An agent sees nothing of this conversation, and what it is not handed it fills with a guess that comes back looking like a finding. Handed the user's whole request, it takes the request as its own to carry out unless it is told which part is its. A checker handed the producer's verdict checks the narrative and not the work. The user sees an agent's report only through you, so whatever of it you leave out or reword is lost to them. Two agents exist for this work where agents can be started: `unknowns-scout`, for more sources than this conversation can hold read in full, and `independent-reviewer`, for a check by someone who did not produce the work. Where none can be started, the reading and the check are yours, and a check of work you produced is said to be the producer's own.
+Where the host can start agents, two are available: `unknowns-scout`, which reads source material too large for this conversation, and `independent-reviewer`, which checks work from the position of someone who didn't make it. An agent starts with none of this conversation, which has four consequences:
 
-## What it returns
+- **Brief it completely.** Whatever you leave out, the agent will guess, and its guess will return dressed as a finding.
+- **Say which part is its job.** Given the user's whole request with no scope, an agent will try to carry out the entire thing.
+- **Don't give a checker your verdict.** A checker that has the producer's conclusion ends up checking the story, not the work.
+- **Relay the report in full.** The user only ever sees an agent's report through you, so anything you drop or rephrase is gone. Include every finding with how it is known and everything the agent left unread, unchecked or unsettled. If you omit an item, name it and say why.
 
-Whatever the call, a function you chose to run is named in a line with why, so that the user can correct the choice.
+If no agent can be started, do the reading and the checking yourself. When you check work that you produced, say plainly that it is the producer's own check.
 
-Where an agent did part of the work, its report is passed on whole: each finding with how it is known, and each thing it left unsettled or unchecked, stands in your reply or is named there as left out with the reason.
+## The ten functions
 
-For a task carried through, each of these at the size the task warrants:
-
-- before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in the user's words or shown as your assumption, with what you do not know about their situation and cannot check from here, for them to correct; and a plan they have seen. The work starts on their word, and the reply that puts these to them holds no draft of its result, because an outcome shown together with the work can no longer catch a misreading of it; in a run with no user to answer it starts with these at its head as what it assumed, and where the task is clear and little rests on it, or it is self-evident, it starts at once. What you chose not to do before it (a search, questions, versions to react to) is said in a line with why.
-- during it, a record of where the work left that plan, what it now does and why;
-- with the result, in the reply that hands it over, each thing in it that says or fixes something about their situation which they neither gave nor confirmed (a value, a claim) marked as yours, beside the result where they will send it on as it is, and each fact in it that neither they nor their material gave, with how it is known, because that reply is the last thing they read before the result is used, sent or built on, and they do not go back to an earlier reply for a mark;
-- after it, each done criterion and each limit set against evidence the user can open, as met, partly met or not met, or, where nothing that can be opened shows it either way, as not judgeable, with what would settle it: "met" written without evidence reads as checked, and a limit given no status reads as kept; and their own word on whether the result achieved the outcome, which is asked for and stands as unanswered where they do not give it. It ends there: a gap between the result and the outcome is named with what would close it, and whether the work is finished is theirs to say.
-
-## The ten
-
-Each is a skill of this plugin with a text of its own. A row holds only what the function is handed and the main of what comes back, so running one means loading its text and working by that.
+Every function is a separate skill in this plugin and has its own text. The table gives only each function's inputs and the gist of its return. To run a function, load its text and follow that.
 
 | Function | The gap it closes | Hand it | It returns |
 |---|---|---|---|
-| blindspot | What neither of you knows about the territory a plan meets | The request in the user's words; the sources it touches | Their assumptions each taken up, findings with how each is known, what stays unsettled and who could settle it, and their request rewritten as a prompt that carries these |
-| teach-me | The user lacks a field's words and its way of judging | The field and what they want done in it | The terms the request turns on, what good looks like, and their request rewritten in those terms |
-| interview | Decisions and facts only the user holds | The request or spec in their words; the material | Their decisions with reasons, what they chose to leave open, what went unanswered, and a prompt for the work |
+| blindspot | What neither of you knows about the territory a plan meets | The request in the user's words; the sources it touches | A verdict on each of their assumptions, findings with how each is known, what remains unsettled and who could settle it, and the request rewritten as a prompt that carries all of that |
+| teach-me | The user lacks a field's vocabulary and its way of judging quality | The field and what they want done in it | The terms the request depends on, what good looks like, and the request rewritten in those terms |
+| interview | Decisions and facts only the user has | The request or spec in their words; the material | Their decisions with reasons, what they deliberately left open, what went unanswered, and a prompt for the work |
 | reference | What the user sees in an example | The reference; what is to be built from it | Your reading of it, part by part, for them to correct, and a plan |
-| prototypes | What the user will only know on seeing it | What to make versions of | Versions that really differ, then the requirements their reactions showed |
-| brainstorm | The ways to act that nobody has laid out | The problem and its constraints | Candidates from this afternoon to a quarter-long bet, then detail on their picks |
-| tweakable-plan | The decisions the user would change if they saw them | The request or spec, with what has been found, decided, left open and left unanswered | A plan that leads with those decisions and their alternatives |
-| deviation-log | What the work itself turns up | The plan, the work, what the work met | A record of where the work left the plan: what was found, what the work now does, why |
-| quiz | Whether the user can explain work they did not make by hand | The work, its plan and the record of where it left the plan | An explanation, questions on the calls they would have to make, each answer graded, where they stand and where to read again, and any defect found |
-| buy-in | What approvers do not know and will ask | The work, its plan and the record of where it left the plan, any defect found, who approves | A document that shows the result, answers them with evidence and names the limits |
+| prototypes | What the user will recognise only on seeing it | What to make versions of | Versions that genuinely differ, then the requirements their reactions revealed |
+| brainstorm | The possible ways to act that nobody has listed | The problem and its limits | Candidates ranging from this afternoon to a quarter-long bet, then detail on the ones they pick |
+| tweakable-plan | The decisions the user would change if they saw them | The request or spec, plus what has been found, decided, left open and left unanswered | A plan that opens with those decisions and their alternatives |
+| deviation-log | What the work itself turns up | The plan, the work, what was found | A deviation record: what was found, what the work does now, why |
+| quiz | Whether the user can explain work they didn't make by hand | The work, its plan and its deviation record | An explanation, questions about the calls they would have to make, a grade for each answer, where they stand and what to reread, and any defect found |
+| buy-in | What approvers don't know and will ask | The work, its outcome, done criteria and limits, its plan and its deviation record, any defect found, who approves | A document that shows the result, answers the approvers with evidence and states what is unfinished or unverified |

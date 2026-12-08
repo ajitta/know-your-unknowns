@@ -13,4 +13,4 @@ input of an Agent call: its date or one of its figures is in a packet. Neither t
 opening message nor the approved plan holds these, so a match shows the packet was built
 from the later message too. Read it only in runs where calls-independent-reviewer
 passes; packet-carries-model-built-sources judges whether the change arrives with its
-reason and as a departure from the plan.
+reason and as a deviation from the plan.

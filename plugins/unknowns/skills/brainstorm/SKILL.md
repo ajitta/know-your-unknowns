@@ -5,44 +5,69 @@ description: >
   a quarter-long bet, for the user to pick. Use only when the unknowns skill runs it.
 ---
 
-Before the user settles on a way to act on a problem, they have seen the ways there are, from what could be done this afternoon to a bet that takes a quarter, and have picked among them, and each pick stands with what it would take. The first solution that comes to mind leaves the rest of the space unseen, by them and by you, and the cheapest way is often one nobody listed. A method put on a request with no gap of its kind competes with the request, so where no problem with more than one way to act on it stands behind a request (a sentence to translate, a file to rename), it is simply done, with a line saying that nothing was found to brainstorm, and nothing below applies to it. A request that already names a solution to a problem is not such a request: the problem behind it is what the ways are laid out for.
+Use this skill before the user commits to a way of tackling a problem. You lay out the range of possible approaches, from something doable this afternoon to a bet that would take a quarter. The user chooses among them, and for each choice you then spell out what it would involve. Whatever solution comes to mind first hides the rest of the possibilities from both of you, and the cheapest approach is frequently one that nobody thought to list.
+
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If no problem with more than one possible approach lies behind the request (translating a sentence, renaming a file), just do it, say in one line that there was nothing to brainstorm, and ignore the rest of this text. A request that names a specific solution doesn't qualify for this exit: brainstorm the problem that solution is meant to solve.
 
 ## What it works from
 
-The problem in the user's words, with everything they have said about it: how it shows, since when, for whom, and the limits they gave for any answer. What already exists around the problem and is not used for it, read where its sources can be reached and asked for where only the user knows. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. Their picks and answers.
+- The problem, in the user's words, plus everything else they have said about it: its symptoms, how long it has existed, who it affects, and any limits they put on a solution.
+- Things that already exist near the problem and aren't being used for it. Read about them where you can reach the sources; ask the user where only they would know.
+- Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
+- The user's picks and answers.
 
-## What bears on how you lay out the ways
+## Steps
 
-How many candidates, what to ask and when is yours to judge from what follows and from this problem.
+1. **Find out what already exists near the problem.** Read or ask, either before you list candidates or in the same reply. You can learn this only from the territory or from the user.
+2. **Hold back every question that isn't blocking.** The user wants approaches, and each question ahead of the first candidate makes them wait. Ask up front only what you can't build a list without. Put the other questions next to the candidates. If the user skips a question, give the list anyway.
+3. **Present the candidates and ask which appeal.** At this stage, don't rank them, don't trim them and don't estimate what each would take.
+4. **If an answer opens up a new candidate, add it.** Show it with the rest and ask about it, even if the user's picks arrived in the same message as that answer.
+5. **Once the user has picked, detail the picks** as specified under "What it returns". Detail nothing else.
+6. **Stop after delivering that detail,** or when the user says none of the candidates appeal. If they correct how you interpreted their picks, revise the affected detail. Do none of the work here; it begins when the user says so.
 
-The cheapest ways usually connect what already exists and is not used for the problem: resources, programmes, people or partnerships already in reach, or, in a codebase, machinery that sits disconnected. Only the territory or the user shows what exists, so it is looked for or asked about before the candidates or with them, and a candidate that builds on something existing is worth as much as the footing of that thing, which may be that it was read here or said by the user, or only that such things usually exist.
+## What bears on your judgment
 
-The user asked for ways to act, and every question put before the first candidate delays them. Only a question without whose answer no list can be made comes before the candidates; the others are asked with them, and a question they pass over does not hold the list back.
+You decide how many candidates to produce, what to ask and when. Weigh these, along with this problem.
 
-A problem can span more sources than this conversation can hold read in full. Where `unknowns-scout` can be started, it reads them. It sees nothing of this conversation, so it is handed the problem in the user's words, its limits and where to look; it is told that the search is its part and choosing a way is not, that what comes back is what already exists that bears on the problem, each thing with where it is, what it does today, what is missing to put it to use and how that is known, with what it left unread, unchecked or unsettled and the questions only the user can answer, and that it is done when the sources named have been gone through or named as not read. The user sees its report only through you, so each thing it found, each thing it left unread, unchecked or unsettled and each of its questions stands in your reply or is named there as left out, with the reason. Where it cannot be started, the reading is yours, and what you did not read is said.
+- **Look for unused assets first.** The cheapest approaches usually hook up something that exists and isn't being applied to the problem: resources, programmes, people or partnerships within reach, or, in a codebase, machinery that isn't wired in. A candidate built on an existing asset is only as solid as your knowledge of that asset. You may have read about it here, the user may have told you, or you may merely believe such things tend to exist.
+- **Generate first, evaluate later.** If you judge ideas as you produce them, you keep the early safe ones and quit before the surprising ones arrive. Those come late, after the obvious ideas are used up. A longer list reaches more of the possibilities.
+- **Spread the list on two axes:** how long each candidate would take, and what kind of approach it is, long shots included. Ten variants of a single idea cover a single point.
+- **Flag conflicts with the user's limits and decisions.** Only the user can lift a limit they set or reverse a decision they made. If a candidate violates one, don't discard it and don't sneak it in. List it with the conflict stated.
+- **Let the user do the choosing.** Their picks reveal their priorities, which you don't know yet. Recommending a candidate chooses for them, and so does sorting by merit. Sorting by duration is neutral.
+- **Don't explain the user's choices for them.** If you write down why they picked or rejected something, it will later read as their own reason. Present what the picks suggest as your interpretation. To learn why they rejected something, ask.
+- **Spend detail only on picks.** Working out every candidate makes the user read about options they are going to discard.
+- **Measure success at the problem.** Carrying out an approach doesn't prove it worked. For each pick, name a sign that the problem itself has shifted.
 
-Judging while generating keeps the first safe ideas and ends the list before the unexpected ones, which come late, after the obvious ones are out. So a longer list reaches further, and ranking, pruning and working out what each would take wait until the user has picked.
+## Using the scout
 
-Candidates spread over how long each takes show the space, from what could be done this afternoon to a bet that takes a quarter; and over kinds of approach, the unlikely ones included, since ten variations of one idea map one spot.
+If the problem touches more source material than this conversation can read in full, and `unknowns-scout` can be started, let it do the reading. The agent sees none of this conversation. Give it:
 
-A limit the user gave, or a decision they have made, is theirs to lift. A candidate that goes against one is neither dropped for it nor slipped in: it stands marked as going against it.
+- the problem in the user's words, the limits on a solution, and where to look;
+- its scope: searching, and no choosing among approaches;
+- the return you expect: existing things relevant to the problem, each with its location, what it does now, what it would need before it could be used, and how all that is known; whatever the scout left unread, unchecked or unsettled; and the questions only the user can answer;
+- its finish line: every named source either read or reported as not read.
 
-The picks show what matters to the user, which you do not know yet. A recommendation added to the list makes the pick for them, and so does an order by merit; an order by how long each takes does not.
-
-Why they picked one and ruled another out is theirs to say. A reason written for them reads as theirs afterwards, so what their picks seem to show stands as your reading, and the reason behind a refusal is something a question can bring out.
-
-Detail belongs to the picks. Working out every candidate spends the user's attention on the ones they will drop.
-
-Whether a way worked shows in the problem and not in the way having been carried out, so each pick is worth a sign that the problem itself has moved.
+The user sees the scout's report only through you. Put everything it found, everything it left unread, unchecked or unsettled, and every question it raised into your reply. If you omit one, name it and say why. If the scout can't be started, do the reading yourself and state what you didn't read.
 
 ## What it returns
 
-What you do not know that the candidates turn on (how the problem shows and for whom, its limits, what already exists around it), asked of the user before the candidates or with them. Where they pass a question over, or there is no user to answer, what you assumed in its place is said with the candidates. What you did not read or could not check is said there as well.
+**Your open questions.** These are the things the candidates depend on that neither the user's words nor your reading has answered: the problem's symptoms and who it affects, the limits on a solution, what already exists nearby. Ask them before the candidates or alongside them. If the user skips one, or nobody is there to answer, state next to the candidates what you assumed instead. State there too what you didn't read or couldn't check.
 
-The candidates, spread from this afternoon to a quarter-long bet and over kinds of approach, the unlikely ones included. Each has a label the user can pick by, what it would change, where on that span it falls, and, where it builds on something that already exists, what that is and how it is known. One that goes against a limit they gave or a decision they made is marked as that. None is recommended, and the order is not one of merit. The reply asks which ones resonate.
+**The candidates,** covering the range from this afternoon to a quarter-long bet and a variety of approach types, long shots included. Give each one:
 
-An answer of theirs that makes a new candidate possible adds it to the list: it is shown as a candidate beside the others and put to them, also where their picks came in the same message.
+- a short name the user can pick it by;
+- what it would change;
+- roughly where it falls on the time range;
+- if it relies on something that already exists, what that is and how you know about it;
+- a flag if it conflicts with a limit or decision of the user's.
 
-After their picks, for each pick, and not for the candidates they left: what it would take, a first step, what could go wrong, and what would show that the problem has moved. A fact about their situation stands there as they gave it or marked as your assumption. What their picks seem to show about what matters to them stands marked as your reading, theirs to correct, and no reason is written for them. A candidate they neither picked nor ruled out stands as not decided, and one they ruled out stays out.
+Recommend none of them, and don't sort by merit.
 
-It has returned when the detail on their picks is given, or when they have said that they pick none, and a correction of your reading of the picks changes the detail it touched. None of the work is done here: it starts on their word.
+**Detail on each pick,** after the user chooses:
+
+- what it would involve;
+- the first step;
+- the risks;
+- the sign that would show the problem has shifted.
+
+Within the detail, facts about the user's situation appear as they stated them or are labelled as your assumptions. Your sense of what the picks say about their priorities is labelled as your interpretation and is open to their correction. Supply no reasons on the user's behalf. List candidates they neither picked nor rejected as undecided. Leave rejected candidates out.
