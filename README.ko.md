@@ -21,7 +21,7 @@
 
 Thariq Shihipar(Anthropic, Claude Code 팀)의 방법론을 패키징했습니다. 두 자료가 원 출처입니다: 강연 **"Field Guide to Fable"**(AI Engineer World's Fair 2026 키노트)과 예시 모음 **"Know your unknowns"**(11개 인터랙티브 예시) — https://thariqs.github.io/html-effectiveness/unknowns/. 함수 열 개가 원문 11개 예시를 모두 커버합니다(prototypes가 2개를 커버, `unknowns`는 원문 대응이 없는 호출자). 사실검증 상세는 [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) 참조.
 
-1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 지금의 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고, 그 뒤로 본문은 모델로 돌려 보지 않았습니다(바뀐 설명 여섯 개의 라우팅 케이스는 claude-opus-5-5로 돌렸습니다). 텍스트는 claude-fable-5-2, high effort를 전제로 썼습니다.
+1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 지금의 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고, 그 뒤로 claude-opus-5-5로 바뀐 설명 여섯 개의 라우팅 케이스를 돌렸고 buy-in과 quiz를 1.0.3 텍스트와 짝지어 돌렸으며, 나머지 본문은 기준에 대어 읽은 실행이 없습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼습니다.
 
 ---
 

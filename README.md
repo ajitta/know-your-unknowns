@@ -22,7 +22,7 @@ What that buys you, concretely:
 
 It packages the methodology of Thariq Shihipar (Anthropic, Claude Code team). Two sources are the origin: the talk **"Field Guide to Fable"** (AI Engineer World's Fair 2026 keynote) and the example collection **"Know your unknowns"** (11 interactive examples) — https://thariqs.github.io/html-effectiveness/unknowns/. The ten functions cover all 11 original examples (prototypes covers two of them; `unknowns` is the caller, with no original counterpart). For fact-checking details, see [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md).
 
-Since 1.0.0 each skill text is written as a function: what it is for, what it works from, the steps where order matters, what it returns, and the grounds the model needs to judge the way itself. The texts as they stand were rewritten on 2026-12-08 against Anthropic's skill authoring best practices and their bodies have not been run with a model since (the routing cases of the six changed descriptions were run on claude-opus-5-5). The texts are written for claude-fable-5-2 at high effort.
+Since 1.0.0 each skill text is written as a function: what it is for, what it works from, the steps where order matters, what it returns, and the grounds the model needs to judge the way itself. The texts as they stand were rewritten on 2026-12-08 against Anthropic's skill authoring best practices and since then, on claude-opus-5-5, the routing cases of the six changed descriptions were run and buy-in and quiz were run in pairs with the 1.0.3 texts; the other bodies have had no run read against a line. The texts are written for claude-fable-5-2 at high effort.
 
 ---
 
