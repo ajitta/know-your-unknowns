@@ -6,65 +6,65 @@ description: >
   it.
 ---
 
-Use this skill before work begins, to put in front of the user every decision in the plan that they might want to change, placed above everything that depends on those decisions. They approve the plan in its final state, after any changes they ask for. People read plans from the top and often stop partway. A plan written in execution sequence hides its important choices beneath the steps that follow from them, so a bad choice comes to light only after work has been built on it.
+Before any work starts, this skill lays in front of the user each decision of the plan they might want to alter, set above whatever depends on it, and the user approves the plan in the form it takes once their changes are in. Readers start at the top of a plan and many quit before the bottom. A plan laid out in the order of doing hides its weighty choices under the steps they lead to, so a wrong one surfaces only after work rests on it.
 
-The same reasoning tells you when a plan deserves a full review document. A decision justifies one if the user might still change it once they see it, and other parts of the work rest on it, so that changing it later would cost that work.
+That same reasoning says when a plan merits a full review document: when it holds a decision the user could still change once they see it, and other parts of the work lean on that decision, so a late change would waste that work.
 
 ## What it works from
 
-- The request or spec, in the user's words, plus everything else they have said about it.
-- The material it points to. Read it first.
-- Everything already found, decided, left open or left unanswered, in this conversation or in an earlier skill's return, labels included: whose each item is and how each fact is known.
-- The user's answers and requested changes.
+- The request or spec in the user's own wording, plus anything else they have said on it.
+- The material it refers to, which you read before anything else.
+- What has already been found, decided, left open or left unanswered, here in the conversation or in an earlier skill's return, labels included: whose each item is and how each fact is known.
+- The user's replies and the changes they ask for.
 
 ## Steps
 
 1. **Read the material the request refers to.**
-2. **Pick the format.** Write the full document if the work contains at least one decision that justifies a review document, or if you can't tell. Write the short plan if it contains none, no matter how much depends on the work, and include a line saying the work has no decision that justifies a review document.
-3. **Put the plan in the conversation,** unless the user names a file.
-4. **Ask the user to approve it or name changes.** Anything they don't comment on remains the plan's choice.
-5. **After a change, show the entire plan again.** Revise the items they mentioned and every item that depends on those. The revised plan needs approval just as the first did.
-6. **Stop when the user approves the plan** in its state after their last change, or skips approving. If nobody is there to answer, the plan stays as presented, with its questions still posed as questions and its own choices labelled. Do none of the work here. It begins when the user says so, from the approved plan.
+2. **Decide between the two forms.** If the work contains even one decision that merits a review document, or you cannot tell whether it does, write the full document. If it contains none, write the short plan, however much hangs on the work, and add a line saying that no decision in it merits a review document.
+3. **Give the plan in the conversation,** or in a file if the user names one.
+4. **Ask the user to approve the plan or to name what should change.** Whatever they leave without comment remains the plan's choice.
+5. **Show the plan in full after every change.** Rework the items they named along with every item resting on them. A reworked plan needs approval as much as the first did.
+6. **End when the user approves the plan** in its form after their latest change, or passes over approving it. If nobody is there to reply, the plan remains as you presented it, questions still open as questions and its own choices still labelled. The work is not done here; it begins on the user's word, from the plan they approved.
 
 ## What bears on your judgment
 
-You decide which decisions go first, how many alternatives to give, what to ask and how long the plan runs. Weigh these, along with this work.
+You choose which decisions lead, how many alternatives to show, what to ask and how long the plan runs. Weigh the following alongside the particular work.
 
-- **Order for reading, not for doing.** The purpose of a plan is to pull forward the places where the user would intervene. Rank each decision by two things: the odds the user changes it, and how much work rests on it. Foundations go ahead of consequences. In code, foundations are things such as the data model, the migration approach or a dependency; elsewhere, the form of the thing, the method or the audience. Show execution sequence with a number or a note on each item.
-- **Show what each decision beat.** A decision presented without its alternatives can only be accepted, never reviewed. To move it, the user needs the chosen option, the rejected options with reasons, and what else shifts if the decision changes.
-- **State the outcome and done criteria.** Without them, nobody can tell whether the plan serves its purpose. The request as written is the job. Repeating the job back as the outcome misses what the user is really after.
-- **Draft choices; don't stall on questions.** Users reveal their decisions faster when reacting to a concrete plan than when answering abstract questions. So don't hold the plan for things only they can decide. Where a sensible choice exists, make it, label it as the plan's and show what it beat. Pose a question only where no sensible choice exists, and say what the answer would change.
-- **Label everything the plan filled in.** It is yours until the user confirms it. An unlabelled choice among routine items looks settled and escapes review. One placed beside the user's decisions looks like theirs.
-- **Respect the status of what the user gave you.** Don't re-offer a decision they already made. Don't build on something they merely assume until it has been checked. Don't settle what they deliberately left open; a plan that picks for them has settled it. If two of their decisions can't both stand, resolving that is theirs.
-- **Show foundations directly.** The schema, the outline or the table is easier to judge than a sentence describing it.
-- **Expose the weakest support.** Some part of every plan rests on the thinnest evidence. Named at the top, it gets scrutiny. Left unnamed, it looks as solid as everything else.
-- **Changes propagate.** Altering one decision affects every item that depends on it, mentioned by the user or not. Approval after a change covers the whole plan only if the whole plan was shown.
+- **Rank for the reader, not the doer.** The point of the plan is to bring the places where the user would step in to the front. Two things together set a decision's rank: the chance the user changes it, and the amount of work standing on it. What other things rest on goes before what rests on it, such as the data model, the migration approach or a dependency in code, and in other work the shape the thing takes, the method or the audience. Each item carries a number or a note giving its place in the order of execution.
+- **Every decision comes with what it beat.** Shown alone, a decision can be taken but not weighed. To shift it, the user has to see the option picked, the ones turned down and why, and what else would move with it.
+- **Name the outcome and the done criteria.** Without them, nobody can tell whether the plan serves its purpose. The literal request names a job; echo that job back and call it the outcome, and you have missed what the user is really after.
+- **Fill in choices instead of waiting on answers.** Users find out their own decisions faster by reacting to something concrete than by answering questions in the abstract, so the plan does not pause for what only they can decide. Where a sensible choice is available, take it, label it as the plan's, and show what it won over. Ask only where no sensible choice is available, saying what the answer would alter.
+- **Everything the plan supplied carries a label.** It stays yours until the user confirms it. Without a label, a choice among routine items reads as settled and goes unreviewed, and one sitting next to the user's own decisions reads as one of them.
+- **Each thing the user gave keeps its standing.** A decision already made is not put back up for choice. What the user only assumes is not built on before it is checked. What the user deliberately left open is not settled for them, and a plan that picks on their behalf has settled it. Where two of their decisions clash, the user is the one who resolves it.
+- **Show the foundation itself.** People judge the actual schema, outline or table more easily than a sentence about it.
+- **Point to the thinnest support.** Every plan has a part resting on the least evidence. Named up top, it draws attention; unnamed, it passes for as sound as the rest.
+- **One change moves others.** Changing a decision touches every item resting on it, named by the user or not, and approval after a change covers the whole plan only when the whole plan was on view.
 
 ## What it returns
 
 ### The document
 
-Use it when the work contains a decision that justifies a review document, or when you can't tell.
+When the work holds a decision that merits a review document, or when you can't tell.
 
-**Opening section.** The outcome (what the work is for), the done criteria and the limits (what must keep working, what may be spent or changed). Give each in the user's words. Where they haven't said, give the plan's assumption or a question to them. Then name the part of the plan with the weakest evidence behind it.
+**Opening section.** Three items: the outcome, meaning the purpose the work serves; the done criteria; and the limits, meaning what has to go on working and what may be spent or changed. Give each of the three in the user's own words, and where the user said nothing about one of them, give the plan's assumption or a question for the user in its place. After these, name the part of the plan with the least evidence under it.
 
-**The decisions.** Put first those most likely to change and most depended on, ahead of whatever follows from them. Note each one's position in the execution sequence. Keep that ranking, label each decision as one of these kinds, and handle it as shown:
+**The decisions.** Ahead of anything that follows from them come those most likely to change and most relied on, each noted with its place in the order of execution. Keeping that ranking, give each decision one of the kinds below as its label and handle it as its kind says:
 
-- **Decided by the user, or stated by them as certain:** theirs. Quote them, include their reason if given, and say what in the plan rests on it. Don't present it as a choice. If two of their decisions can't both stand, show the clash and leave the resolution to them.
-- **Chosen by the plan:** this covers matters nobody asked the user about and questions they left unanswered. Label it as the plan's choice, and as "unanswered" if it was asked. Give the chosen option, the rejected alternatives with reasons, and what would change along with it.
-- **Undecided, and only the user can settle it:** pose it as a question and say what their answer would change.
-- **Assumed by the user:** report what was found about it and how that is known, or write "not checked". If it wasn't checked, schedule the part of the plan that relies on it after a check.
-- **Deliberately left open by the user:** it remains theirs to settle. Give their reason and, if they said, who settles it and when. Either arrange the plan so any answer fits, or say which items are waiting on it.
-- **Found, by you or an earlier skill:** say how it is known. If it wasn't checked, schedule a check ahead of the part that relies on it.
+- **Decided by the user, or stated by them as certain:** the user's. Quote it, give the reason if they gave one, and say what in the plan rests on it. It is not offered as a choice. If two such decisions clash, set out the clash and leave the resolution to the user.
+- **Chosen by the plan:** covers anything nobody put to the user and any question the user did not answer. Label it as the plan's choice, plus "unanswered" if it was put to them. Give the option taken, the alternatives turned down and why, and what would change with it.
+- **Undecided, and only the user can settle it:** put it as a question, with what the answer would alter.
+- **Assumed by the user:** give what was found about it and how that is known, or "not checked". If unchecked, the part of the plan resting on it comes after a check.
+- **Deliberately left open by the user:** still the user's to settle. Give their reason and, where they said, who settles it and when. Arrange the plan to fit whatever the answer is, or say which items wait for it.
+- **Found, by you or an earlier skill:** say how it is known. If unchecked, a check comes before the part resting on it.
 
-**Shared foundation.** If the decisions rest on a common structure that everything else builds on, show that structure itself, with a note on each choice inside it.
+**Shared foundation.** If the decisions rest on one common structure that the rest builds on, show the structure itself, with a note on each choice made within it.
 
-**The consequences.** Briefly, in execution sequence, list what follows once the decisions are fixed. Head the list with a line stating that every step is the plan's choice unless a decision of the user's settles it.
+**The consequences.** A short list, in the order of execution, of what follows once the decisions are fixed. Its first line says that each step is the plan's choice except where one of the user's decisions settles it.
 
-**Closing.** Ask the user to approve the plan or name changes.
+**Closing.** Ask the user to approve the plan or to name what should change.
 
 ### The short plan
 
-Use it when the work contains no decision that justifies a review document.
+When the work holds no decision that merits a review document.
 
-Give the outcome, the done criteria and the steps in execution sequence, plus the line explaining why the plan is short. Anything the user didn't state appears as your assumption or as a question, the same as in the document. Keep any label an earlier skill attached. Leave out the document's other sections. The short plan waits for the user's approval the same way the document does.
+The outcome, the done criteria, and the steps in the order of execution, together with the line giving the reason the plan is short. Anything the user did not state shows up as your assumption or as a question, as in the document. Labels an earlier skill gave are kept. The document's remaining sections are left out. The short plan waits for the user's approval just as the document does.

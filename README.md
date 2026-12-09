@@ -15,7 +15,7 @@ What that buys you, concretely:
 - When the work departs from the plan, the deviation-log function records each deviation in a file you can open later; it runs when you call it and does not start on its own.
 
 > **Measurement status: unmeasured.** The value contract
-> ([`docs/value-contract.md`](docs/value-contract.md), kept as a record since 0.11.0) set the bar: this plugin earns its
+> ([`docs/value-contract.md`](https://github.com/ajitta/know-your-unknowns/blob/400af13/docs/value-contract.md), a record since 0.11.0, removed from the tree after 1.1.0) set the bar: this plugin earns its
 > place only when it surfaces something you did not already know **and** that changes a
 > decision. The plugin ships no in-session measurement of that, so the claims above
 > are design intent, not measured outcomes.
@@ -474,7 +474,7 @@ brainstorm spreads candidates from a fix for this afternoon to a quarter-long be
 ## Troubleshooting (FAQ)
 
 **Q. A skill did not start.**
-`unknowns` starts when you call it by the word "unknowns", and it then runs the function your request names. Five functions also start on their own label (listed under each above), and any skill starts on its slash form. An everyday request without these, such as `make a plan`, `teach me`, `quiz me` or `show me options`, is answered normally without a skill; that is by design, so the plugin does not take over ordinary requests. A function named in words alone ("use the interview skill") does not start either. The slash form is the most certain: `/unknowns:blindspot`. Right after installing, start a new session or run `/reload-plugins`. With many skills installed there is a second cause: Claude Code gives the skill listing a budget (1% of the context window by default) and, when it overflows, keeps descriptions only for the skills you use most (recency-weighted) and lists the rest by name alone. In one measured run on much earlier descriptions with every unknowns description dropped, 9 of 11 English trigger cases still fired ([docs/trigger-eval-crowd-2026-09-30.md](docs/trigger-eval-crowd-2026-09-30.md)); it was not measured on the descriptions of 1.0.0. `/doctor` shows the listing's cost; raise the budget with the `skillListingBudgetFraction` setting (e.g. `0.02`), or set other rarely used skills to `"name-only"` in `skillOverrides` (which does not apply to plugin skills, so it frees room rather than protecting these). The eval suite's `--crowd N` option measures this case.
+`unknowns` starts when you call it by the word "unknowns", and it then runs the function your request names. Five functions also start on their own label (listed under each above), and any skill starts on its slash form. An everyday request without these, such as `make a plan`, `teach me`, `quiz me` or `show me options`, is answered normally without a skill; that is by design, so the plugin does not take over ordinary requests. A function named in words alone ("use the interview skill") does not start either. The slash form is the most certain: `/unknowns:blindspot`. Right after installing, start a new session or run `/reload-plugins`. With many skills installed there is a second cause: Claude Code gives the skill listing a budget (1% of the context window by default) and, when it overflows, keeps descriptions only for the skills you use most (recency-weighted) and lists the rest by name alone. In one measured run on much earlier descriptions with every unknowns description dropped, 9 of 11 English trigger cases still fired ([docs/trigger-eval-crowd-2026-09-30.md](https://github.com/ajitta/know-your-unknowns/blob/400af13/docs/trigger-eval-crowd-2026-09-30.md)); it was not measured on the descriptions of 1.0.0. `/doctor` shows the listing's cost; raise the budget with the `skillListingBudgetFraction` setting (e.g. `0.02`), or set other rarely used skills to `"name-only"` in `skillOverrides` (which does not apply to plugin skills, so it frees room rather than protecting these). The eval suite's `--crowd N` option measures this case.
 
 **Q. A skill started when I did not call it.**
 What loads was measured once for 1.0.0, one run a case. A label said in other words can start its function: a Korean request for a document to persuade an approver (`결재받을 수 있게 설득 문서 만들어줘`) loaded buy-in with no "unknowns" in the message, three runs of three, and that is intended. In two cases `unknowns`, asked in Korean for a plan and in English for help getting sign-off, ran interview and not tweakable-plan or buy-in, two runs of two each. That is not counted as a miss (owner decision 2026-12-02): neither request names a function, so `unknowns` asked first what only you can answer, with the plan or the document to follow your answers. It says in a line which function it took, so name the function or its label when you want that one.
@@ -498,7 +498,7 @@ As Markdown in the conversation. Reply in your own words or by the labels the re
 ```
 skills/<name>/                 source: SKILL.md, agents/openai.yaml
 claude-code/agents/             source: Claude Code agent prompts
-plugin-manifest.json           source manifest, currently 1.1.0
+plugin-manifest.json           source manifest, currently 1.1.1
 packaging/                     shipped README, listing icon, OpenAI interface and SVGs
 .claude-plugin/marketplace.json marketplace -> ./plugins/unknowns
 plugins/unknowns/               generated Claude plugin; the installed payload
@@ -510,7 +510,7 @@ tools/package.py               validate, regenerate, or check the committed outp
 scripts/build-skill-zips.py     optional individual skill uploads/local copies
 tests/                         developer checks
 evals/                         model eval cases, manual and multi-turn runners
-docs/                          historical measurements and methodology records
+docs/                          maintainer documents: handoff, authoring guide, trigger matrix, sources
 ```
 
 ## Develop
@@ -533,7 +533,7 @@ Release: bump `plugin-manifest.json`, move the Unreleased entry under the new ve
 
 Text uses UTF-8 and LF. Release archives use ZIP_STORED with fixed timestamps and modes for byte reproducibility. The packager is standard-library-only and supports Python 3.7+; the optional individual-skill helper uses Python 3.9+.
 
-The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Historical routing results in `docs/` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03, and have not been run since; `evals/README.md` says how to read it now.
+The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Routing results in `docs/trigger-matrix.md` and in `CHANGELOG.md` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03, 2026-12-08 and 2026-12-09 to match the current texts, and have not been run since; `evals/README.md` says how to read it now.
 
 ---
 

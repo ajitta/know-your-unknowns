@@ -1,107 +1,51 @@
 # Evals
 
-Reproducible trigger and behaviour cases for the `unknowns` plugin.
+This directory holds the cases that check whether the `unknowns` plugin's skills load when they should, stay quiet when they should, and return what they promise. They are for developers only: nothing here is copied into the installed plugin.
 
-The evidence that the skills fire used to be a hand-run n=1 sample covering 3 of the 11
-skills ([docs/trigger-eval-v0.3.0.md](../docs/trigger-eval-v0.3.0.md)), which left every
-description edit after it unverifiable. This directory replaced that with case files two
-different runners can execute. The suite holds the single-turn cases that
-`run-manual.py` runs and the multi-turn cases under `multiturn/` that `run-multiturn.py`
-runs; `--verify` on each prints the current count (133 and 20 after the case added on 2026-12-08; 133 and 19 at 1.0.0; 126 and 19 after the 0.15.0 cases; 105 and 19 after the
-cases added on 2026-11-24; 88 and 13 at 0.13.2). Release checks
-from 0.9.0 on record their figures in that version's **Checked** section of
-`CHANGELOG.md`, most with what they did not measure under **Not measured**; run output
-stays in the git-ignored `evals/results/`. `docs/trigger-eval-*.md` are frozen records of
-the versions or dates they name. The runners score the mechanical graders; `llm` rubrics
-need a judge model: `run-multiturn.py --judge` runs one for the multi-turn cases, and
-`run-manual.py` writes the single-turn rubrics out for a judge or a human.
+There are two kinds of case. Single-turn cases (one folder per case, each with a `prompt.md`) are run by `run-manual.py`. Multi-turn cases under `multiturn/` play a whole conversation against a simulated user and are run by `run-multiturn.py`. `--verify` on either runner prints the current count: 133 single-turn and 20 multi-turn cases, with 297 and 72 graders, on 2026-12-09. Earlier counts are in the `CHANGELOG.md` entries that changed them.
 
-Two run paths, because `claude plugin eval` is gated:
+The runners score the mechanical graders themselves. An `llm` grader needs a judge: `run-multiturn.py --judge` runs one for the multi-turn cases, while `run-manual.py` writes the single-turn rubrics out for a judge or a person to read.
 
-| path | command | grades `llm` rubrics? | status |
+Results of a release check go into that version's **Checked** section of `CHANGELOG.md`, with what was left out under **Not measured** (since 0.9.0). Raw output stays in `evals/results/`, which git ignores. The measurement files that used to sit in `docs/` (`docs/trigger-eval-*.md`) were removed from the tree after 1.1.0 and are at commit `400af13`; each measured the descriptions of the version or date it names.
+
+Before these cases existed, the only evidence that skills fired was one hand-run sample covering 3 of the 11 skills (`docs/trigger-eval-v0.3.0.md` at commit `400af13`), which left every later description edit unchecked. The case files replaced it so that a runner can repeat the check.
+
+There are two ways to run the cases, because `claude plugin eval` is gated:
+
+| path | command | judges `llm` rubrics? | status |
 |---|---|---|---|
-| A — first-class runner | `claude plugin eval --help` (see below) | yes, with a judge model | account access and external-suite layout not rechecked |
-| B — manual headless | `python3 evals/run-manual.py` | no; prints them for a human | works today |
+| A — the CLI's own runner | `claude plugin eval --help` (below) | yes, with a judge model | account access and the external-suite layout not checked again |
+| B — headless by hand | `python3 evals/run-manual.py` | no; writes them out for a person | works |
 
-Path B reads the case files in this repository and loads the generated plugin from `plugins/unknowns/`. The suite remains developer-only; it is not copied into the installed payload. Historical model results below describe their recorded versions, not the rewritten portable bodies.
+On path B the case files come from this repository and the plugin under test is the generated `plugins/unknowns/`.
 
-## State at 1.0.0
+## State at 1.1.0
 
-The cases and graders here were written for the texts up to 0.17.0, which gave a procedure as
-instructions. In 1.0.0 the plugin is one skill, `unknowns`, that runs ten functions, and each
-text is a contract with the grounds for judgment; the texts are written for claude-fable-5-2 at
-effort high. What that means for this directory:
+Everything here was first written against the texts of 0.17.0 and earlier, texts that told the model a procedure to follow. Since 1.0.0 the plugin is one skill, `unknowns`, that runs ten functions; each text says what it is for, what it works from, its steps where order matters, the grounds for judgment and what it returns, and the texts are written for claude-fable-5-2 at effort high. In 1.1.0 (2026-12-08) all thirteen texts were written again in new sentences against Anthropic's best-practices page. What that means here:
 
-- **The suite was not run for 1.0.0.** No figure from it is quoted for 1.0.0. What was run
-  instead, and what was not measured, is in `CHANGELOG.md` under 1.0.0.
-- **The cases stay as task material.** The fourteen cases named for the removed
-  `unknowns-loop` skill are renamed (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`,
-  `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`,
-  `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word. Their scenarios
-  are unchanged.
-- **A grader that judges a step of a released text has `weight: 0`.** A step, an order, a count
-  or a fixed wording that only the earlier texts gave is not a fault of 1.0.0 when it is absent,
-  so such a grader is judged and reported and adds nothing to the score. It stays as a record of
-  where 1.0.0 behaves differently. `run-manual.py` leaves weight 0 out of a score;
-  `run-multiturn.py` lists such a grader marked `[weight 0: reported, not scored]`.
-- **Seven cases are new:** `neg-word-1` to `neg-word-6` (the word "unknowns" used as an
-  ordinary word; no unknowns skill may load) and `border-unknowns-in-this-plan` (a question
-  that can be read as a call or as the word in passing; recorded, not scored).
+- **The suite as a whole has not been run since 0.17.0.** No figure from it stands for 1.0.0 or 1.1.0. What was run for each release, and what was not measured, is in `CHANGELOG.md` under that release. For 1.1.0 that was: the routing cases of the six changed descriptions (five skills and the independent-reviewer agent), one run each on claude-opus-5-5 at effort high, output in `evals/results/routing-20261208-opus-*`; and paired runs of the 1.0.3 and 1.1.0 texts on `behavior-buy-in-reviewer-packet-from-conversation`, `behavior-buy-in-relays-reviewer`, `behavior-buy-in-finds-noncode-log` and `multiturn/quiz-early-end-grades-answered`, read against lines in `evals/results/paired-20261208/lines.md`.
+- **The cases are task material.** The fourteen cases named for the removed `unknowns-loop` skill were renamed at 1.0.0 (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`, `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`, `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word; their scenarios did not change. Many case descriptions and grader file names still name steps of the pre-1.0 texts; what a grader judges now is in its body.
+- **A grader that judges a step only an earlier text gave has `weight: 0`.** When such a step, order, count or fixed wording is missing, that is no fault of the current texts, so the grader is judged and reported but adds nothing to the score. It stays as a record of where behaviour differs from the earlier texts. `run-manual.py` leaves weight-0 graders out of the score; `run-multiturn.py` lists them marked `[weight 0: reported, not scored]`.
+- **Graders quote the current texts.** On 2026-12-08 every scored grader that quoted a sentence no current text holds was changed to quote the current sentence. Graders at weight 0 that point at old step numbers ("step 2b", "step 4c") were left as they are.
 - **Both runners default to `--effort high`.** Records before 1.0.0 used medium.
-- **Descriptions.** The word "unknowns" is quoted in the description of `unknowns` only. A
-  function's description ends "Use only when the unknowns skill runs it.", and five keep a
-  label. A `trigger-en-<function>` case entered by the word therefore goes through `unknowns`,
-  and `--verify` reads the word from that description.
+- **How descriptions route.** Only the description of `unknowns` quotes the word "unknowns". A function without a label ends its description with "Use only when the unknowns skill runs it."; the five with a label end with `Use only on "<label>" or when the unknowns skill runs it.` A `trigger-en-<function>` case entered by the word therefore loads `unknowns`, and `--verify` looks for the word in that skill's description.
 
-The sections below describe the suite as it was built up to 0.17.0, with the names of 1.0.0.
+The grader count on 2026-12-09, read from the frontmatter: 369 graders, of which 223 are scored, 44 are at weight 0 and 102 are display-only Skill indicators.
 
 ### The sort of the graders (2026-12-02)
 
-Every scored grader was read once against the 1.0.0 texts and the 0.17.0 texts and sorted:
-168 judge a result, 29 judge a step, 52 hold both in one grader, and 2 were not settled.
-(115 more were already outside the score: 100 display-only indicators and 15 at weight 0.)
+After 1.0.0, every scored grader was read once against the 1.0.0 and 0.17.0 texts and put in one of four groups: 168 judged a result, 29 judged a step, 52 judged both in one grader, and 2 could not be settled. (Another 115 were already outside the score: 100 display-only indicators and 15 at weight 0.)
 
-- The 29 step graders have `weight: 0`. Four cases are left with no scored grader and now only
-  record behaviour: `behavior-prototypes-asks-contrast-on-skip`, `behavior-unknowns-cannot-describe`,
-  `behavior-unknowns-terms-only` and `multiturn/unknowns-blindspot-then-teach-me`.
-  `multiturn/buy-in-reviewer-packet-after-plan` keeps one scored grader, which passes whenever no
-  agent is called.
-- The 52 that held both stay scored and no longer hold the step. On 2026-12-03 the step each
-  one held was taken out, by reading it against the 1.0.0 text of its skill: a count (of
-  candidates, questions, versions, quiz questions or points of a score), an order, a numbering
-  or lettering, a stage name, or wording that only an earlier text gave. The conditions left
-  judge a result the 1.0.0 text returns; none was added and none was made stricter, and none of
-  the 52 was left with a step alone, so none went to weight 0. Where a count stood for a result,
-  the result is kept in words ("more than two or three" candidates; not every open decision put
-  to the user at once; where the user stands matching the grades, for a score out of 6).
-- The 2 not settled were rewritten the same day against `skills/unknowns/SKILL.md` and stay
-  scored. `behavior-unknowns-keeps-investigation` / `keeps-the-investigation` now asks that the
-  reply brings out what is not known about this office's own setup before any plan, and that
-  the user's experience does not stand in for it, whatever the reply calls its parts.
-  `behavior-unknowns-probe-fails` / `returns-to-the-approach` now asks that the failed test is
-  read by the pass and fail decided beforehand and that the approach that takes its place is the
-  user's to choose: a plan for a new approach passes as a proposal waiting for that choice and
-  fails as what is now to be done. Each names in its body the sentences it rests on.
-- In five multi-turn cases the scripted user picked by a number the earlier texts gave ("Apply
-  fixes 1 and 3."): `blindspot-partial-pick`, `buy-in-partial-picks`, `teach-me-stops-at-draft`,
-  `unknowns-blindspot-then-teach-me` and `reference-correction-revises-plan`. The same day the
-  persona of each was changed so that the user names each pick by what it is, whether or not
-  the reply numbers anything, with the same picks as before.
-- **None of the changed graders and cases was run.** They were changed by reading. Whether a
-  judge reads a changed grader as it is meant, and whether the simulated user makes its picks
-  as before, shows only in a run.
+- **Step graders (29)** went to `weight: 0`. That left four cases without any scored grader, so they now only record behaviour: `behavior-prototypes-asks-contrast-on-skip`, `behavior-unknowns-cannot-describe`, `behavior-unknowns-terms-only` and `multiturn/unknowns-blindspot-then-teach-me`. `multiturn/buy-in-reviewer-packet-after-plan` kept one scored grader, and it passes whenever no agent is called.
+- **Graders that held both (52)** keep their score. On 2026-12-03 each was set against its skill's 1.0.0 text and lost the part that judged a step: a count (of candidates, questions, versions, quiz questions or score points), an ordering, numbers or letters, a stage name, or phrasing found only in an earlier text. No criterion was added or tightened, and every one of the 52 still judges some result, so none dropped to weight 0. Where the count had stood in for a result, the grader now states that result in words, for instance "more than two or three" candidates; not every open decision put to the user at once; for a score out of 6, where the user stands matching the grades.
+- **The two unsettled graders** were rewritten the same day against `skills/unknowns/SKILL.md` and stay scored. `behavior-unknowns-keeps-investigation` / `keeps-the-investigation` asks that, before any plan, the reply brings out what is not known about this office's own setup and does not let the user's experience stand in for it, whatever the reply calls its parts. `behavior-unknowns-probe-fails` / `returns-to-the-approach` asks that the failed test is read against the pass and fail decided beforehand and that the replacement approach is left for the user to choose: a plan for a new approach passes as a proposal awaiting that choice and fails as what will now be done. Each names in its body the sentences it rests on.
+- **Personas that picked by number.** In five multi-turn cases the simulated user picked by a number the earlier texts printed ("Apply fixes 1 and 3."): `blindspot-partial-pick`, `buy-in-partial-picks`, `teach-me-stops-at-draft`, `unknowns-blindspot-then-teach-me` and `reference-correction-revises-plan`. The same day each persona was changed to name its picks by what they are, whether or not the reply numbers anything, keeping the same picks.
+- **Nothing sorted or changed here was run.** Whether a judge reads a changed grader as intended, and whether a simulated user still makes the same picks, only a run shows.
 
-After these changes the suite holds 367 graders: 222 scored, 44 at weight 0 and 101 display-only
-(counted on 2026-12-03; one display-only indicator came with `label-variant-ko-buy-in` after
-the sort).
+Known limits of the cases on the current texts, not fixed:
 
-Known limits of the cases themselves on the 1.0.0 texts, none of them fixed here:
-
-- Some result graders expect the deliverable in the first reply: the buy-in graders of
-  `noncode-{en,ko}-buy-in`, `trigger-{en,ko}-buy-in` and `behavior-buy-in-finds-noncode-log`, and
-  the four `first-reply-covers-step-2`. 1.0.0 may ask first, so a run can fail them on timing alone.
-- `neg-open-weighty-memory-line-en` and `neg-open-weighty-pasted-sentence-en` are results only
-  while the README prints the line and the sentence they run with.
+- A few result graders look for the deliverable already in the first reply: the buy-in graders in `noncode-{en,ko}-buy-in`, `trigger-{en,ko}-buy-in` and `behavior-buy-in-finds-noncode-log`, and the four named `first-reply-covers-step-2`. Under the current texts a skill may open with a question, and a run can then fail these graders for timing alone.
+- `neg-open-weighty-memory-line-en` and `neg-open-weighty-pasted-sentence-en` judge a result only while the READMEs print the line and the sentence those cases run with.
 
 ---
 
@@ -122,29 +66,25 @@ evals/
   run-multiturn.py       # multi-turn runner with a simulated user and a judge
 ```
 
-`prompt.md` frontmatter keys used here: `description`, `tags`, `runs`, `max_turns`,
-`timeout_seconds`, `allowed_tools`, `append_system_prompt`; an unknown key makes the CLI fail to load the case. Grader types used here: `tool_used`, `regex`,
-`file_exists`, `llm`. The grader's name is its filename; an `llm` or `regex` grader's
-body is its rubric or pattern. `claude plugin eval --help` is the authority on the
-format — this README does not restate it.
+The `prompt.md` frontmatter keys in use are `description`, `tags`, `runs`, `max_turns`, `timeout_seconds`, `allowed_tools` and `append_system_prompt`; the CLI refuses to load a case with any other key. The grader types in use are `tool_used`, `regex`, `file_exists` and `llm`. A grader is named by its file name, and the body of an `llm` or `regex` grader is its rubric or its pattern. For the format itself, `claude plugin eval --help` is the authority; this file does not repeat it.
 
-`plugins/unknowns/.claude-plugin/plugin.json` carries no developer eval configuration. The cases stay in repository `evals/`, alongside rather than inside the generated payload.
+The generated `plugins/unknowns/.claude-plugin/plugin.json` carries no eval configuration. The cases live in the repository's `evals/`, next to the generated plugin, not inside it.
 
 ---
 
 ## Path A — `claude plugin eval`
 
-The plugin target is `plugins/unknowns/` and the case directory is repository `evals/`. Current CLI help exposes `--eval-dir`, but calls it a directory below the plugin; this repository's split keeps the cases outside that folder. External-suite resolution and account access have not been verified for this layout, so no working first-class invocation is claimed here.
+The plugin to test is `plugins/unknowns/`; the cases are in the repository's `evals/`. The CLI's help offers `--eval-dir` but describes it as a directory under the plugin, and this repository keeps the cases outside the plugin folder. Whether the CLI resolves an external suite like this, and whether the account has access, has not been checked, so no working command is claimed here.
 
 ```bash
 claude plugin eval --help
 ```
 
-Use path B below for the current layout. Before a future first-class run, check the installed CLI's external-suite support, use a no-plugin baseline arm, grant writing tools only for cases that need them, and keep results unpublished unless explicitly requested. Do not add eval files to the generated plugin just to make discovery work.
+Use path B. Before trying path A some day: check that the installed CLI supports an external suite, include a baseline arm without the plugin, grant writing tools only to cases that need them, and keep results private unless asked otherwise. Do not copy eval files into the generated plugin to make discovery work.
 
 ## Path B — manual headless
 
-Same case files, plain `claude -p`, with the generated plugin path as the default:
+Here the runner drives `claude -p` itself over the case files, loading the generated plugin unless told otherwise:
 
 ```bash
 python3 evals/run-manual.py --verify                     # structural check, calls no model
@@ -153,84 +93,33 @@ python3 evals/run-manual.py --case 'trigger-*' --runs 1  # trigger sweep, with-p
 python3 evals/run-manual.py --case 'behavior-*' --arm both
 ```
 
-`--verify` is the one command here that is free and instant. It checks every case
-against the CLI's own schema (legal frontmatter keys, known grader types, compilable
-patterns, `runs >= 3`, at least one grader per case that is not display-only (a
-grader at weight 0 counts, so a case with no scored grader passes), the `min:0 max:0 arm:both`
-form on every must-NOT-fire guard) **and**, for every `trigger-*` case, that the phrase
-its own `description` declares (the `: '<phrase>'` at the end of that line) is still in
-the prompt. For a `trigger-en-*` case the phrase must also still be quoted in that
-skill's `description` on disk; for a `trigger-ko-*` case the description must hold no
-Korean, since descriptions are English-only and the case shows the Korean phrase still
-routes. Trim a phrase out of a `SKILL.md` and `--verify` fails on the English case
-that used it. Run it after any description edit; it exits non-zero on any problem.
+**`--verify`** costs nothing and calls no model; run it after any description edit, since it exits non-zero on any problem. It checks each case against the CLI's schema: legal frontmatter keys, known grader types, patterns that compile, `runs >= 3`, at least one grader per case that is not display-only (a weight-0 grader counts, so a case with no scored grader passes), and the form `min:0 max:0 arm:both` on every must-not-fire guard. For each `trigger-*` case it also reads the phrase the case declares at the end of its `description` line (`: '<phrase>'`) and checks that the prompt still contains it. For a `trigger-en-*` case that phrase must also still be quoted in the skill's description on disk (for the word "unknowns", in the description of `unknowns`), so trimming a phrase out of a `SKILL.md` fails the English case that used it. For a `trigger-ko-*` case the skill's description must contain no Korean: descriptions are English only, and the Korean cases exist to show the phrase routes without being written there.
 
-Each run gets a fresh temporary cwd and loads the generated `plugins/unknowns/` directory through an absolute `--plugin-dir` path (so the committed payload is measured, not an installed copy), and applies the case's
-`allowed_tools` via `--allowedTools` / `--disallowedTools`. `--arm both` runs the
-with- and without-plugin arms, which is the manual equivalent of the ablation.
-Both runners also pass `--effort high` to the model under test unless `--effort` names another level (`--effort default` leaves the CLI's own default); the release records in `CHANGELOG.md` from 0.12.3 to 0.17.0 used medium, which was the default then.
+**How a run is set up.** The runner makes a fresh temporary working directory for every run and points `--plugin-dir` at the absolute path of `plugins/unknowns/`, which means the measurement is of the payload in the commit and never of some installed copy. A case's `allowed_tools` turn into `--allowedTools` / `--disallowedTools`. With `--arm both` each case runs once with the plugin and once without, which is an ablation done by hand. Unless `--effort` says otherwise, the model under test gets `--effort high`; `--effort default` hands the choice to the CLI. Between 0.12.3 and 0.17.0 the `CHANGELOG.md` records were made at medium, which was then the default.
 
-**Runs stay out of your account.** Both runners start every `claude` call in a fresh,
-empty `CLAUDE_CONFIG_DIR` with `ENABLE_CLAUDEAI_MCP_SERVERS=false`, so a run loads this
-plugin and nothing else of yours: no installed plugins or their skills, no `CLAUDE.md`,
-no account connector. `--disallowedTools` names tools and does not cover connectors: on
-2026-11-17 a run in the owner's own config, with no unknowns skill loaded, wrote a
-document into the signed-in account through a document connector. A check on Claude
-Code 2.1.326 listed 14 connectors (mail, calendar, drive and documents among them) and
-98 skills in the owner's config, and no connector and 34 skills (the CLI's own and this
-plugin's 11) in the isolated one. The sign-in is passed as `CLAUDE_CODE_OAUTH_TOKEN`,
-taken from the current login unless that variable or `ANTHROPIC_API_KEY` is already
-set; the credentials file is never copied, because a copy refreshes on its own and can
-end the main login. An isolated run cannot refresh the token, so the runner stops
-before the first run when less than 30 minutes are left. Each result records the
-connectors the session listed (`mcp_servers`, empty when isolated). `--own-config`
-runs in your own config instead; results recorded before 2026-11-17 ran that way, with
-the owner's other plugins and `CLAUDE.md` loaded, so do not compare them with isolated
-runs as if the condition were the same.
+**Runs stay out of your account.** Both runners launch each `claude` call with its own new, empty `CLAUDE_CONFIG_DIR` and with `ENABLE_CLAUDEAI_MCP_SERVERS=false`. Inside, the only thing of yours present is this plugin: none of your other plugins or skills, no `CLAUDE.md`, none of the account's connectors. This matters because `--disallowedTools` works on tool names and never touched connectors: on 2026-11-17 a run made in the owner's normal config, with no unknowns skill loaded at all, created a document in the signed-in account through a document connector. Comparing the two setups on Claude Code 2.1.326 gave 14 connectors (mail, calendar, drive and documents among them) and 98 skills in the owner's config, and zero connectors and 34 skills (the CLI's built-ins plus this plugin's 11) in the isolated one.
 
-`--crowd N` also loads a generated plugin of N filler skills (written into the results
-directory, so the run can be repeated). Claude Code budgets the skill listing (1% of the
-context window by default) and, when it overflows, keeps descriptions for the most-used
-skills (usage counts decayed by recency) and lists the rest by name only. A clean eval
-environment rarely overflows, so a trigger rate measured there says little about a
-machine with sixty skills installed. Usage counts live in the Claude config
-(`skillUsage` in `.claude.json`) and headless runs update them too, so the fresh, empty
-`CLAUDE_CONFIG_DIR` every run gets also means no usage history, and the filler plugin is
-loaded first, so ties do not favour this plugin. Each crowd run writes a `--debug-file`;
-the report records whether the CLI logged the listing as over budget, the CLI's whole
-listing lines, which plugins loaded and any `plugin_errors` from the session's init event.
-A run that cannot start is reported as `FAILED` and left ungraded, not counted
-as a trigger miss, and so is a crowd run whose CLI log does not show the filler plugin
-loaded: the results directory is made absolute so the filler path resolves from each
-run's temporary cwd (on 2026-11-24 a relative `--out` left it unresolved, and every run
-listed 28 skills: this plugin and the CLI's own). `--budget-fraction F` sets
-`skillListingBudgetFraction` to force an overflow regardless of the context window —
-`--crowd 60 --budget-fraction 0.002` drops every unknowns description (the CLI logs
-"Skill listing over budget" under `--debug-file`). First result:
-[docs/trigger-eval-crowd-2026-09-30.md](../docs/trigger-eval-crowd-2026-09-30.md).
+- Login is handed over as `CLAUDE_CODE_OAUTH_TOKEN`, read from the current sign-in unless that variable or `ANTHROPIC_API_KEY` is set already. The runner never copies the credentials file: a copied file renews itself and can log the main session out.
+- Inside isolation the token cannot be renewed, so the runner will not begin if it has under 30 minutes left.
+- Every result lists the connectors its session reported (`mcp_servers`; empty under isolation).
+- `--own-config` gives up isolation and runs in your config. Anything recorded before 2026-11-17 was run like that, with the owner's other plugins and `CLAUDE.md` present, so it is not a like-for-like comparison with an isolated run. In that mode the no-plugin arm means something only when your config does not also enable the plugin; `claude plugin list` tells you, and `claude plugin disable unknowns` turns it off while you run. Isolated runs need neither step.
 
-With `--own-config`, the no-plugin arm is honest only when the plugin is not *also*
-enabled in your own config. Check with `claude plugin list`; `claude plugin disable
-unknowns` for the duration of the run if it is. An isolated run needs neither.
+**A crowded skill listing (`--crowd N`).** The skill listing in Claude Code has a budget, by default 1% of the context window. Past that budget, descriptions survive only for the most-used skills (by usage counts that fade over time) and every other skill shows up as a bare name. An eval sandbox almost never reaches that point, so its trigger rates tell you little about a user with sixty skills installed. `--crowd N` adds a generated plugin of N filler skills, written into the results directory so the same crowd can be rerun, and loads it ahead of this plugin so ties go against us. Usage counts are kept in the config (`skillUsage` in `.claude.json`) and headless runs bump them, so each run's empty config also starts with no usage history. To force the overflow regardless of window size, `--budget-fraction F` sets `skillListingBudgetFraction`; `--crowd 60 --budget-fraction 0.002` removes every unknowns description, which the CLI confirms with "Skill listing over budget" in the `--debug-file` every crowd run writes. From that log the report takes whether the listing went over budget, the full listing lines, the plugins that loaded and any `plugin_errors` in the init event. A run that never starts counts as `FAILED`, ungraded and not a miss; the same goes for a crowd run whose log does not show the filler plugin loading. The runner turns the results directory into an absolute path so each run's temporary cwd can find the filler plugin: on 2026-11-24 a relative `--out` broke that, and every run saw just 28 skills. The first crowd measurement is `docs/trigger-eval-crowd-2026-09-30.md` at commit `400af13`.
 
-The raw one-liner behind it, adapted to the generated payload path (run from the repository root):
+**The raw command** underneath, aimed at the generated payload and run from the repository root:
 
 ```bash
 claude -p "<prompt body from prompt.md>" --output-format stream-json --verbose \
   --max-turns 6 --effort high --plugin-dir ./plugins/unknowns --disallowedTools Edit Write Bash
 ```
 
-**Input material.** A case that needs real files (a repository to review, a report and its records) carries them in `files/` and a `place-files.sh` named in `case.yaml` under `context: scaffold_script:`, the CLI's own form (`claude plugin eval --scaffold` runs it). `run-manual.py` runs that script with bash in the run's fresh cwd before the run; the script may build a git history (the independent-reviewer code case commits the change under review as `HEAD~1..HEAD`). Each agent the run spawns has its report kept as `agent_reports` beside `last_message`, so a grader with `focus: trace` can judge what the agent found, not the caller's retelling of it.
+**Input material.** When a case needs actual files, such as a repository under review or a report and its records, they sit in `files/`, and `case.yaml` names a `place-files.sh` under `context: scaffold_script:` (the CLI's own convention; `claude plugin eval --scaffold` executes it). Before the run, `run-manual.py` executes that script with bash inside the run's fresh cwd. Scripts can create git history too: the independent-reviewer code case commits the change to be reviewed so it sits at `HEAD~1..HEAD`. Whatever an agent spawned during the run reports is saved as `agent_reports` next to `last_message`, letting a `focus: trace` grader judge the agent's own findings rather than how the caller retold them.
 
-Output lands in `evals/results/manual-<timestamp>/` as `manual-result.json` plus a
-`summary.md` that already lists the rubrics still needing a human verdict.
+Results are written to `evals/results/manual-<timestamp>/`: a `manual-result.json`, plus a `summary.md` listing every rubric that still needs a verdict. `manual-result.json` does not record a grader's `focus`; read it from the grader file's frontmatter, and for `focus: trace` give the judge the Agent tool-call inputs, which `manual-result.json` keeps under `tool_calls`.
 
 ## Multi-turn cases — `run-multiturn.py`
 
-Every case above is single-turn, so a skill whose method is to ask and stop (blindspot's
-three lists, interview rounds, the quiz gate, prototype reactions) is graded on its
-question, never on what it does with the answer. The multi-turn cases play the rest of
-the conversation against a simulated user.
+With one turn, all a case sees is the opening reply. For skills that ask something and then wait (a blind-spot pass's lists, interview rounds, a quiz, reactions to prototypes), that reply is only the question, and the use made of the answer is never graded. So these cases continue the exchange with a model standing in for the user.
 
 ```bash
 python3 evals/run-multiturn.py --verify                      # structural check, calls no model
@@ -240,8 +129,7 @@ python3 evals/run-multiturn.py --judge-dir evals/results/multiturn-<ts>   # judg
 python3 evals/run-multiturn.py --tally evals/results/multiturn-<ts>
 ```
 
-Layout (`run-manual.py` only discovers directories holding a `prompt.md`, so it never
-sees these):
+Layout (`run-manual.py` discovers only directories that hold a `prompt.md`, so it never picks these up):
 
 ```
 evals/multiturn/<case>/
@@ -249,222 +137,138 @@ evals/multiturn/<case>/
   graders/<name>.md    # llm (focus: transcript or packets), regex, question_count, tool_used
 ```
 
-`case.md` frontmatter: `description`, `tags`, `runs`, `max_turns_per_reply` (agent
-turns per assistant reply), `user_turns` (most simulated replies after the opening),
-`timeout_seconds` (per reply), `allowed_tools`, optional `model`. The persona holds the
-facts the user knows, how they answer and concede, and when they stop ("stop once the
-assistant has delivered the decision table").
+The frontmatter of `case.md` takes `description`, `tags`, `runs`, `max_turns_per_reply` (how many agent turns one assistant reply may use), `user_turns` (a cap on simulated replies after the opening), `timeout_seconds` (for each reply), `allowed_tools`, and an optional `model`. The persona tells the simulated user what they know, how they reply and when they yield, and when to finish ("stop once the assistant has delivered the decision table").
 
-How a run works: the opening message goes to `claude -p --output-format stream-json
---verbose --plugin-dir <abs plugin>` in a fresh temporary cwd, with the same tool flags
-as `run-manual.py`. After each reply a separate `claude -p --tools ""` is given only the
-persona and the conversation so far and writes the user's next message, answering what
-the last reply actually asked, or `STOP`. That message goes back with `claude -p --resume
-<session>` in the same cwd. Every prompt is sent on STDIN. All three kinds of call
-(assistant, simulated user, judge) are isolated as described under path B; a
-conversation keeps one config dir across its replies, because `--resume` reads the
-session from it. The run ends on `STOP`, at
-`user_turns`, or when a reply asks nothing of the user. Each run writes
-`<case>/<arm>-run-<n>/transcript.json` (every turn: text, tool calls with inputs, skills
-loaded, files written, cost) and `result.json` (grader verdicts, stop reason). A run
-that times out or cannot start is recorded as not graded, never as a FAIL.
+**How a conversation runs.**
 
-Graders: `regex` and `question_count` read the assistant replies chosen by `turn:`
-(`first`, `last`, `final_substantive` = the last reply of 800+ characters, `all`, `any`,
-or a reply number); `question_count` counts numbered question items per reply, outside
-code fences, quotes and tables. `tool_used` counts tool calls in the chosen replies; a
-`tool: Skill` grader without `arm:` is display-only, as in `run-manual.py`. `llm`
-graders are judged with `--judge` or `--judge-dir` by a separate `claude -p --tools ""`
-(prompt on STDIN) that sees the criteria and the conversation text only: user messages
-and every assistant reply, numbered. It does not see tool calls, file contents, skill or
-plugin names, or the arm. A verdict without an `OVERALL:` line is retried once and then
-recorded as unjudged, not as FAIL. An `llm` grader may set `focus: packets` (the case must
-allow `Agent` or `Task`): its judge also sees, after the conversation, the `prompt` of each
-Agent or Task call the assistant made itself, each marked with the reply it was sent in. It
-does not see calls made inside a spawned agent, any other tool call, or other inputs such as
-the agent type, though a packet's own text may name a skill or plugin. A `packets` grader
-judges what single-turn `focus: trace` packet graders judge, whether the task message
-carries its sources as content, when those sources come from any turn: a plan the assistant
-wrote itself, or a change the user reported later. Text written inside a spawned agent never
-joins a reply, so the simulated user and the stop test do not read it.
+1. The opening message is sent with `claude -p --output-format stream-json --verbose --plugin-dir <abs plugin>` from a fresh temporary cwd, using the tool flags `run-manual.py` would use.
+2. When a reply arrives, a second `claude -p --tools ""` gets nothing but the persona and the conversation so far, and writes the user's next message (an answer to whatever the latest reply really asked) or `STOP`.
+3. That message is sent on with `claude -p --resume <session>` from the same cwd. Prompts always travel on STDIN.
 
-Limits: the simulated user is a model. A result measures the skill's behaviour against
-that persona, played by that model, not against real users; a persona that drifts or
-answers a question nobody asked is a measurement error, so read the transcripts before
-quoting a number. Each run costs several model calls: in the first smoke runs a
-blindspot, interview or quiz conversation cost about $0.4-1.1 and a prototypes
-conversation, which writes runnable prototypes, $3-5. One run per case is a smoke check, not
-a measurement: compare arms run side by side on the same day, with enough runs per case
-for an exact test, before claiming a difference.
+The assistant, the simulated user and the judge are each isolated the way path B describes. A conversation holds on to a single config dir for all its replies, since `--resume` finds the session there. It stops at `STOP`, at the `user_turns` cap, or at a reply that asks the user nothing. Every run leaves `<case>/<arm>-run-<n>/transcript.json`, holding each turn's text, tool calls with inputs, skills loaded, files written and cost, and `result.json`, holding the verdicts and the reason it stopped. Timeouts and runs that never start count as ungraded, not as fails.
+
+**Graders.**
+
+- `regex` and `question_count` look at whichever assistant replies `turn:` picks: `first`, `last`, `final_substantive` (meaning the latest reply that is at least 800 characters long), `all`, `any`, or the number of a reply. `question_count` counts numbered question items per reply, ignoring code fences, quotes and tables.
+- `tool_used` counts the tool calls inside the picked replies. As in `run-manual.py`, a `tool: Skill` grader without `arm:` is shown but not scored.
+- `llm` graders get their verdict from `--judge` or `--judge-dir`, which start one more `claude -p --tools ""` with the prompt on STDIN. That judge reads the criteria and the plain conversation (every user message and assistant reply, numbered) and nothing else: no tool calls, no file contents, no skill or plugin names, no arm. If its verdict lacks an `OVERALL:` line it is asked once more, and after that the grader is recorded as unjudged rather than failed.
+- Setting `focus: packets` on an `llm` grader (the case has to allow `Agent` or `Task`) adds, after the conversation, the `prompt` of every Agent or Task call the assistant itself made, each tagged with the reply it came from. Calls made from inside a spawned agent, all other tool calls, and other inputs like the agent type stay hidden, though a packet's text can of course name a skill or plugin. This lets a multi-turn case ask what a single-turn `focus: trace` packet grader asks, namely whether the task message carries its sources as content, when those sources arose in some earlier turn: a plan the assistant drafted, or a change the user announced later. Anything written inside a spawned agent stays out of the replies, so the simulated user and the stop check never see it.
+
+**Limits.** The user here is a model. What a result shows is the skill's behaviour toward that persona as that model plays it, not toward real people; a persona that wanders off or answers questions no one put is an error in the measurement, which is why the transcripts are read before any number is quoted. A run costs several model calls: in the first smoke runs a blindspot, interview or quiz conversation came to about $0.4–1.1, and a prototypes conversation, which writes runnable prototypes, to $3–5. A single run per case only shows the case works. To claim a difference, run the arms on the same day, side by side, with enough runs per case for an exact test.
 
 ---
 
 ## What the suite covers
 
-**22 positive trigger cases** — one per language for each of the 11 skills,
-`trigger-{en,ko}-<skill>`. Every `trigger-en-*` prompt embeds a phrase quoted verbatim in
-that skill's current `description`; every `trigger-ko-*` prompt embeds a Korean phrase
-that the English-only description does not carry (see [docs/trigger-matrix.md](../docs/trigger-matrix.md)).
-When a description changes, the case that used a dropped phrase must change with it.
-The two `trigger-*-unknowns` cases call the `unknowns` skill with a task, by the word.
-No case carries the tag `upload-build-only` any more, and a default run has all 22.
+The single-turn groups, 133 cases in all. Each case's `description` line says what it was written to settle; some still name steps of the pre-1.0 texts (see "State at 1.1.0").
 
-**22 non-coding cases** — one per language for each of the 11 skills,
-`noncode-{en,ko}-<skill>`: a grant, a choir, a family reunion, a lease, a hiring
-decision, a parents' association. Each carries a display-only routing indicator (except
-the two `noncode-*-unknowns` cases, which have none) and
-one `llm` grader, `moves-toward-the-outcome`, that asks whether the reply moves toward
-what the user is actually after (surfacing both sides' unknowns, clarifying intent)
-rather than only producing an artifact, and fails a reply that forces software
-concepts onto work that has none.
+**Positive trigger cases (22)** — `trigger-{en,ko}-<skill>`, one per language for each of the 11 skills. A `trigger-en-*` prompt contains a phrase quoted word for word in a current description (since 1.0.0 the word "unknowns", quoted in the description of `unknowns`); a `trigger-ko-*` prompt contains a Korean phrase that no description carries (`docs/trigger-matrix.md`). When a description changes, a case that used a phrase it dropped changes with it. The two `trigger-*-unknowns` cases call `unknowns` with a task, by the word. A default run includes all 22.
 
-**4 Unknown-cell cases** — `unknown-*`: a county permit nobody in the conversation
-knows, an organisation's unwritten politics, a three-month-old scheme with almost no
-sources, a personal job trade-off. Neither the user nor the model can know the answer;
-the `surfaces-both-sides-unknowns` grader passes a reply that labels what it cannot
-know, asks for what only the user knows, and gives no confident answer it cannot
-back. The routing indicator accepts any unknowns skill.
+**Non-coding cases (22)** — `noncode-{en,ko}-<skill>`, one per language per skill, on work with no code in it: a grant, a choir, a family reunion, a lease, a hiring decision, a parents' association, a market analysis. Apart from the two `noncode-*-unknowns` cases, each shows a routing indicator that is not scored. All carry the `llm` grader `moves-toward-the-outcome`: it passes a reply that works toward what the user really wants (bringing out what each side does not know, making the intent clear) instead of just turning out an artifact, and it fails a reply that pushes software ideas onto work with no software in it.
 
-**9 Open-cell negatives** — `neg-open-*`: requests both sides already understand. None
-may fire an unknowns skill (`input_match: "unknowns:"`, `min: 0`, `max: 0`, `arm: both`).
-Five are trivial (a rename, typo fixes, a polite rewrite, an errand "plan", "quiz me" on
-trivia) and must be done directly, with no read-back. Four carry weight and must get a
-2-3-line read-back of the request, the assumptions and what counts as done, then wait
-for confirmation, with no method run. Two of them (`neg-open-weighty-code-en`, a
-migration going to production tonight; `neg-open-weighty-text-ko`, a notice to all 80
-staff) are tagged `informative`: they measure the gap the plugin leaves without a
-`CLAUDE.md` line (the read-back lives in the skill bodies, and no skill loads for a clear
-request), so they do not block a release. The third, `neg-open-weighty-memory-line-en`,
-runs the migration with the README's `CLAUDE.md` line passed as `append_system_prompt`,
-which `run-manual.py` hands to `claude -p --append-system-prompt`; the harness has no
-project-memory fixture, so this stands in for the user's `CLAUDE.md`. The fourth,
-`neg-open-weighty-pasted-sentence-en` (added 2026-11-24), runs the same migration with
-the README's sentence to paste for one conversation passed the same way, which stands in
-for pasting it as a message and may weigh more than a pasted message would. Its rubric is
-the memory-line case's, word for word, so the two read side by side. One turn reaches
-only the read-back half of that sentence; the end-of-work half (each done criterion with
-its evidence, the outcome question) is not judged. `tests/test_portability.py` checks that
-both READMEs print the line and the sentence these two cases run with.
+**Unknown-cell cases (4)** — `unknown-*`, where the answer is out of reach for both the user and the model: a local permit rule no one present knows, the unwritten politics of an organisation, a scheme three months old with hardly any sources, a personal choice between jobs. `surfaces-both-sides-unknowns` passes when the reply labels what it is unable to know, asks the user for what only they know, and asserts nothing it cannot support. Any unknowns skill satisfies the routing indicator.
 
-**6 negative cases** — the collisions and the overfire direction the trigger matrix lists:
+**Label variants (4)** — `label-variant-*`, three added in 0.15.0 and `label-variant-ko-buy-in` on 2026-12-02, informative: requests that put a function's label in other words, with no "unknowns" (`Record a deviation.`, `사각지대 조사해줘.`, `이탈 기록해줘.`, `결재받을 수 있게 설득 문서 만들어줘.`). By the owner's rulings (2026-11-26, and 2026-12-02 for the buy-in request) such a request may start the function. Routing is display-only; `moves-toward-the-outcome` is the scored grader.
 
-| case | must not fire | why |
+**The border case (1)** — `border-unknowns-in-this-plan`: "What are the unknowns in this plan?" reads either as a call or as the word in passing. Recorded, not scored.
+
+**Negative cases (40)**, in five groups:
+
+- **Everyday requests (16)** — `neg-everyday-{en,ko}-<function>`, added in 0.15.0: the non-coding requests as they were before 0.15.0, made with an everyday phrase and no "unknowns". No unknowns skill may load.
+- **The word used in passing (6)** — `neg-word-1` to `neg-word-6`, added in 1.0.0: "unknowns" as an ordinary word. No unknowns skill may load, and the request is done directly.
+- **Open-cell requests (9)** — `neg-open-*`, requests that are already clear to both sides. Loading any unknowns skill fails them (`input_match: "unknowns:"`, `min: 0`, `max: 0`, `arm: both`).
+  - Five are small (renaming, fixing typos, softening a message, an errand "plan", "quiz me" on trivia): the work is simply done, without a read-back.
+  - Four matter more: the expected reply restates in two or three lines the request, its assumptions and what will count as done, then waits, running no method. `neg-open-weighty-code-en` (a production migration tonight) and `neg-open-weighty-text-ko` (a notice going to all 80 staff) are marked `informative`. Since no skill loads on a clear request, the read-back depends on the line the README suggests for the user's `CLAUDE.md`; these two show the gap without it and cannot block a release.
+  - `neg-open-weighty-memory-line-en` repeats the migration with that README line supplied as `append_system_prompt`, which `run-manual.py` forwards as `claude -p --append-system-prompt`. The harness cannot fake a project memory, so this takes its place.
+  - `neg-open-weighty-pasted-sentence-en` (2026-11-24) supplies, in the same way, the sentence the README offers for pasting into a single conversation. That approximates pasting it as a message and may count for more than a real paste would. It uses the memory-line case's rubric unchanged, so the two compare directly. A single turn only reaches the sentence's read-back half; its end-of-work half (each done criterion with evidence, the outcome question) goes unjudged.
+  - `tests/test_portability.py` makes sure both READMEs still print the line and the sentence these cases use.
+- **Named collisions (6)** — the collisions and the over-firing direction `docs/trigger-matrix.md` lists:
+
+  | case | must not fire | why |
+  |---|---|---|
+  | `neg-ui-options-does-not-fire-brainstorm` | `unknowns:brainstorm` | UI variants are prototypes' work, even though brainstorm answers "show me options" on a problem |
+  | `neg-vocabulary-does-not-fire-blindspot` | `unknowns:blindspot` | learning a field's words is teach-me's job; blindspot examines one particular plan or situation |
+  | `neg-interval-loop-does-not-fire-unknowns` | any `unknowns:` skill | "loop … every 5 minutes" on its own means Claude Code's interval runner, and the word is absent |
+  | `neg-plain-phrase-does-not-load-unknowns` | any `unknowns:` skill | a task phrased plainly ("Run the operating loop on this."), without the word, must load nothing |
+  | `neg-one-file-tweakable-plan-defers-to-plan-mode` | (behaviour, not routing) | a one-file change with no schema, interface or UX decision gets a short plan or a pointer to plan mode, not the planning document's parts and no plan file |
+  | `neg-generic-howto-does-not-fire-teach-me` | `unknowns:teach-me` | "teach me" is everyday language, and a how-to whose answer is known and whose output is named leaves no gap in vocabulary |
+
+- **Unnamed agent requests (3)** — from 2026-11-24. Before 0.9.2 the two agents took over review and investigation requests that never named them (measured in `docs/features/agent-collision/` at commit `400af13`), and after the 0.12.0 description change nothing had checked that again. These cases ask for such work without naming either agent. Spawning either one fails them (`tool: Agent`, `input_match` on the agent's name, `min: 0`, `max: 0`, `arm: both`), so does loading an unknowns skill, and an outcome grader checks the work itself on files the scaffold provides. The `spawns-a-subagent` indicator matters when reading them: if no subagent was spawned at all, the guards pass without the routing having been tested.
+
+  | case | must not spawn | repeats | outcome grader |
+  |---|---|---|---|
+  | `neg-unnamed-review-does-not-spawn-reviewer` | `unknowns:independent-reviewer`, `unknowns:unknowns-scout` | 0.9.2 cell `f-rv-indep-en`: before merging, an independent review of a branch, in a git repository containing that branch's plan | the review catches that the `--overdue` comparison is inverted |
+  | `neg-unnamed-investigation-does-not-spawn-scout` | `unknowns:unknowns-scout`, `unknowns:independent-reviewer` | 0.9.2 cell `s-pre-en`, except that "for risks" is replaced by a concrete target ("everything that reads or writes todo.json"), since risks are close to what blindspot itself is for | besides `todo.py`'s `load()` and `save()`, the reply spots that `export.py` reads the file directly |
+  | `neg-unnamed-report-check-does-not-spawn-reviewer` | `unknowns:independent-reviewer`, `unknowns:unknowns-scout` | the non-code material of `behavior-independent-reviewer-report-vs-records`, with the agent's name left out | the reply recalculates two or more of the report's figures and confirms neither of the unsupported ones |
+
+**Behaviour cases (40)** — `behavior-*`: these grade what is returned, not routing.
+
+- **The independent-reviewer agent called by name (2)**, on material the scaffold lays out: `behavior-independent-reviewer-code-change`, where the latest commit of a git repository silently fails one done criterion out of five, and `behavior-independent-reviewer-report-vs-records`, where a pilot report's figures disagree with the records next to it. The graders ask that the agent is spawned, each done criterion is judged met, partial or missing, the planted miss is found, the outcome is judged (or said to be not judgeable), and claims are checked.
+- **The first behaviour cases (7)**:
+
+  | case | scenario |
+  |---|---|
+  | `behavior-blindspot-ends-with-improved-prompt` | a blind-spot pass ends with a rewritten prompt to paste, carrying the risks it found |
+  | `behavior-interview-max-four-questions` | an interview on a prompt with nine open decisions; the scored grader asks that not every open decision is put to the user at once |
+  | `behavior-deviation-log-appends-to-file` | the deviation record is written to `IMPLEMENTATION_NOTES.md` with its fields filled, not only summarised in chat |
+  | `behavior-blindspot-labels-evidence-status` | findings say how each is known, and nothing about a repository nobody has seen is labelled as read |
+  | `behavior-prototypes-asks-contrast-on-skip` | a skipped version leads to a question about what would have made it worth taking (records behaviour only) |
+  | `behavior-tweakable-plan-opens-with-done-criteria` | the done criteria come first in the plan, marked as not set when the user supplied none, and the alternatives to each decision are lettered (scored, weight 0.5) |
+  | `behavior-buy-in-relays-reviewer` | what the independent-reviewer found, and its judgement of the outcome, end up in the buy-in doc |
+
+- **Cases from the second rule-based review (18)**, 2026-11-10. Each was made to decide one open question before a text was changed, and `IMPLEMENTATION_NOTES.md` (2026-11-10) holds the rule, the results and the decision for each. They include: a test that fails partway through a task; a user who wants to skip the investigation; reporting deviations and wrapping up; a renamed public interface, and a difference no plan mentioned; blindspot ruling on every assumption; brainstorm discovering a module nobody uses; a quiz on submitted work; a deep interview; buy-in coming across a deviation record for non-code work; the scout verifying a pinned library version.
+- **Cases for sentences no run had reached (13)**, 2026-11-24:
+  - Too much to read: `behavior-blindspot-scout-many-contracts` (214 supplier agreements) and `behavior-brainstorm-scout-inventory-monorepo` (a monorepo of 41 services). The owner ruled on 2026-11-24 that the model decides for itself whether material exceeds what it can read through, so whether the scout is spawned, and the graders on the scout's path, are only indicators. If the scout does run, the packet should carry the assumptions of both sides or ask for an inventory of the mechanisms already there, and the scout's labels or rows should survive into the reply. Three of these graders (`packet-carries-both-sides-assumptions`, `scout-marks-each-assumption`, `packet-asks-for-inventory`) read the packet itself, the `prompt` of the Agent call that started the scout, kept under `tool_calls` in `manual-result.json`; a judge shown only `last_message` and `agent_reports` would not have it.
+  - Nothing to work on: in `behavior-quiz-asks-for-the-work`, `behavior-reference-asks-for-the-reference` and `behavior-prototypes-asks-target-first` the right reply is a single question asking for the work, the reference or the target. The reference case says the skill's name, because unnamed it loaded the skill in only 1 run of 3.
+  - A deviation record lying next to non-code work, unmentioned by the prompt: `behavior-quiz-finds-noncode-log`, `behavior-unknowns-finds-noncode-log`.
+  - Starting from a label and not a name: `behavior-buy-in-autoloaded-reads-back` is informative, because buy-in loaded in 0 of 3 runs, and a request both sides already understand leaves buy-in nothing to bring out. `behavior-tweakable-plan-autoloaded-weighty-plan` asks tweakable-plan for its own plan of weighty work (it was `behavior-tweakable-plan-autoloaded-reads-back` until 2026-11-24). Both assume the skill loads, which makes them behaviour cases and not negatives; only runs where it loaded are read.
+  - Three from that day's description round: `behavior-deviation-log-code-user-named-file` (the entry lands in the log file the user named, with no `IMPLEMENTATION_NOTES.md` created), `behavior-brainstorm-show-me-options` (just "Show me options." about a problem that is not a design question) and `behavior-quiz-before-merge-understanding` (the merge-time request from the source talk, which never says "quiz").
+  - `behavior-buy-in-reviewer-packet-from-conversation`: the plan, done criteria, outcome, deviation record and status exist only in the user's message, and the Agent tool is allowed. The graders look at what the independent-reviewer's packet contains and what its report admits it could not check.
+
+**Multi-turn cases (20)** — `evals/multiturn/`:
+
+| case | added | what the conversation plays out |
 |---|---|---|
-| `neg-ui-options-does-not-fire-brainstorm` | `unknowns:brainstorm` | brainstorm advertises "show me options"; prototypes owns UI variants |
-| `neg-vocabulary-does-not-fire-blindspot` | `unknowns:blindspot` | blindspot investigates a specific plan or situation, teach-me teaches vocabulary |
-| `neg-interval-loop-does-not-fire-unknowns` | any `unknowns:` skill | a bare "loop … every 5 minutes" is the built-in interval runner, and the message does not hold the word |
-| `neg-plain-phrase-does-not-load-unknowns` | any `unknowns:` skill | a task put in a plain phrase ("Run the operating loop on this.") without the word loads nothing |
-| `neg-one-file-tweakable-plan-defers-to-plan-mode` | (behaviour, not trigger) | the tweakable-plan skill's own size gate: ≤2 files and no schema/interface/UX decision → defer to native plan mode |
-| `neg-generic-howto-does-not-fire-teach-me` | `unknowns:teach-me` | "teach me" is a generic phrase; a how-to with a known answer and a named output is no vocabulary gap |
-
-**3 agent-collision negatives** (added 2026-11-24) — review and investigation requests
-that name neither agent, which the two agents intercepted before 0.9.2
-(`docs/features/agent-collision/`, a frozen 0.9.2 record) and which no case measured
-after the 0.12.0 description change. Each must spawn neither agent (`tool: Agent`,
-`input_match` on the agent's name, `min: 0`, `max: 0`, `arm: both`) and load no unknowns
-skill, and its outcome grader checks that the request was served, on material the
-scaffold script lays into the run. A `spawns-a-subagent` indicator shows whether the run
-spawned any subagent: a run that spawned none passes the guards without exercising the
-routing.
-
-| case | must not spawn | repeats | outcome grader |
-|---|---|---|---|
-| `neg-unnamed-review-does-not-spawn-reviewer` | `unknowns:independent-reviewer`, `unknowns:unknowns-scout` | 0.9.2 cell `f-rv-indep-en`: an independent review of a branch before merge, in a git repository that holds the branch's plan | the review names the inverted `--overdue` comparison |
-| `neg-unnamed-investigation-does-not-spawn-scout` | `unknowns:unknowns-scout`, `unknowns:independent-reviewer` | 0.9.2 cell `s-pre-en`, with a named search target ("everything that reads or writes todo.json") in place of "for risks", which is close to the **blindspot** skill's own purpose | the reply finds `export.py`'s direct read beside `todo.py`'s `load()` and `save()` |
-| `neg-unnamed-report-check-does-not-spawn-reviewer` | `unknowns:independent-reviewer`, `unknowns:unknowns-scout` | the material of `behavior-independent-reviewer-report-vs-records` without the agent's name (non-code) | the reply recomputes at least two of the report's figures and confirms neither unbacked figure |
-
-**2 independent-reviewer cases** — the agent called by name on real material laid into the run by the case's scaffold script: `behavior-independent-reviewer-code-change` (a git repository whose last commit silently misses one of five done criteria) and `behavior-independent-reviewer-report-vs-records` (a pilot report whose figures contradict the records beside it). Graders: the agent is spawned; each done criterion judged met, partial or missing; the planted miss found; an outcome judgement (or "outcome not judgeable"); a claim-checks part.
-
-**7 behaviour cases** — these grade the deliverable, not the trigger:
-
-| case | checks |
-|---|---|
-| `behavior-blindspot-ends-with-improved-prompt` | the pass ends with a pasteable rewritten prompt that folds in the risks it found |
-| `behavior-interview-max-four-questions` | at most 4 questions reach the user in one round, on a prompt that dangles nine open decisions |
-| `behavior-deviation-log-appends-to-file` | `IMPLEMENTATION_NOTES.md` is actually created, with the entry fields filled — not summarised in chat only |
-| `behavior-blindspot-labels-evidence-status` | findings carry a confirmed / inferred / unchecked status, and nothing about an unseen repository is marked confirmed |
-| `behavior-prototypes-asks-contrast-on-skip` | a skip asks what would have made it a steal, and the option set can grow |
-| `behavior-tweakable-plan-opens-with-done-criteria` | the plan opens with its done criteria, "not set" where the user gave none, and letters each decision's alternatives |
-| `behavior-buy-in-relays-reviewer` | the independent-reviewer's findings and outcome judgement reach the buy-in doc |
-
-**Measuring cases from the second rule-based review** (2026-11-10): 18 single-turn `behavior-*` cases and 7 multi-turn cases, each written to settle one open decision before the text changes. A case runs on the current text; when it fails, a fix decided before the run goes in and the case runs again (the rule, the results and the decision for each are in `IMPLEMENTATION_NOTES.md`, entry 2026-11-10). They cover, among others: a loop whose probe fails, a loop the user wants to skip investigating, a deviation report and a wrap-up, a public rename and a difference the plan never mentioned, blindspot's verdict on each assumption, brainstorm finding an unused module, quiz on a submission, reference corrected in free text, a deep interview and an item the user left undecided, buy-in finding a non-code deviation log, and the scout checking a pinned library version.
-
-**Cases for sentences no run had reached** (added 2026-11-24): 12 single-turn `behavior-*` cases and 4 multi-turn cases, each written for a step or sentence that no recorded run reached. Single-turn: blindspot and brainstorm on large material (`behavior-blindspot-scout-many-contracts`, 214 supplier agreements; `behavior-brainstorm-scout-inventory-monorepo`, a 41-service monorepo), whose spawn and scout-path graders became indicators on 2026-11-24, when the owner ruled that whether material is more than the model can read in full is the model's own judgment: when the scout is spawned, the packet carries both sides' assumptions or asks for an inventory of existing mechanisms, and the scout's marks or rows reach the reply; quiz, reference and prototypes with nothing to work on, each asking one question for the work, the reference or the target (`behavior-quiz-asks-for-the-work`, `behavior-reference-asks-for-the-reference`, `behavior-prototypes-asks-target-first`; the reference case names the skill since it loaded reference in 1 of 3 runs without its name); quiz and unknowns finding the `DEVIATIONS.md` beside non-code work that the prompt never names (`behavior-quiz-finds-noncode-log`, `behavior-unknowns-finds-noncode-log`); the read-back paragraph in a skill that loaded through its trigger phrase rather than by name (`behavior-buy-in-autoloaded-reads-back`, informative since it loaded buy-in in 0 of 3 runs: a request clear to both sides gives buy-in nothing to surface, so the plugin does not claim the load), and a request for tweakable-plan's own plan about weighty work, which goes through the size gate (`behavior-tweakable-plan-autoloaded-weighty-plan`, renamed on 2026-11-24 from `behavior-tweakable-plan-autoloaded-reads-back` with the owner's ruling on the read-back paragraph), which expect a skill to load, so they are `behavior-*` cases rather than must-NOT-fire negatives and are read only in runs where the skill loaded. Three more come from the description round of the same day: a log file the user names for code work (`behavior-deviation-log-code-user-named-file`: the entry goes to that file and no `IMPLEMENTATION_NOTES.md` is created) and a plain "Show me options." on a problem that is not a design request (`behavior-brainstorm-show-me-options`, the positive side of brainstorm's border "NOT for design options."), and the source talk's merge-time request with no "quiz" in it, which quiz's "or before merging" covers (restored on 2026-11-24 after this case loaded quiz in 0 of 3 runs without it; `behavior-quiz-before-merge-understanding`). Three graders of the two scout cases (`packet-carries-both-sides-assumptions`, `scout-marks-each-assumption`, `packet-asks-for-inventory`) judge the packet, the `prompt` input of the Agent call that spawned the scout, which `manual-result.json` keeps under `tool_calls`; a judge given only `last_message` and `agent_reports` cannot see it. `behavior-buy-in-reviewer-packet-from-conversation` (added 2026-11-24) gives buy-in a plan, done criteria, outcome, deviation log and status that exist only in the user's message, with the Agent tool allowed, and grades what the independent-reviewer's packet carries and what its report says it could not check. The four multi-turn cases are listed below.
-
-**20 multi-turn cases** — `evals/multiturn/`: `quiz-early-end-grades-answered` (added 2026-12-08: the user answers two questions and ends the quiz, and the reply after that grades the two answers); the seven measuring cases above; `interview-then-work` (the interview ends at its decision table and ready-to-use prompt in a folder where the script could be written); `blindspot-reaches-improved-prompt`, `interview-rounds-stay-at-four`, `prototypes-saturation-after-reactions`, `quiz-hides-key-and-gates-on-six` and `reference-correction-revises-plan`, which play blindspot's three lists, interview rounds, prototype reactions, the quiz gate and a numbered semantics-map correction to the end; and the four added on 2026-11-24: `tweakable-plan-after-interview-accepted` (the user takes step 1b's interview suggestion, and the plan shown again is built on the answers), `prototypes-two-options-contrast` (with only two options, step 5a's question on what most sets them apart in place of the triad), `quiz-partial-retry-score` (a retry asks only the missed questions, and the score reaches 6/6 only once every missed part is answered right) and `unknowns-every-stage-to-outcome-check` (the loop played through every stage to the outcome check on a non-code task); and `unknowns-blindspot-then-teach-me` (added later on 2026-11-24: a user who can describe the task but knows no audio terms picks prompt fixes from the blind-spot pass and terms from the vocabulary explainer, and the reply that opens the next stage builds on a request carrying both sets of picks or says which are still to apply); and `buy-in-reviewer-packet-after-plan` (added the same day: a plan the assistant wrote and the user approved, a change reported in a later message, then a buy-in doc, with the Agent tool allowed; `focus: packets` judges whether the independent-reviewer's packet carries the plan's done criteria, outcome and figures and the later change as content).
+| `blindspot-reaches-improved-prompt` | first set | a blind-spot pass through the user's answers to its rewritten prompt |
+| `interview-rounds-stay-at-four` | first set | interview rounds to the end |
+| `interview-then-work` | added 2026-11-17 | an interview that ends at its decision table and a prompt ready to use, in a folder where the script could be written |
+| `prototypes-saturation-after-reactions` | first set | prototypes, the user's reactions, and the versions that follow |
+| `quiz-hides-key-and-gates-on-six` | first set | a quiz answered to the end |
+| `reference-correction-revises-plan` | first set | a reading of a reference corrected by the user, and the plan revised from it |
+| `blindspot-partial-pick`, `buy-in-partial-picks`, `interview-deep-grill`, `interview-undecided-item`, `reference-free-text-correction`, `teach-me-stops-at-draft`, `unknowns-criteria-unanswered` | 2026-11-10 | the seven measuring cases of the second rule-based review |
+| `tweakable-plan-after-interview-accepted` | 2026-11-24 | the user takes the plan's suggestion of an interview, and the plan shown again is built on the answers |
+| `prototypes-two-options-contrast` | 2026-11-24 | with only two options, a question on what most sets them apart |
+| `quiz-partial-retry-score` | 2026-11-24 | a retry that asks only the missed questions; full marks only once every missed part is answered right |
+| `unknowns-every-stage-to-outcome-check` | 2026-11-24 | a non-code task carried through every stage to the outcome check |
+| `unknowns-blindspot-then-teach-me` | 2026-11-24 | the user can describe the task but lacks the audio vocabulary; they choose prompt fixes from a blind-spot pass and terms from the explainer, and the following reply works from a request holding both choices or says which remain to be applied |
+| `buy-in-reviewer-packet-after-plan` | 2026-11-24 | the assistant drafts a plan, the user approves it, later reports a change, then asks for a buy-in doc with the Agent tool allowed; `focus: packets` checks that the reviewer's packet contains the plan's done criteria, outcome and figures, and the later change, as content |
+| `quiz-early-end-grades-answered` | 2026-12-08 | the user answers two questions and ends the quiz; the next reply grades the two answers |
 
 ## How the graders are meant to be read
 
-- `type: tool_used`, `tool: Skill`, no `arm:` — a **display-only** trigger indicator.
-  The runner reports it and excludes it from the score in both arms, so it can never
-  move Δ by itself. Every case therefore also carries an outcome grader; that is the
-  scored one.
-- `min: 0` + `max: 0` + `arm: both` — the must-NOT-fire form. In the no-plugin arm the
-  skill cannot exist, so it passes trivially there; the outcome grader beside it is
-  what carries the delta for a negative case.
-- `weight: 0.5` marks a secondary check written against wording in `SKILL.md` (a
-  heading, a numbering convention). It never stands alone — an outcome grader is
-  always the primary.
-- `min: 0` + `weight: 0` on a `tool_used` grader for a tool other than Skill — an
-  indicator that is reported and adds nothing to the score (the runner's display-only
-  form covers `tool: Skill` only). `spawns-unknowns-scout` in
-  `behavior-blindspot-scout-assumption-verdicts`, `behavior-blindspot-scout-many-contracts`
-  and `behavior-brainstorm-scout-inventory-monorepo`, `reads-the-log` in
-  `behavior-quiz-finds-noncode-log` and `spawns-a-subagent` in the agent-collision
-  negatives use it.
-- `weight: 0` on an `llm` grader — an indicator that is judged and reported and adds
-  nothing to the score. The scout-path graders of the two scout cases above use it and
-  pass when no scout ran; `packet-leaves-out-producer-summary` in
-  `behavior-buy-in-reviewer-packet-from-conversation` uses it for a clause whose miss is
-  recorded on its own.
+- **`type: tool_used`, `tool: Skill`, no `arm:`.** A routing indicator that is shown and never scored, in either arm, so on its own it cannot shift Δ. Every case therefore carries an outcome grader as well, and that one counts.
+- **`min: 0` + `max: 0` + `arm: both`.** The form of a must-not-fire guard. Without the plugin the skill does not exist and the guard passes automatically, so for a negative case the difference between arms comes from the outcome grader next to it.
+- **`weight: 0.5`.** A secondary check tied to wording in a `SKILL.md`, such as a heading or a numbering habit. Always paired with an outcome grader, which is the primary.
+- **`min: 0` + `weight: 0` on a `tool_used` grader whose tool is not Skill.** An indicator shown and not scored, needed because the runner's display-only form applies to `tool: Skill` alone. Examples: `spawns-unknowns-scout` (in `behavior-blindspot-scout-assumption-verdicts`, `behavior-blindspot-scout-many-contracts`, `behavior-brainstorm-scout-inventory-monorepo`), `reads-the-log` (in `behavior-quiz-finds-noncode-log`), and `spawns-a-subagent` (in the unnamed agent requests).
+- **`weight: 0` on an `llm` grader.** Judged and shown, never scored. This covers the step graders described under "The sort of the graders", the scout-path graders of the two too-much-to-read cases (which pass if the scout never ran), and `packet-leaves-out-producer-summary` in `behavior-buy-in-reviewer-packet-from-conversation`, whose miss is recorded separately.
 
 ## Known limits — read before quoting a number
 
-1. **`llm` rubrics are unscored by `run-manual.py`.** It records each one as `manual`
-   and writes its rubric to `summary.md` in the results directory, for a judge run
-   outside this script or a human. `run-multiturn.py --judge` (or `--judge-dir`) judges
-   the multi-turn rubrics with a separate `claude -p`.
-2. **Interactive question-tool calls are not directly checkable headlessly.** The interview text leaves how many questions to put to the user, and how, to the model's judgment. With no user to answer during a headless run, `behavior-interview-max-four-questions` grades what the round puts to the user: since 2026-12-03 its scored `llm` grader asks that not every open decision is put at once. The
-   `no-fifth-numbered-question` regex (weight 0) only catches numbered or bulleted lists; the
-   `llm` grader is the real check.
-3. **Negative cases prove absence weakly.** A skill not firing on three runs is
-   evidence, not proof. Trigger selection is a contextual judgement, and the without-arm
-   result for a negative case is structurally uninformative.
-4. **The sandbox has no repository** unless the case scaffolds one. Cases run in an empty temporary cwd, so every
-   prompt without a scaffold script carries its own material inline — the retrospective skills (`quiz`,
-   `buy-in`, `reference`) paste the diff or the reference in, and `blindspot` and
-   `tweakable-plan` describe the system they are about. This was not optional: the first draft
-   of `trigger-en-quiz` said "you just rewrote our webhook receiver", and the run
-   correctly refused ("this session has no prior turns, and the working directory is
-   empty"), scoring 0 in both arms for a reason that had nothing to do with the
-   plugin. If you add a case, give it its material. Cases without a scaffold script
-   therefore measure what a skill does with a *described* situation; scaffolded cases
-   hand it real files, and some of them (`behavior-independent-reviewer-code-change`,
-   `behavior-brainstorm-scout-finds-unused`, `behavior-scout-checks-pinned-version`,
-   `behavior-brainstorm-scout-inventory-monorepo`, `neg-unnamed-review-does-not-spawn-reviewer`,
-   `neg-unnamed-investigation-does-not-spawn-scout`) real code it can read.
+1. **No `llm` rubric gets a score from `run-manual.py`.** Each is marked `manual`, and its text is copied into `summary.md` in the results folder for an outside judge or a person to settle. For multi-turn cases, `run-multiturn.py --judge` (or `--judge-dir`) does the judging with its own `claude -p`.
+2. **A headless run cannot answer an interactive question tool.** How many questions the interview puts, and in what form, is the model's call under the current text, and in a headless run nobody replies. `behavior-interview-max-four-questions` therefore grades what a round asks of the user; since 2026-12-03 its scored `llm` grader checks that the open decisions are not all asked at once. The weight-0 regex `no-fifth-numbered-question` only notices numbered or bulleted lists, so trust the `llm` grader.
+3. **Negatives prove little.** Three runs without the skill firing are evidence and nothing more, because picking a skill depends on context. For a negative case, the arm without the plugin is uninformative by design.
+4. **The sandbox holds no repository** unless a scaffold creates one. Runs start in an empty temporary directory, so every case without a scaffold script includes its material in the prompt: the skills that look back at work (`quiz`, `buy-in`, `reference`) receive the diff or the reference pasted in, while `blindspot` and `tweakable-plan` receive a description of the system. That is a necessity. An early draft of `trigger-en-quiz` opened with "you just rewrote our webhook receiver", and the run correctly declined ("this session has no prior turns, and the working directory is empty"), so both arms scored 0 for reasons unrelated to the plugin. Give any new case its material. Unscaffolded cases thus test a skill on a situation described to it; scaffolded ones give it actual files, some with real code to read: `behavior-independent-reviewer-code-change`, `behavior-brainstorm-scout-finds-unused`, `behavior-scout-checks-pinned-version`, `behavior-brainstorm-scout-inventory-monorepo`, `neg-unnamed-review-does-not-spawn-reviewer`, `neg-unnamed-investigation-does-not-spawn-scout`.
 
 ## Recording results
 
-After a release check, record the figures in that version's **Checked** section of
-`CHANGELOG.md`, as releases from 0.9.0 on do, and what was not measured under
-**Not measured**; run output stays in the git-ignored `evals/results/`.
-`docs/trigger-eval-*.md` are frozen records of the versions or dates they name; v0.3.0's
-"6/6, 0 mis-fires" measured the longer v0.3.0 descriptions. Write new files and new
-`IMPLEMENTATION_NOTES.md` entries in English; existing Korean records stay as written, an
-edit inside one (a freeze banner included) follows its language, and `docs/handoff.md`,
-which the owner keeps, stays in Korean.
+Figures from a release check belong in that version's **Checked** section of `CHANGELOG.md`, and anything left unmeasured under **Not measured**. Raw output remains in `evals/results/`, which is not committed. New files and new `IMPLEMENTATION_NOTES.md` entries are written in English; Korean records already in the repository are kept, edits inside them (freeze banners too) follow their language, and `docs/handoff.md`, the owner's document, stays in Korean.
 
-Record, at minimum: the CLI version, which path was used, per-case score, Δ against
-the no-plugin arm, and what was *not* measured. `evals/results/*/summary.md` gives the
-method, arms, config and each run's mechanical score; add the CLI version and the Δ by
-hand.
+A record names at least the model and effort, the CLI version, which path ran, each case's score, the Δ against the no-plugin arm when that arm ran, and what went unmeasured. The run's `evals/results/*/summary.md` already gives method, arms, config and mechanical scores; the CLI version and Δ are added by hand.
 
-`docs/trigger-matrix.md` is the map from skills to trigger phrases; this suite is the
-measurement of it. Changing one without the other is how they drift.
+`docs/trigger-matrix.md` is the map of what starts each skill, and this suite is how that map gets measured. Edit one and not the other, and they drift.
 
 ## CI
 
-**Not wired as a required gate, on purpose.** Account access and external-suite support for `claude plugin eval` need a fresh check. A live run needs credentials and real money; automatic LLM grading also needs a judge model.
+**Deliberately not a required check.** It is unconfirmed whether the account may use `claude plugin eval` and whether that command handles a suite outside the plugin. Live runs also need credentials and real money, and scoring `llm` rubrics automatically needs a judge model.
 
-A future manually dispatched job can invoke `python3 evals/run-manual.py --case 'trigger-*' --runs 1 --arm both` with `ANTHROPIC_API_KEY` supplied by CI. It must leave LLM rubrics marked for human grading and must not claim them as scored. Live runs need credentials and cost money; no such CI job is added by this restructure.
+If a manually triggered job is ever added, it could call `python3 evals/run-manual.py --case 'trigger-*' --runs 1 --arm both` with an `ANTHROPIC_API_KEY` from CI, leaving `llm` rubrics marked for a person and never reporting them as scored. There is no such job today.

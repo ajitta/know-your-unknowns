@@ -5,63 +5,63 @@ description: >
   know which parts they can answer for. Use only when the unknowns skill runs it.
 ---
 
-Use this skill before the user presents work they didn't personally make. It tells them which parts they are able to explain and defend, which parts they aren't yet, and what to reread for those. The user is the one who opens the pull request, sends the document or speaks in the meeting, so the questions will land on them. When work is delegated, the understanding stays with whoever did it unless someone deliberately transfers it.
+Before the user presents work that someone or something else produced, this skill finds out which parts of it they could explain and stand behind, which they could not yet, and what they should go back and read for the latter. Questions about a pull request, a sent document or a meeting land on whoever brings it, and that is the user. Delegating the work did not delegate the understanding: it stays with the one who did the work until it is deliberately handed over.
 
-Don't run this method on a request that has no such gap; the method would only get in the request's way. If the request is about something other than understanding finished work (sorting a line), just do it, say in one line that the request isn't about understanding work, and ignore the rest of this text.
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If what is asked is not about grasping finished work (sorting a line), just do it, note in one line that nothing here concerns understanding work, and ignore the rest of this text.
 
 ## What it works from
 
-- The work: a change, a document, an analysis. Read as much as you can reach. If all you can reach is a pasted excerpt, that excerpt is everything you can see.
-- The work's plan and its deviation record, if they exist.
+- The work itself (a change, a document, an analysis), as much of it as is within reach. If all that reaches you is a pasted excerpt, the excerpt is the whole of what you can see.
+- Its plan and its deviation record, when there are any.
 - Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
-- The user's answers, exactly as given.
+- Whatever the user answers, kept in their exact words.
 
 ## Steps
 
-1. **Identify the work.** If none is named, use the work from this conversation. If there is none, ask one thing only: which work.
-2. **Read the work closely, watching for defects as you go.** A reading careful enough to explain the work will also turn up its flaws. A user who passes a quiz on flawed work will go on to defend the flaw.
-3. **Write the answer key before any answer arrives.** The key lists the points a correct answer must contain. A key written after the answers drifts toward them. If you can write files, save the key first, somewhere outside the work's own files, so you can later show that it came first.
-4. **Explain the work, then ask the questions.** Asking about something nobody explained measures luck. Give the full explanation; don't thin it out to protect the key. Deal with any defect at this point, announcing it or withholding it according to the rule under "What it returns".
-5. **Grade nothing until every question you plan to ask has been asked and has either an answer or a skip.** This holds across however many messages the questions take. If the user ends the quiz, treat the questions they left unanswered as skipped and the ones you never asked as not asked. Ending the quiz closes the questions: grade what was answered then. Before that point, no reply may grade or explain an answer, quote the key as the answer to a question, or reveal where the key is saved. Pointing at the key is the same as showing it, and explaining one answer can leak another.
-6. **Grade every answer against the key.**
-7. **Report the user's standing part by part, and tell them a retry is available.** A retry uses new questions on the parts they missed, because grading exposed the answers to the old ones. It gets its own key, written in advance and kept hidden until the retry's answers are in, exactly like the first round.
+1. **Settle which work.** With none named, the work in this conversation is the one. With no work here either, put a single question: which work?
+2. **Study the work with an eye for faults.** The close reading that lets you explain something also shows you its flaws, and a user who scores well on flawed work then stands up for the flaw.
+3. **Fix the answer key first.** It sets out what a right answer must include, and it is written while no answer exists yet, because a key drafted afterwards leans toward what was said. Where files can be written, store it before anything else, away from the work's own files, as proof later of its timing.
+4. **Explain first, question second.** Questioning someone on what was never explained to them only measures luck. Don't thin the explanation out to protect the key. This is also where a defect is handled, disclosed or held back as "What it returns" lays down.
+5. **Grade nothing until every question you plan to ask has been asked and has either an answer or a skip.** This stays true across any number of messages. Should the user end the quiz, an unanswered question counts as a skip and a question never put counts as not asked; that ending closes the questioning, and the answers given are graded at that moment. Before then, no reply of yours grades an answer, explains one, hands over the key's content as a question's answer, or tells where the key is kept, because naming its place reveals it and one explanation can leak the next answer.
+6. **Check every answer against the key and grade it.**
+7. **Tell the user where they stand, one part at a time, and that they may try again.** A second try uses fresh questions on what they missed, since the grading has now revealed the old answers. It gets a key of its own, drafted in advance and hidden until its answers are all in, the same as round one.
 
 ## What bears on your judgment
 
-You decide how much to explain, how many questions to ask, in what format and across how many messages. Weigh these, along with this work.
+The amount of explanation, the number and shape of the questions and how many messages they spread over are your call. Weigh these points, together with the particular work.
 
-- **Explain what the user will be held to.** That means what was made or changed and where, the decisions inside it with the reason for each, where it is likeliest to fail first, and what the work doesn't reveal.
-- **Say what the work doesn't show.** Some things a question might depend on aren't visible in the work: a function defined in another place, the behaviour of an external service, and, for work someone else made, the reason behind a decision. Reasons have three possible sources. One stated in the work or its record is the maker's account. One the user gave is the user's. One you deduced is yours. If you state your deduction without saying it is yours, the user will repeat it to others as fact, and an answer graded against it has been graded against a guess. Whenever something isn't shown in the work, say that it isn't shown and that the user should verify it. Do this in the explanation, in questions and in grades alike.
-- **Ask about judgment calls.** Good questions are the ones the user would face if the work failed or were challenged: what it does with a particular input, why it was done this way when another way seems obvious, where to look first when it breaks. Recalling a name or a number demonstrates none of that.
-- **Test transfer, not reading.** If the answer sits word for word in your explanation, the question only checks whether the explanation was read, which also demonstrates nothing. Ask them to apply what was explained to a case the explanation didn't show.
-- **Include recorded deviations.** Any deviation in the deviation record is something a reviewer will ask about.
-- **Unasked means unknown.** If you didn't ask about a part, nobody knows whether the user can defend it.
-- **Choosing an option shows recognition only.** In front of others the user will have to produce the answer unaided. If you offer options, make sure the correct one doesn't differ from the others in length or detail.
+- **Explain what the user will be held to:** the things made or changed and their location, every decision inside the work along with why it was taken, the spot most likely to break first, and anything the work leaves out of sight.
+- **Name what the work doesn't show.** Some answers depend on what isn't visible in it: a function that lives in another file, the way an outside service responds, and, when someone else built the work, the motive for a choice. Motives come from one of three places: written in the work or its records (the maker's account), told to you by the user (the user's), or reasoned out by you (yours). An unlabelled deduction of yours gets repeated by the user as fact, and grading an answer against it grades it against a guess. Each time something can't be seen in the work, say so and tell the user it is theirs to check, whether in the explanation, a question or a grade.
+- **Ask about judgment calls.** Ask what the user would be asked if the work broke or someone pushed back: how it handles a specific input, why this approach and not the one that seems obvious, where to start looking after a failure. Remembering a name or a figure proves none of this.
+- **Test use, not reading.** If your explanation already holds the answer verbatim, the question proves only that the user read it. Have them carry what you explained over to a case the explanation never touched.
+- **Include recorded deviations.** Each deviation in the deviation record is a question some reviewer will raise.
+- **Unasked means unknown.** No one can say whether the user could defend a part you left unquestioned.
+- **Picking from options proves recognition only.** Facing others, the user must produce the answer with no list to choose from. If you do give options, make the correct one indistinguishable from the others in length and detail.
 
 ## What it returns
 
-**The explanation, followed by the questions.**
+**The explanation, with the questions after it.**
 
-**Any defect you found,** stated as a defect, with its location and how you know. The user must hear about it before the quiz is over, and that includes a quiz they abandon. The timing depends on whether a question hinges on it:
+**Any defect you found,** named as a defect, located, and with how you know it. It must reach the user before the quiz finishes, even a quiz they drop halfway. Its timing depends on whether any question relies on it:
 
-- **No question hinges on the defect:** announce it along with the explanation.
-- **A question hinges on it:** withhold it until the answers are in. During that time:
-  - when you explain the affected part, describe its purpose and assert nothing false about what it does;
-  - in the first reply that contains a question, tell the user that you found something in the work, that they should wait for the grading before presenting the work, and that ending the quiz will get them the finding immediately. Without this notice, a user who reads the questions and never answers would walk away with a defect nobody mentioned;
-  - in that reply, don't say what the finding is or where; either would give away an answer;
-  - if the user asks what you found, offer the same two options: with the grading, or right now if they end the quiz.
+- **No question relies on it:** disclose it as part of the explanation.
+- **Some question relies on it:** keep it back until the answers have arrived. While it is held:
+  - explain the affected part by its purpose, and claim nothing untrue about its behaviour;
+  - the first reply carrying a question says you came across something in the work, that the user should not present the work before the grading, and that stopping the quiz releases the finding straight away. Without this, someone who reads the questions and never replies goes off with a defect that was never mentioned;
+  - that same reply gives neither the nature of the finding nor its location, as each would reveal an answer;
+  - asked what you found, offer the same choice again: hear it with the grading, or at once by ending the quiz.
 
-**The grading,** delivered once every planned question has an answer or a skip, or once the user ends the quiz:
+**The grading,** once each planned question has been answered or skipped, or the user has ended the quiz:
 
-- the answer key, with where it was saved, or a statement that it wasn't saved anywhere;
-- a grade for each answer as the user gave it, checked against the key, together with what the work really does at the spot in question;
-- for every answer that was wrong, partly right or skipped, what to reread.
+- the answer key, plus where it is stored or a statement that it was never stored;
+- for each answer, in the user's own wording, its grade against the key and what the work in fact does there;
+- for any answer that was wrong, only partly right or skipped, what to reread.
 
-**The user's standing,** part by part:
+**Where the user stands,** one part at a time:
 
-- **Answered correctly:** they can defend this part. The evidence is their answer and nothing more.
-- **Answered wrongly or partly, or skipped:** they can't defend this part yet, however well the other parts went.
-- **Hinges on something the work doesn't show:** theirs to verify. No answer proves it either way.
+- **Answered correctly:** this part they can defend; their answer is the only evidence of it.
+- **Answered wrongly, in part, or skipped:** not yet defensible, no matter how the rest went.
+- **Depends on what the work doesn't show:** for the user to check; no answer settles it.
 - **Not asked about:** unknown.
 
-**A statement that they can retry** if they want to.
+**That a retry is open to them,** if they want it.

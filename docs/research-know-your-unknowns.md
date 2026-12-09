@@ -193,6 +193,8 @@ brainstorm, tweakable plan, buy-in doc, mock-before-wireframe의 5개 아티팩�
 
 ## 7. 세션 내 갭 분석: 플러그인 대조 (조사 시점 기준 v0.1.2)
 
+> 7절과 8절은 그때(v0.1.2, v0.2.0)의 플러그인을 적은 기록이다. 지금의 구성 요소는 README와 `skills/`에 있다.
+
 이 조사는 `ajitta/field-guide` 플러그인(v0.1.2, 스킬 7종·에이전트 2종·훅 1종)을
 원문과 대조하기 위해 수행됐다. 대조 결과:
 

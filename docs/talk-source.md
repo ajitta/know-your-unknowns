@@ -185,6 +185,7 @@ Markdown in the conversation, and a function returns something the user reacts t
 carries on (a prompt, a requirements list, a decision summary, a plan). Up to 0.17.0
 the items were numbered for the user to pick or correct by number; 1.0.0 fixes no
 numbering. Runnable prototypes for the task may still be written to files. The
+`quiz` skill stores its answer key in a file where files can be written. The
 `deviation-log` skill, as in the original, keeps its record in a file the user can open
 later: a file the user names, a record the work already keeps, or a new one beside the plan (see the extensions below). Rationale kept from the parent post: export reactions back in a form the
 agent can read, keeping the loop short.
@@ -232,13 +233,14 @@ agent can read, keeping the loop short.
 ## Extensions made while building the plugin (not in the sources — design judgment)
 
 Since 1.0.0 the skill texts state what each technique returns and the grounds for
-judging how, and no longer fix steps, counts or layouts. Where an entry below names a
-step, a count, a fixed list of categories or a fixed format, it describes the texts up
-to 0.17.0. 1.0.0 keeps the idea as a ground for judgment or as part of what is
-returned, and not the fixed form: reference reads each part as kept, changed or left
-out; interview asks first for what the shape of the work turns on and what bears on
-harm that cannot be undone; brainstorm gives each pick what it would take, a first
-step, what could go wrong and what would show that the problem has moved.
+judging how, and fix no counts or categories. Since 1.1.0 they write order that matters
+as numbered steps under `## Steps`, and deviation-log offers a default entry layout.
+Where an entry below names a fixed step, a count, a fixed list of categories or a fixed
+format, it describes the texts up to 0.17.0. Later texts keep the idea as a ground for
+judgment or as part of what is returned, not the fixed form: reference reads each part
+as kept, changed or left out; interview weighs first what the shape of the work turns on
+and what bears on harm that cannot be undone; brainstorm gives each pick what it would
+take, a first step, what could go wrong and what would show that the problem has moved.
 
 Structural extensions:
 
@@ -250,13 +252,15 @@ Structural extensions:
   0.17.0 the file names were fixed too (`IMPLEMENTATION_NOTES.md` for code work,
   otherwise `DEVIATIONS.md` beside the deliverable); 1.0.0 leaves the name to the work
 - What `unknowns` returns for a task: the outcome, the done criteria and the limits
-  stated for the user to correct before the work, a record of where the work left the
-  plan, each criterion set against evidence, and an outcome check with the user. Up to
-  0.17.0 this was the `unknowns-loop` skill's fixed sequence of stages
+  stated for the user to correct before the work, a deviation record, a status for each
+  done criterion and each limit set against evidence (met, partly met, not met, or "not
+  judgeable" with what would settle it), and an outcome check with the user. Up to
+  0.17.0 this was the `unknowns-loop` skill's fixed sequence of stages; since 1.1.0 it is
+  the numbered steps of the `unknowns` text
 - The plugin's scope: three cells of what the user and the AI know (adapted from the
   Johari window's Blind, Hidden and Unknown panes), in any domain, judged by the outcome
 - The `independent-reviewer` agent (an extension of the talk's "stay in the
-  loop" spirit), which the `buy-in` skill calls
+  loop" spirit), which `buy-in` hands its check to and `unknowns` offers
 
 Devices that read as source-derived but are not (each with the source's counterpart).
 Two entries left this list in 0.4.0: blindspot now uses the source's four card kinds,
@@ -284,9 +288,11 @@ judge).
   success measure only to the candidates the user picks.
 - **Reference's four analysis categories** — demo 07 reports three: Preserved exactly /
   Deliberately changed / Dropped.
-- **The deviation log's wrap-up review order** (entries touching the structure of the
-  work, what others see or were promised, data or money, or security and safety are
-  listed first for the user to review) — demo 09's prompt only says to "pick the
+- **The deviation log's wrap-up review order** (up to 0.17.0, entries touching the
+  structure of the work, what others see or were promised, data or money, or security
+  and safety were listed first; since 1.1.0 the reply lists entries waiting on the user
+  first, then those that change who is affected, data or money, or what others see or
+  were promised) — demo 09's prompt only says to "pick the
   conservative option, log it under 'Deviations', and keep going", which the
   `deviation-log` skill also does.
 

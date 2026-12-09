@@ -3,7 +3,7 @@
 
 `claude plugin eval` is the first-class runner for the cases in this directory, but
 it is gated behind early access on some accounts. This script runs the *same* case
-files through plain `claude -p`, the method docs/trigger-eval-v0.3.0.md used by hand,
+files through plain `claude -p`, the method docs/trigger-eval-v0.3.0.md (commit 400af13) used by hand,
 so the suite is reproducible today and produces a comparable record.
 
 What it does and does not do:
