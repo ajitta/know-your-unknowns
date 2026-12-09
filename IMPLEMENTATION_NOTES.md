@@ -40,6 +40,7 @@
 **Decision (the owner's, 2026-12-09, after the entry above and the handoff were merged in PR #80 and PR #81)**
 - His words: "제안 1은 고치지 않는 걸로 결정한다". What was put to him: proposal 1 above (in `unknowns` step 1 and tweakable-plan's opening section, the AI's reading in one line beside a quoted outcome, with the problem behind the request, labelled as its own), with the session's recommendation to leave the texts as they are because the records show no failure for it to be made for.
 - Proposal 2 (the README Scenario A line) stays open.
+- Later the same day, after PR #82: proposal 2 is put on hold. His words: "제안 2는 보류한다". What was put to him: proposal 2 above, with the note that no record bears on it and that judging it needs a new task with its key and the old and new line run three times each, on his approval with the price first. No task was written and nothing was run.
 
 ## [2026-12-08] All thirteen texts rewritten against the best-practices page; the rules file changed where it disagreed
 
