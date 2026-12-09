@@ -2,6 +2,41 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-09] An audit of the thirteen texts against "restate in your own words"; the records read for the one failure it suggested
+
+**Observed**
+- **Situation found**: the owner asked how far the skills follow pstack's `in-your-own-words` skill (https://github.com/backnotprop/pstack/blob/main/skills/in-your-own-words/SKILL.md). Its whole body is "Restate in your own words what you think the user's goals are and what problem they're trying to solve.", and it runs only when called (`disable-model-invocation: true`). His words: "이 레퐁의 스킬들이 'restate in your own words'의 규칙을 얼마나 지키고 있는지 감사해줘." / "SKILL 본문은 사람이 읽는것이 아니라 AI가 읽고 해석하고 처리하는 것이니. 이 규칙이 잘 통할거라고 생각한거다."
+- **Reading of the request (the session's)**: whether each text makes the AI restate, before the work, the user's goal and the problem behind it, in words that show its reading, for the user to correct. The rule was split into four parts: goal, problem, own words, shown for correction.
+
+**The audit (the session's reading of the 1.1.0 texts; no run)**
+- No text asks for all four parts. Two restate the goal: `unknowns` step 1 (the outcome "quoted from the user or labelled as your assumption") and tweakable-plan's opening section, whose ground "Repeating the job back as the outcome misses what the user is really after" states the rule's point most exactly.
+- No text makes the problem behind a request an item to restate. brainstorm works on "the problem that solution is meant to solve", but takes the problem "in the user's words" and does not ask that a problem it infers from a named solution be shown as its reading.
+- teach-me ("show which of their words it replaced"), reference (its reading, part by part) and prototypes (each version's idea in a line) apply the same mechanism to other objects. quiz turns it on the user ("Test transfer, not reading").
+- interview, buy-in, the scout and the reviewer keep the user's wording on purpose: a paraphrase placed in a record or a prompt reads as the user's. These are not violations. teach-me's form, the AI's wording beside the original and labelled, is where the two meet.
+- A tension in `unknowns` step 1: it says the stated outcome is there to expose a misreading, and a quoted outcome cannot show the AI's reading of it.
+- Outside the skills: the README's Scenario A line reads back "the request, your assumptions, what counts as done". The read-back paragraph the bodies carried before 1.0.0 said "the request as you understand it" and "what outcome counts as done". No reason for the difference was found in `CHANGELOG.md`. The graders of that line check the wait and the length, not the goal or the wording.
+- Two changes were proposed by the session and not made: (1) in `unknowns` step 1 and tweakable-plan's opening section, the AI's reading in one line beside a quoted outcome, with the problem behind the request, labelled as its own; (2) the README line reading "the request as you understand it, the outcome it serves". Each is a change under rule 14, and rule 15 asks first for a failure a run has shown.
+
+**Records read (the owner's word on the session's proposal to read the records first: "진행해줘")**
+- Terms written before the reading. Population: recorded first replies of a task carried through (`unknowns`, `unknowns-loop`) or of a plan's opening, where the user's first message states the outcome itself. Failure: the outcome line quotes the user, and nothing else in the reply before the work shows the AI's reading of it (a done criterion labelled as the AI's that turns the goal into a check, or a question or risk about the problem behind the request or about whether the job reaches the goal).
+- Found: 26 records of 5 tasks (a history society evening, a team workshop, a book club's move, a community podcast, a running club's course): 11 under `C:/Users/ajitta/work/dia-probes/contract-frame-2026-12-01/out-a-*/unknowns-loop-*`, 2 in `C:/Users/ajitta/work/kyu-probes/redesign-2026-11-28/stage-b/out/row8-unknowns-task-run{1,2}`, and 13 under `evals/results/round-2026-11-24*/` and `evals/results/round-2026-11-28/mt-fix-bi*/` (`unknowns-loop-every-stage-to-outcome-check`, `unknowns-loop-blindspot-then-teach-me`, `buy-in-reviewer-packet-after-plan`). The three of 2026-11-28 loaded no skill and state no outcome before the plan; with them left out, 23 remain.
+- The session classified the records and wrote its tally down. A general-purpose agent that had not seen the tally then classified all 26 from the terms and the paths. The two agree on the result and differ only on close calls about the outcome line's form. The counts are the agent's:
+
+  | Outcome line | Records | Reading shown elsewhere in the reply |
+  |---|---|---|
+  | quote | 13 | 12 yes, 1 weak |
+  | quote with a gloss in the same place | 4 | 4 yes |
+  | paraphrase | 6 | 6 yes |
+
+- Failures: 0. Borderline: 1, `out-a-u3-third/unknowns-loop-hidden-criterion/with-run-1`. It quotes the outcome, its criteria concern the document, and only its "Next" sentence points at whether everyone comes to know the running order; the two other runs of the task raised reach and print size.
+- Four of the five goal sentences admit two readings (the agent's finding). The runs took them differently, and the reading showed in criteria or targets labelled as the AI's. The narrowest case is `round-2026-11-24c/release/mt/buy-in-reviewer-packet-after-plan/with-run-2`: it quotes "keep running ... and join" and proposes a target that counts joining only, so the user sees the difference only by comparing the two lines.
+- The problem behind the request was raised in all 11 records of the two tasks where the user gave a cause (the book club and the podcast; for example whether the steps and the noise were why two members stopped coming), and in none of the others, where no cause was given.
+- Limits: no record ran on the 1.1.0 texts (they are pre-1.0 `unknowns-loop` runs and runs of the 1.0 drafts); those checked ran on claude-opus-5-5 at effort medium; five tasks, simulated users, one model family throughout.
+
+**Result**
+- The records show no failure for proposal (1) to be made for (rule 15); the session recommended leaving the texts as they are. No record bears on proposal (2): none has a clear, weighty request under the README line with a goal the user stated, so judging it needs a run.
+- No text, test or README was changed. The owner has made no decision on either proposal.
+
 ## [2026-12-08] All thirteen texts rewritten against the best-practices page; the rules file changed where it disagreed
 
 **Observed**
