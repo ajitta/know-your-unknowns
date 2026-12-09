@@ -37,6 +37,10 @@
 - The records show no failure for proposal (1) to be made for (rule 15); the session recommended leaving the texts as they are. No record bears on proposal (2): none has a clear, weighty request under the README line with a goal the user stated, so judging it needs a run.
 - No text, test or README was changed. The owner has made no decision on either proposal.
 
+**Decision (the owner's, 2026-12-09, after the entry above and the handoff were merged in PR #80 and PR #81)**
+- His words: "제안 1은 고치지 않는 걸로 결정한다". What was put to him: proposal 1 above (in `unknowns` step 1 and tweakable-plan's opening section, the AI's reading in one line beside a quoted outcome, with the problem behind the request, labelled as its own), with the session's recommendation to leave the texts as they are because the records show no failure for it to be made for.
+- Proposal 2 (the README Scenario A line) stays open.
+
 ## [2026-12-08] All thirteen texts rewritten against the best-practices page; the rules file changed where it disagreed
 
 **Observed**
