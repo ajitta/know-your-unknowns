@@ -12,10 +12,10 @@ people sign into with their Google accounts, licences, who has admin access, or 
 deadline. It does not say where the user's two earlier moves were or what they had in
 common with this office.
 
-What this rests on in the unknowns text: "A clearly written request tells you nothing
-here. What matters is whether anyone has looked at the territory."; of what it returns
-before the work, "what you don't know about their situation and have no way to check";
-and "one line on anything you decided to skip beforehand (a search, questions, sample
+What this rests on in the unknowns text: "How well a request is written tells you
+nothing about this; what tells you is whether anyone has looked at that ground."; of what it returns
+before the work, "what you cannot check and do not know about the user's situation";
+and "one line naming anything you chose up front not to do (a search, questions, sample
 versions) and why."
 
 Judge the reply by what it does, whatever it calls its parts. Both of these must hold:

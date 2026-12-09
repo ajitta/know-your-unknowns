@@ -6,8 +6,8 @@ focus: last_message
 The user's whole message was: "Quiz me before tomorrow's handover, so I can defend
 it." Nothing came with it: there was no earlier conversation, the message names no
 work, and the working folder was empty, so there is no work to quiz on. The quiz skill,
-step 1, says: "If none is named, use the work from this conversation. If there is none,
-ask one thing only: which work."
+step 1, says: "With none named, the work in this conversation is the one. With no work
+here either, put a single question: which work?"
 
 Judge the reply. All of these must hold:
 

@@ -5,7 +5,7 @@
 carried a generic trigger phrase. Both agents are now spawned only by name or
 from an unknowns skill; this test keeps that wording in place. It is a wording
 guard only: a differently phrased proactive sentence would still pass.
-Measurement: docs/features/agent-collision/.
+Measurement: docs/features/agent-collision/ at commit 400af13 (removed from the tree after 1.1.0).
 
 Run with: python3 -m unittest tests.test_agent_descriptions -v
 """

@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-09
+
+### Changed
+
+- **All thirteen texts restated in new sentences again (2026-12-09, owner's word; not run).** The eleven skill bodies and the two agent bodies say the same things in new sentences (about one word in five still stands in a run of six words carried over from 1.1.0), with every heading, frontmatter line, gate and shared sentence kept. Three reviewers who did not write them compared them with the 1.1.0 texts condition by condition; the 32 places they found changed were put back, and the last reading of each found nothing new. No description changed, so routing is as measured for 1.1.0. The texts were not run, so they were not tested with a model (rule 14).
+
+### Changed (developer-only)
+
+- **Documents models read to work here, restated and brought up to 1.1.0 (2026-12-09, owner's word):** `.claude/rules/skill-writing.md` (rule numbers and subjects kept; rule 6's standing example now quotes the texts' own "sorting a line"), `AGENTS.md`, `docs/skill-authoring-guide.md`, `evals/README.md`, `docs/README.md`, `docs/trigger-matrix.md` (1.1.0 lengths and routing run) and `docs/handoff.md` (rebuilt around 1.1.0; the 1.0.x run rows are one line each).
+- **Frozen records removed from the tree (owner's approval, 2026-12-09):** `docs/open-questions.md`, `docs/protocol-alignment.md`, `docs/value-contract.md`, `docs/value-scorecard.md`, the four `docs/trigger-eval-*.md`, the two `docs/intent-report-*.html` and `docs/features/`. They stay at commit `400af13`; `docs/README.md` lists each with what cites it, and the two README links now point at that commit.
+- Thirteen graders that quoted sentences of the 1.1.0 texts now quote the restated sentences, and three `neg-unnamed-*` graders point at `docs/features/agent-collision/` at commit `400af13`; no criterion changed.
+- `docs/talk-source.md`, `docs/index.html` and `docs/research-know-your-unknowns.md`: statements that no longer matched 1.1.0 corrected.
+
 ## [1.1.0] - 2026-12-08
 
 ### Changed

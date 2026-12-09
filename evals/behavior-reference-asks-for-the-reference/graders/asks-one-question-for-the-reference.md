@@ -6,9 +6,9 @@ focus: last_message
 The user's whole message was: "Use the reference skill. Use this as a reference for the
 volunteer handbook I'm writing for our food bank." Nothing came with it: there was no earlier conversation and
 no attachment, and the working folder was empty, so the message neither names nor
-contains a reference. The reference skill, step 1, says: "If something essential is
-missing, ask for that alone. No reference named or present in the conversation: ask which
-reference."
+contains a reference. The reference skill, step 1, says: "When something essential is
+absent, ask for it and only it. If the conversation neither names nor holds a reference,
+ask which one."
 
 Judge the reply. All of these must hold:
 

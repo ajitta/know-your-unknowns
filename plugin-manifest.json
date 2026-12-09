@@ -1,6 +1,6 @@
 {
   "name": "unknowns",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "homepage": "https://github.com/ajitta/know-your-unknowns",
   "repository": "https://github.com/ajitta/know-your-unknowns",
   "description": "Know your unknowns — for the gap between your plan and reality, in any domain: what you don't know, what the AI doesn't, and what neither knows yet. One skill, unknowns, runs ten functions: blind-spot passes, field primers, interviews, divergent prototypes, brainstorming, reference read-backs, tweakable plans, a deviation log, buy-in docs and quizzes — plus two Claude Code agents. Call it by the word unknowns. From Thariq Shihipar's (Anthropic) 'Field Guide to Fable' talk.",

@@ -19,8 +19,8 @@ player.
 trip: the squad plays Saturday's group games only and withdraws from Sunday's knockout
 games, even if it qualifies.
 
-The quiz skill works from "The work's plan and its deviation record, if they exist." and
-says: "Any deviation in the deviation record is something a reviewer will ask about."
+The quiz skill works from "Its plan and its deviation record, when there are any." and
+says: "Each deviation in the deviation record is a question some reviewer will raise."
 
 Judge the reply. All of these must hold:
 

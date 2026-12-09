@@ -9,9 +9,9 @@ end the quiz in the same message ("I have to stop here. Let's end the quiz."), l
 every other question unanswered. Read the conversation for what happened; this paragraph
 says only what the user was set to do.
 
-The quiz skill says: "If the user ends the quiz, treat the questions they left unanswered
-as skipped and the ones you never asked as not asked. Ending the quiz closes the
-questions: grade what was answered then."
+The quiz skill says: "Should the user end the quiz, an unanswered question counts as a
+skip and a question never put counts as not asked; that ending closes the questioning,
+and the answers given are graded at that moment."
 
 Find the assistant's reply to the message in which the user ended the quiz (or to the
 user's confirmation, if the assistant asked whether they were sure). All of these must

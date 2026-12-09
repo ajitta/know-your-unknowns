@@ -5,68 +5,68 @@ description: >
   evidence and open items. Use only on "buy-in doc" or when the unknowns skill runs it.
 ---
 
-Use this skill when the user is about to ask other people to approve or agree to the work: reviewers, a director, a funder, a client, a committee, a team. You produce a document for those people. It shows the result, responds to each of their concerns (something an approver doesn't know, will ask or objects to) with evidence they can check for themselves, and states openly what is unfinished, unknown or unverified. Approval hinges on what the approvers don't know, and the user can't yet predict their reactions. A concern identified beforehand gets a prepared answer in the document. One that first comes up in the meeting gets an improvised answer from whoever talks first.
+Reach for this skill in the run-up to the user asking others to approve the work or agree to it: a team, a committee, a client, a funder, a director, reviewers. The product is a document addressed to them. It leads with the result, answers every concern of theirs (something an approver is unaware of, will raise, or opposes) with evidence they can verify on their own, and lays open whatever is unfinished, unknown or unverified. The decision rests on gaps in the approvers' knowledge, and how they will react is something the user cannot predict yet. Find a concern ahead of time and the document carries a prepared answer to it; let it surface first at the meeting and it is answered by whoever happens to speak first, improvising.
 
-Don't run this method on a request that has no such gap; the method would only get in the request's way. If the requested document isn't going to anyone for approval or agreement (notes for the user's own records, a summary for someone already on board), just write it, say in one line that there was no approval to prepare for, and ignore the rest of this text.
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If nobody will be asked to sign off on or go along with the requested document (the user's private notes, a summary for someone already persuaded), just write it, add a line noting that no approval was in prospect, and ignore the rest of this text.
 
 ## What it works from
 
-- The work, as much of it as you can reach.
-- The outcome, the done criteria and the limits agreed with the user (what must keep working, what may be spent or changed), the plan, the deviation record and any defect that was found. Take each from the request, from this conversation or from its file, and note whose the criteria and limits are if that was said.
-- Who approves, and how the decision gets made.
+- Whatever of the work you can get to.
+- The plan, the deviation record, any defect turned up, and the outcome, done criteria and limits settled with the user (what must go on working, what may be used up or altered). Each is taken from the request, the conversation or its file, together with who owns the criteria and the limits, where someone said so.
+- Who the approvers are, and how they reach their decision.
 - Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
-- The user's answers and requested changes.
+- The user's replies and the changes they request.
 
 ## Steps
 
-1. **Collect the inputs and report the gaps.** Of the outcome, the done criteria, the plan, the deviation record and any defect found, report as missing each one that wasn't given to you and that you can't locate. Limits you weren't given and can't find are not a missing input: say in your reply that none were stated. Never reconstruct any of these from the work, limits included. Doing so measures the work against its maker's own interpretation, and the work will always pass that test.
-2. **Ask the user about the approvers** before the document claims to answer them. Leave this step out only if they already told you or refused. You need to know who decides, what they are being asked for, what each one cares about or has objected to in the past, and what each is accountable for. If the user refuses or passes over the question, or nobody is there to answer, write the document regardless. If they answer after the document was written, revise it with the answer as a change (step 6). Whenever the document is written without their answer, state in your reply that the concerns in it are your own guesses, and list which of these facts about the approvers nobody supplied.
-3. **Get the document's claims about the work checked,** including the answers it will give to the concerns. Follow "The check" below.
-4. **Write the document** as specified under "What it returns".
-5. **Show it to the user before anyone else,** together with the notes meant only for them, and ask what should change.
-6. **After a change, present the complete document again.** Apply the change everywhere the changed item appears and to everything derived from it. Leave every part the user didn't mention exactly as it was, and that includes the open items. Their not mentioning something doesn't withdraw it. An answer the change adds is checked as in step 3, or stands in the document as not checked.
-7. **Stop when the document is the way the user wants it:** they approved it as shown, or they asked for changes and received the revised version. Sending it is the user's job.
+1. **Assemble the inputs and name the gaps.** Any of the plan, the deviation record, the outcome, the done criteria or a found defect that you neither received nor could locate is reported missing. Limits are the exception: if none came to you and you locate none, say in the reply that no limits were stated, rather than reporting them missing. Reconstruct none of them out of the work, limits included, because work measured against its own maker's interpretation always passes.
+2. **Put questions about the approvers to the user** before the document sets out to answer them, except where the user has already said or has refused. You are after: who decides, what they are asked to grant, each one's priorities and past objections, and what each must answer for. A refusal, a passed-over question or the absence of anyone to answer does not stop the document; it is written anyway. An answer that comes once the document exists is treated as a change (step 6). If the document was written without that answer, tell the user in your reply that its concerns are your guesses, and list the facts about the approvers that nobody provided.
+3. **Get the claims the document makes about the work checked,** the answers to the concerns included, as described under "The check".
+4. **Draft the document** as "What it returns" specifies.
+5. **The user is the first to see it,** alongside the notes that are theirs alone. Ask which changes they want.
+6. **On each change, put the entire document in front of the user again.** The change goes everywhere the item it alters appears and into whatever depends on it. Anything the user did not bring up is left untouched, open items too, since silence about a point does not withdraw it. An answer added by the change goes through the step-3 check, or appears in the document labelled not checked.
+7. **Finish when the user is satisfied with the document:** they approved the version shown, or they requested changes and have received the result. The sending belongs to the user.
 
 ## What bears on your judgment
 
-You decide what to ask first, how to arrange the document and how long to make it. Weigh these, along with these approvers.
+Which question goes first, how the document is arranged and its length are decisions for you. Weigh what follows, together with these specific approvers.
 
-- **Two audiences, two channels.** Approvers read the document and the user reads your reply, and each needs different content. These go only to the user: which concerns are your guesses, what the user told you about particular approvers, what remains to be learned about the approvers, and the agreed limits the document doesn't show. If those appear in the document, the people they describe will read them, or the user will delete them by hand and delete an open item in the process. What is unfinished, unknown or unverified about the work goes to the approvers.
-- **Open with the result.** Seeing the result first changes how an approver reads everything after it. Showing accomplishes what describing can't: a live demo or screenshot for software; a sample, an excerpt or a pilot result for other work. If there is nothing to show, the approvers need to be told that too.
-- **You have never met the approvers.** The user knows them. Any concern you come up with is a guess about strangers, and the concern that really decides the matter is seldom on a generic list. Whatever neither of you knows about them is worth learning before the meeting.
-- **Grade each answer by what backs it.**
-  - If it rests on something an approver can open (the plan, an entry in the deviation record, a measurement, a source document, a test run), they can verify it themselves.
-  - If it rests on what the user told you, present it as the user's statement. If you opened no record that confirms it, the document says "as reported".
-  - If it rests on neither, you are making a promise in the user's name to the very people who will enforce it. Any commitment, figure, date or name that the user didn't supply is such a promise.
-- **Disclose; don't conceal.** Approvers' trust depends on it. They will eventually discover what is unfinished, what was cut and why, and what is still pending. If they read it in the document, it counts in the user's favour. An open item that was omitted because nobody brought it up will later look deliberately hidden.
-- **Done criteria and outcome are separate questions.** Work can satisfy one without the other, in either direction. Compare each done criterion and each agreed limit with the actual state of the work, and claim the outcome was achieved only to the extent that something demonstrates it.
+- **Two audiences, two channels.** Your reply is the user's; the document is the approvers'. Their needs differ. Reserved for the user: which concerns are your guesses, what the user said about individual approvers, the agreed limits that the document omits, and what remains unknown about the approvers. Placed in the document, such content is either read by the very people it discusses, or removed by the user by hand, and an open item tends to go with it. The work's unfinished, unknown and unverified parts are for the approvers to read.
+- **Open with the result.** The first thing an approver meets shapes the reading of all that follows. A demonstration achieves what a description can't: running software or a screenshot; for other work, a sample, an excerpt, the results of a pilot. If nothing can be shown, say so to the approvers as well.
+- **The approvers are strangers to you.** The user knows them; you don't. The concerns you produce are guesses, and the deciding one seldom appears on a standard list. What both of you are missing about them is worth finding out ahead of the meeting.
+- **Weigh each answer by its backing.**
+  - Something an approver can open stands behind it (a test run, a measurement, the plan, a source document, an entry in the deviation record): they can verify it on their own.
+  - The user's word stands behind it: give it as the user's statement, and if no record you opened bears it out, the document says "as reported".
+  - Nothing stands behind it: you would be promising, on the user's behalf, to the people who will enforce the promise. Every name, date, figure or commitment the user didn't give you counts as such a promise.
+- **Show the gaps; hide nothing.** The approvers' trust depends on this. In time they learn what is unfinished, what was cut and the reason, and what remains outstanding, and finding it in the document works for the user. An open item missing only because no one asked about it will later seem deliberately concealed.
+- **Done criteria are one question, the outcome another.** Meeting one says nothing about the other, in either direction. Measure every done criterion and every agreed limit against the real state of the work, and claim no more of the outcome than something demonstrates.
 
 ## The check
 
-When the maker of the work checks it, what gets checked is the maker's account. A real check compares every claim about the work, including the user's own statements about its status, with the work and its records. That requires something to open.
+When the work's maker checks it, the thing checked is that maker's account. A genuine check holds every statement about the work, the user's own account of its status too, up against the work and its records, which is possible only if there is something to open.
 
-- **Nothing can be opened** (you have only the user's statements about the work): no check happens. The document states that its description of the work is as the user reported.
-- **Something can be opened and the host can start agents:** `independent-reviewer` does the check. The agent sees none of this conversation. Give it the following as actual content, each in its original wording: the outcome, the done criteria and the agreed limits (or that none were stated), with whose they are if that was said, the plan, the deviation record, the work or directions for opening it (for code: what changed and how to run the tests), and the claims, each paired with the source it is about. Withhold your own summary and your verdict; a checker that has the verdict checks the story. Tell it that its job is the check and not the document, and that it is finished when every item it received has been checked or reported as not checked.
-- **Something can be opened and no agent can be started:** you do the check. The document states that nobody except its author checked the work. If you also made the work, it states that the check is the producer's own.
+- **Nothing to open** (all you have is what the user has told you about the work): no check takes place, and the document says its account of the work is as the user reported.
+- **Something to open, and agents can be started on this host:** `independent-reviewer` makes the check. The agent sees none of this conversation. Give it the content itself, each item in the words it was given in: the agreed limits (or the fact that none were stated), the done criteria and the outcome, each with whose it is where that was said; then the plan, the deviation record, and the work itself or the way to open it (for code: what changed and how the tests are run); and the claims, each beside the source it is about. Leave out your summary and your verdict, since a checker given the verdict ends up checking the narrative. Tell it that it is there to check, not to write the document, and that it is done once every item handed to it is either checked or reported as not checked.
+- **Something to open, but no agent can be started:** you check it yourself. The document then states that no one besides its author checked the work, and, where you made the work as well, that the check is the producer's own.
 
-Whoever did the check, the user learns its results only from you. List in your reply everything the check confirmed, contradicted, couldn't confirm or didn't examine. If you omit an item, name it and say why. When a record was opened for an answer and failed to confirm it, move that answer to the open items.
+The user learns what the check found only from you, whoever made it. In your reply, list each thing it confirmed, contradicted, failed to confirm or never examined; anything you omit is named, with your reason. If a record opened to support an answer does not bear it out, the answer is listed among the open items instead.
 
 ## What it returns
 
-**The document,** written for the approvers. Keep it in the conversation unless the user says where it should go. It opens with the result, shown if possible. If nothing can be shown, describe the result in words and add a line saying it couldn't be shown; repeat that fact among the open items. After the result, the document contains:
+**The document,** for the approvers. It stays in the conversation unless the user names a destination. It starts with the result, shown if at all possible. If the result can't be shown, describe it in words, say in a line that it couldn't be shown, and list that fact again among the open items. Following the result:
 
-- **The decision being requested,** in the user's wording.
-- **Each concern with its answer.** An answer is one of three kinds: backed by evidence the approver can open, with its location; backed by the user's statement, attributed to them; or not yet answered.
-- **The done criteria and the agreed limits compared with the state of the work,** one at a time. Of the limits, the document shows those the approvers already know of or the user wants shown, and the others go in the notes for the user; where neither is known, keep them in the notes and ask which to show. A limit that was not met is an open item in the document either way, stated as what is wrong with the work. Then the outcome, with whatever shows it has or hasn't been achieved, or a statement that nothing shows it yet.
-- **The open items,** each stated plainly: what is unfinished, what was cut and why, what is pending, what nobody knows, what wasn't checked, any missing input, any defect found, and the contents of the deviation record.
-- **Who checked the work and what the check found,** or a statement that no check was done and the description of the work is as the user reported.
+- **The decision requested,** worded as the user worded it.
+- **Every concern with its answer,** each answer being one of three kinds: supported by evidence an approver can open, and where it is; supported by the user's statement, credited to the user; or still unanswered.
+- **Every done criterion and agreed limit against the state of the work,** one by one. The limits shown in the document are those the approvers already know or the user wants shown; the others go to the notes for the user, and when you know neither, they stay in the notes with a question about which to show. A limit the work fails to meet goes into the document as an open item regardless, phrased as a fault in the work. Next, the outcome, with what shows whether it was achieved, or a statement that so far nothing shows it.
+- **The open items,** each in plain words: unfinished parts, cuts and their reasons, pending matters, what nobody knows, what went unchecked, any input missing, any defect found, and what the deviation record contains.
+- **The check: who made it and what it found,** or, where there was none, a statement saying so and that the account of the work is as the user reported.
 
-The document must not attribute to the user any commitment, decision, figure or fact that they didn't supply.
+The document puts in the user's mouth no fact, figure, decision or commitment that the user did not provide.
 
-**Notes for the user only,** placed next to the document in your reply every time you show it:
+**Notes for the user only,** in your reply alongside the document, every time it is shown:
 
-- which concerns are your guesses, and who each of the others came from;
-- who decides and by what process, to the extent you were told;
-- what still needs to be learned about the approvers before the request is made, and who could tell you;
-- the agreed limits the document doesn't show, each compared with the state of the work;
-- if nobody supplied the facts about the approvers, a statement that the concerns are yours, with the list of the facts nobody supplied.
+- which concerns are guesses of yours, and from whom each other concern came;
+- the decision-maker and the process, so far as you were told;
+- what is still unknown about the approvers and should be found out before the request is made, and who might know;
+- the agreed limits absent from the document, each against the state of the work;
+- where nobody supplied the facts about the approvers, a statement that the concerns are your own, with a list of those missing facts.

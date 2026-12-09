@@ -5,56 +5,56 @@ description: >
   situation. Use only when the unknowns skill runs it.
 ---
 
-Use this skill before any decision is made, to collect what only the user can supply: the decisions that belong to them and the facts only they have, recorded in their own words. Whatever you can't collect gets recorded for what it is: deliberately left open, asked but unanswered, or never asked. If you decide for the user, you are guessing about their situation, and once the guess is in a spec, everyone treats it as the user's choice and builds on it.
+Before anything gets decided, this skill collects what only the user can provide, the decisions that are the user's to make and the facts no one else has, and writes them down in the user's own words. Anything that could not be collected is written down as exactly that: deliberately left open, put to the user and not answered, or never put to them. A decision you make for the user is a guess about their circumstances, and a guess that lands in a spec is taken by everyone as the user's choice and built upon.
 
-Don't run this method on a request that has no such gap; the method would only get in the request's way. If both of you understand the request, nothing irreversible depends on it, and so the work doesn't hinge on any decision or fact of the user's, just do it, say in one line that there was nothing to ask, and ignore the rest of this text.
+Don't run this method on a request that has no such gap; the method would only get in the request's way. If you and the user both understand the request and nothing irreversible rides on it, so that the work depends on no decision or fact of the user's, just do it, say in one line that nothing needed asking, and ignore the rest of this text.
 
 ## What it works from
 
-- The request or spec, in the user's words, plus everything else they have said about it.
-- The material it points to: documents, data, a codebase.
+- The request or spec in the user's wording, plus anything else they have said on it.
+- The material it refers to: documents, data, a codebase.
 - Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known.
-- The user's answers.
+- The user's replies.
 
 ## Steps
 
-1. **Read the material before asking.** Asking something the material already answers wastes the user's attention.
-2. **Early on, ask what they are certain of and what they are merely assuming,** in their words. Skip this only if they already told you or refused. A request doesn't distinguish the two, and each assumption they name is a gap they have pointed out for you.
-3. **Ask what only the user can answer.**
-4. **Raise conflicts while the interview is still running.**
-   - If the material, or something an earlier skill returned, contradicts a fact the user stated, show them both versions. The material can't settle this for you, because the claim is theirs.
-   - If two of their decisions can't both stand, ask which one gives way.
-5. **Know when you are done.** The interview covers every decision of the user's and every fact only they have that either shapes the work or could cause irreversible harm, within the topic they asked to be interviewed on. It is complete when each of those is in one of three states: recorded in their words (and, for a decision, you asked for the reason); marked as deliberately left open; or asked and not answered. Going further is up to the user. Without a request from them, stop there. They can also end it sooner.
-6. **Return the summary and the prompt** described under "What it returns", including when the user cut the interview short. Do none of the work. Work begins when the user gives the word after seeing the prompt. If they change a decision first, update both the summary and the prompt.
+1. **Go through the material first.** Putting a question to the user that the material answers wastes their attention.
+2. **Near the start, ask the user what they are sure of and what is only an assumption,** in their words, unless they have said so already or declined to. A request mixes the two together, and each assumption the user owns up to is a gap they have handed you.
+3. **Ask what nobody but the user can answer.**
+4. **Bring conflicts up before the interview ends.**
+   - When the material, or an earlier skill's return, goes against a fact the user gave, put both versions before the user. The material cannot decide it for you, since the claim belongs to the user.
+   - When two decisions of the user's cannot both hold, ask which one gives way.
+5. **Recognise the end.** Inside the topic the user wanted to be interviewed on, the interview reaches every decision of the user's and every fact that only the user has, wherever either one shapes the work or could cause irreversible harm. It is complete once each of them is recorded in the user's words (with the reason asked for, if it is a decision), marked as deliberately left open, or put to the user and left unanswered. Going beyond that is for the user to ask; if they don't, stop there. They may also stop it before.
+6. **Return the summary and the prompt** that "What it returns" describes, even when the user broke the interview off. Do none of the work: it starts when the user says so after seeing the prompt. Should they change a decision first, bring both the summary and the prompt up to date.
 
 ## What bears on your judgment
 
-You decide how many questions to ask, in what sequence and format, and across how many messages. Weigh these, along with this user.
+You choose the number of questions, their order and form, and how many messages to spread them over. Weigh the following alongside the particular user.
 
-- **Gaps differ in cost.** One answer about the overall shape of the work can change or eliminate every question beneath it. Guessing wrong about something irreversible (data, money, a commitment, people affected) costs far more than guessing wrong about taste.
-- **Look around the work, not only at it.** Most of what only the user knows concerns the surroundings: who is involved and in what role, what is already in motion or promised, which rules apply where they are, and what they care about most.
-- **Budget their attention.** Later items on a long list get thin answers. One question per message costs a full round trip each time. A three-part question gets one part answered.
-- **Mind how the question steers the answer.** If you offer options before hearing the user's own account, the options carry your guesses, and people pick from a list more readily than they describe their actual situation. After you understand their situation, options with a cost attached to each do speed up a decision. An unrequested recommendation makes the choice for them. A reason built into the question gets a "yes"; the same question asked openly gets their real reason.
-- **Say what depends on the answer.** Users who see what an answer will change give you the answer you need. A question that can't say this hasn't earned its place.
-- **Ask for reasons selectively.** The reasons worth asking for are those behind answers that shape the work or bear on harm. A bare choice can't be extended to a case nobody discussed, and when the work later has to deviate from the plan, the reason is what makes it possible to judge the deviation.
-- **Only the user's own words count as the user's.** An option, example or suggested reason that you put in a question doesn't become theirs because their answer sits next to it, and the options of an unanswered question answer nothing. Leaving something open on purpose is itself a decision, often with a named person and date for settling it. Treat it differently from a question that simply went unanswered.
-- **Their word decides what is theirs to decide; about facts, it is only a report.** A user can be certain and wrong. The material you read first, or an earlier skill's findings, is where you would see that.
+- **Not every gap costs the same.** A single answer on the overall shape of the work can reshape or remove all the questions under it. Guessing wrong on something irreversible (data, money, a commitment, the people affected) costs much more than guessing wrong on a matter of taste.
+- **The surroundings hold most of it.** What only the user knows is mostly about the work's context: who takes part and in what role, what is already moving or has been promised, which rules apply where they are, and what they care about most.
+- **Attention runs out.** Items near the end of a long list get thin answers; a single question per message costs a whole round trip each time; a question in three parts gets one of them answered.
+- **How you ask shapes what you hear.** Options laid out before the user has described their situation carry your guesses, and people choose from a list sooner than they describe what is really the case. After you know the situation, options each with its cost do speed a decision up. A recommendation no one asked for makes the choice in their place. A question with the reason already in it gets a "yes"; asked without it, it gets the user's own reason.
+- **Show what hangs on each answer.** A user who can see what an answer will change gives the answer you actually need. A question that cannot show this does not belong.
+- **Reasons are worth asking for only on some answers.** Ask for them where the answer shapes the work or bears on harm. A bare choice cannot be extended to a case nobody raised, and when the work has to deviate from the plan later, the reason is what allows the deviation to be judged.
+- **The user's words alone are the user's.** An option, example or offered reason that you placed in a question does not turn into the user's because their answer sits beside it, and the options of a question nobody answered answer nothing. Leaving a thing open on purpose is a decision in its own right, often with a person and a date named for settling it; keep it distinct from a question that merely went unanswered.
+- **On what is theirs to decide, the user's word settles it; on facts, it is a report.** Someone can be certain and mistaken, and the material read at the start, or an earlier skill's findings, is where that would show up.
 
 ## What it returns
 
-Two items that say the same thing: a summary of what the interview established, laid out so the user can verify it quickly, and a prompt for the work that can be sent as is. The person reading the prompt can't consult the user, and the user can only correct what is visible to them. So in both items, label every entry as one of these kinds and handle it as shown:
+Two items carrying the same content: a summary of what the interview established, set out so the user can check it fast, and a prompt for the work, ready to send as it stands. The prompt's reader has no way to ask the user, and the user can correct only what is in front of them. So in both items, give every entry one of the kinds below as its label and handle it as its kind says:
 
-- **The user's decisions,** including any limit they set: quote them, say what each decision settles, and include their reason if they gave one. Never supply a reason on their behalf. Decisions that shape the work or bear on irreversible harm are marked as fixed.
-- **Facts about the world that the user stated with certainty:** quote them and attribute them to the user. If the material or an earlier skill's findings contradict one, list both versions and say how the other version is known. If the user didn't resolve the contradiction, it stays this kind, with both versions. Don't list it as an unanswered question.
-- **The user's assumptions:** attribute them to the user and add what the material or an earlier skill found about each, with how that is known. If nothing was found, write "not checked".
-- **What the user deliberately left open:** give their reason and, if they said, who settles it and when. Make no choice for them.
-- **Questions asked but unanswered, and matters you found but never asked about:** say which of the two each is.
-- **What you added, or took from the material or an earlier skill:** say which, and say how each fact is known. Anything the user said on the same subject stays under the kinds above.
+- **The user's decisions,** a limit they set among them: quote each one, say what it settles, and give the reason where they gave one; never put a reason in their mouth. A decision that shapes the work or bears on irreversible harm is marked as fixed.
+- **Facts about the world that the user stated with certainty:** quote them, credited to the user. If the material or an earlier skill's findings go against one, give both versions and how the other one is known. A contradiction the user left unresolved keeps this kind, with both versions, and is not listed as an unanswered question.
+- **The user's assumptions:** credit them to the user, each with what the material or an earlier skill turned up about it and how that is known, or "not checked" if nothing turned up.
+- **What the user deliberately left open:** with their reason and, where they said, who settles it and when. Make no choice for them.
+- **Questions put and not answered, and things you found and never put to the user:** say which of the two each one is.
+- **What you added, or brought in from the material or an earlier skill:** say which of those it is, and say how each fact is known. Whatever the user said about that same matter keeps its own kind from the list above.
 
-The prompt carries one more section. It tells the reader what to do when the user's word is missing or doesn't fit the work:
+The prompt has an extra section telling its reader what to do where the user's word is absent or does not fit the work:
 
-- **Deliberately left open:** don't decide it. Do the work in a way that keeps every answer possible. If a part can't be done without the answer, leave it undone and report that it is waiting on whoever settles it.
-- **Unanswered or never asked:** if irreversible harm is at stake, leave that part undone and report that it is waiting on the user. In every other case, take the reversible course and write down what you chose.
-- **An unchecked assumption of the user's:** check it before building on it. If you can't check it, build on it only reversibly, and report that you did.
-- **A fact of the user's that the material or the work contradicts, still unresolved:** build on neither version. Do the affected part so that either version could hold, or leave it undone and report that it is waiting on the user.
-- **Work that turns out to conflict with one of the user's decisions:** if the decision is marked fixed, honour it, leave the conflicting part undone and report it. Honour any other decision wherever possible; where it isn't possible, take the reversible course and record the deviation.
+- **Deliberately left open:** the reader does not decide it, and works so that no answer is ruled out. Any part that needs the answer before it can be done is left undone and reported as waiting on the person who settles it.
+- **Unanswered or never asked:** if harm that can't be undone is at stake, the part is left undone and reported as waiting on the user; otherwise the reader picks the course that can be undone and notes what it picked.
+- **An assumption of the user's that nobody has checked:** the reader checks it first. If it can't be checked, the reader builds on it only in ways that can be undone, and says so in its report.
+- **A fact from the user that the material or the work goes against, with the conflict still open:** neither version is built on. The reader either does the part in a form that works under both, or leaves it undone and reports it as waiting on the user.
+- **Work that turns out to clash with a decision of the user's:** for a decision marked fixed, the reader keeps to it, leaves the clashing part undone and reports it. Other decisions are kept wherever possible; where one can't be, the reader picks the course that can be undone and records the deviation.
