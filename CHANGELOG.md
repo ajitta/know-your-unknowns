@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Checked (developer-only)
+
+- **Two records of 2026-12-06 checked against the raw results by a non-author (2026-12-10, no run).** The records are the eighth round and its cause, under 1.1.0 "The same, with the scout named in the first message". Their figures match. They count one mark the caller dropped, at the item level. By finding, the unit they take as the texts' when they find the cause, the caller dropped the scout's mark in two findings. So "no observed loss" under blindspot says less than the raw results show. That the failure was the line's and not the caller's still holds. Two smaller statements are corrected in `IMPLEMENTATION_NOTES.md` 2026-12-10, and the old records stay as written.
+
 ## [1.1.1] - 2026-12-09
 
 ### Changed
