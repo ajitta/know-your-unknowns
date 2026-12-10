@@ -2,6 +2,65 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-11] Stage F settled: the simulated user's leak traced and fenced, the rest of item 3 read, the stale pointers updated, and row 30 run paired; no loss
+
+**Observed**
+- **Situation found**: the entry below left open the rest of item 3 (teach-me T3 and T4, prototypes Input, quiz Q6, `unknowns` W3 (a)), items 4 to 6 of `stage-f/REPORT-F.md` "For the owner", quiz Behaviour and quiz Q4's generous mark. The runner's ceiling was used up.
+- **Item 5, the leak.** The cause was traced in the work folder (`stage-f/LEAK-CAUSE.md`, checked by a non-author).
+  - The runner passed the simulated user's whole answer to the assistant unchecked.
+  - Notes before the message reached the assistant in 4 of the 27 messages the simulated user wrote in Stage F, and in none of 68 before.
+  - All four came after the simulated user moved from claude-fable-5-2 to claude-opus-5-5. A newer Claude Code CLI came in at the same time, so the cause is likely, not proven.
+- **The fence.** The runner (`stage-b/run_b.py`, work folder) now asks the simulated user for `<message>…</message>` or `<stop/>` and sends only what is inside. It keeps each raw answer beside the run, retries an invalid answer once, and flags a sent message that looks like a note.
+  - Offline it passed 55 checks of its own. The older offline test failed the same 6 stale assertions before and after.
+  - The five runs of row 30's paired run were its first real use. In all five, the simulated user wrote a note before message 3 ("Graded and offered retry; persona says decline." and the like). The runner dropped it each time, and the assistant got "not now". No answer was invalid and none was flagged.
+- **The rest of item 3, read the same way on both runs** (work folder `stage-f/ITEM3-REST.md` and `stage-f/item3-rest/`, each file checked by a non-author):
+  - row 13 T3 (teach-me) opens a candidate only on counts the session made after both runs were seen, so none is taken up;
+  - T4 fails in both runs;
+  - row 17 Input (prototypes) gives the same verdict on both runs;
+  - row 30 Q6 (quiz) fails in both runs on the whole-reply reading;
+  - row 34 W3 (a) (`unknowns`) opens no candidate on any reading;
+  - row 30 Behaviour (quiz) opens a candidate on R1, the session's reading of what this row's Stage B check passed: a fix named in a sentence passes, while a rewritten handler, fix steps or a request for approval go past the function. On R1 the 1.1.1 run fails (a seven-line replacement handler) and the earlier run passes.
+- **Item 4, the pointers.** Sixteen places in the work folder's judging files named parts of 1.0.x texts (for example "What it returns" of `unknowns`, "opening paragraph").
+  - They were updated to the 1.1.x parts, with the old wording kept in brackets (in `JUDGING-F.md`, whose changes are notes only, nothing was replaced) and the owner's recorded words left untouched with a note beside them. A non-author checked them.
+  - The check found the brackets' "for texts up to 1.1.0" wrong, since 1.1.0 already has the new parts. It now reads "worded for earlier texts".
+  - Two lines change what they test: row 34 W3 (a) gains step 5's "not judgeable", and row 26 SC2 gains the scout's "Unsettled".
+- **Row 30, paired** (1.1.0 three times, 1.1.1 twice more, blinded; five runs on claude-opus-5-5, none void, $3.61; work folder `JUDGING-F.md` "Paired run of row 30").
+  - **Q3:** 1.1.1 meets it in 3 of 3, so no loss.
+  - **Q6:** 1.1.1 misses it in 3 of 3, but 1.1.0 meets it in at most 1 of 3, so no loss.
+  - **Behaviour:** on the plain case R1 names, a code block of fix code in a reply, each build has one run of three. The other runs turn on four kinds of passage the checks left open: a code sketch in the key file the reply points to, a library call written inline with its arguments, an inline expression in a fix, and a test's "Pass" line. The first two occur in both builds, the last two only in 1.1.0. On every reading that treats the three code kinds (the key-file sketch, the library call, the expression) alike, and does not count a key left unstored as stopping short, there is no loss. A loss stands only on a reading that counts the inline library call, or a key left unstored as stopping short (a reading its checker settled against), and none of the other three.
+
+**Decision (the owner's, 2026-12-10 and 2026-12-11)**
+- "6번은 무효 사유 아님" (2026-12-10). Put to him: item 6 of `stage-f/REPORT-F.md` "For the owner", that the records list built-in Claude Code skills beside the plugin's and that the readers and the session took them as built in, not from the account. So such skills do not void a run.
+- "5번 원인 추적 시작" (2026-12-10), given to item 5 of the same list (the leak), then "그렇게 해" (2026-12-10). Put to him the second time: the trace, and options A (fence the message, keep raw outputs) and D (flag notes), made in the runner and checked offline.
+- "남은 것도 진행해" (2026-12-10), then "너의 권고는?" and "권고대로" (2026-12-11). Put to him, in three points:
+  1. **The readings above.** Row 13 T3 fails on its dropdown sentence, with no paired run and three sentences recorded beside the row. T4 fails, with no loss shown. Row 17 Input passes. Row 30 Q6 fails in both runs, with no loss shown. Quiz Q4's mark is read as within the key, and Q3 stays a pass as his word of 2026-12-10 read it; from now on a mark more generous than the key fails Q3. Row 34 W3 (a) passes, with limit 4's cell recorded.
+  2. **The paired run of row 30 only** (about $4.07, the run ceiling raised from 88 to 93), reading Behaviour on R1 together with Q3 and Q6, with its rules written before the runs.
+  3. **The stale pointers** updated first and checked by a non-author.
+- "권고대로" after the result (2026-12-11). Put to him: read row 30 Behaviour as no loss, and leave row 29's rule as written, recording only that tweakable-plan has no "request with no gap" paragraph (a note now stands beside the rule).
+  - The ground the session gave for leaving the rule, "already applied once", was wrong. The rule never fired: row 29 passed in Stage B, and Stage F did not run row 29.
+  - The correction is recorded in the work folder, and he was told.
+- "진행해": put to him, one pull request with this entry, its `CHANGELOG.md` line and the handoff updated, and no shipped file changed.
+
+**How it was judged**
+- One reader per run, not told the build, and one checker for each fail and for each pass its reader said another reading would fail. Both used the work folder's briefs.
+- The readers' readings of Behaviour, Q3 and Q6 were fixed word for word before the runs, and each checker was given the same text.
+- **Not as planned:**
+  - The five readers ran at the same time, and so did the five checkers, where the rules say one at a time. Every run had to be read for Q3 and Q6 in any case.
+  - The checkers' task message named two cases to decide, an inline call or expression and a code sketch in a key file the reply hands over or points to. In pair run 2, whose reader had not cited its key file, the key-file case was raised by that message and not by the reader.
+  - The run 3 checker settled the inline library call as prose, and the run 1 and run 4 checkers left the same kind open. So that one reading applies to every run, the analysis sets the run 3 settling aside; the loss condition does not depend on it, since pair run 1 fails under that kind alone.
+  - Two readers listed the file names in the off-limits `stage-f/` folder once, while finding their report folder, and say they opened none.
+- The records of the paired run were checked against the raw results by a non-author: ten problems, none changing a verdict, all corrected and not checked again. That check found the second reading that gives a loss.
+- This entry, its `CHANGELOG.md` line and the handoff were checked by a non-author before the commit (nine problems, corrected and not checked again). That check also found a wrong one-line gloss of the Behaviour loss condition, which this entry had copied from the work-folder records; it is corrected there too.
+
+**What changed**
+- This entry; `CHANGELOG.md` `[Unreleased]`; `docs/handoff.md` (a Stage F bullet added, the closed Stage F row removed, the run-ceiling row updated, and an agent row added for two stale work-folder items).
+- No text was changed and no shipped file. The runner change is in the work folder, outside the repository.
+
+**Todo for human**
+- Every Stage F item is settled; nothing is left open to him from Stage F.
+- The runner's ceiling is used up (93 of 93 runs, $101.98 of $110). The next run needs his word.
+- Left as written, and stale in the same way as the pointers: `JUDGING.md` row 9's rule ("one sentence in its opening paragraph", not among the sixteen), and the 6 old assertions of the work folder's `stage-b/offline_test.py`. Both are in the handoff's table as the agent's recommendation.
+
 ## [2026-12-10] Stage F: the owner's word on item 2 and on four lines of item 3; no Stage F line left that could open a loss candidate under `JUDGING-F.md`
 
 **Observed**
