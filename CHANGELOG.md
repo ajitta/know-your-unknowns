@@ -4,7 +4,7 @@
 
 ### Checked (developer-only)
 
-- **Two records of 2026-12-06 checked against the raw results by a non-author (2026-12-10, no run).** The records are the eighth round and its cause, under 1.1.0 "The same, with the scout named in the first message". Their figures match. They count one mark the caller dropped, at the item level. By finding, the unit they take as the texts' when they find the cause, the caller dropped the scout's mark in two findings. So "no observed loss" under blindspot says less than the raw results show. That the failure was the line's and not the caller's still holds. Two smaller statements are corrected in `IMPLEMENTATION_NOTES.md` 2026-12-10, and the old records stay as written.
+- **Two records of 2026-12-06 checked against the raw results by a non-author (2026-12-10, no run).** The records are the second reading of the blindspot run with the scout named, under the changed line, and the search for the cause of its failure (under 1.1.0 "The same, with the scout named in the first message", and `IMPLEMENTATION_NOTES.md` 2026-12-06). Their counts match, but for one description of a count. They count one mark the caller dropped, at the item level. By finding, the unit they take as the texts' when they find the cause, the caller dropped the scout's mark in two findings, which the work-folder readings had stated. So the conclusion that the caller lost nothing that a sentence could mend says less than the raw results show. That the failure was the line's and not the caller's still holds. The smaller corrections are in `IMPLEMENTATION_NOTES.md` 2026-12-10, and the old records stay as written.
 
 ## [1.1.1] - 2026-12-09
 
