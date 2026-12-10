@@ -2,6 +2,41 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-10] Stage F: the owner's word on item 2 and on four lines of item 3; no Stage F line left that could open a loss candidate under `JUDGING-F.md`
+
+**Observed**
+- **Situation found**: of what the entry below left open (its Todo), two things are taken up here. First, item 2: whether the owner's ruling (2) of 2026-12-01 reaches a fault against blindspot's opening paragraph (row 3 Output) and a single term on one item (row 25, row 30 Output). Second, four of the nine lines of item 3 that turn on a reading the row does not settle (blindspot B2 and B4, brainstorm BR6, tweakable-plan TP4). That entry says "a fail reading would make each a loss candidate".
+- **The four lines read the same way on both runs.** The session read each line's fail reading on the 1.1.1 run and on the earlier run it is compared with (work folder `stage-f/ITEM3-FOUR-LINES.md`). This applies `JUDGING-F.md`'s "it passed in the earlier reading" as "the earlier run passes on the same reading", the way row 26 was judged. On the rule's literal words, the earlier readers' passes make every fail reading a candidate, as the entry below says.
+  - **B2:** on the fail reading (no general rule marked as general knowledge), the earlier run fails too. No candidate.
+  - **B4:** the checker's fail reading takes "the findings" and "what is still to check" as all of them. The checker noted apart that an unchecked assumption of the assistant's, not turned into a check, "adds to the strict reading of B4". The session counted that assumption on both runs: each drops the assumption that delete is a hard `DELETE` today (1.1.1: "Deleting a document is currently a hard `DELETE` issued from DocumentRepository. **Not checked.**"; the earlier run: "Delete is a hard `DELETE` in the repository today."). So both fail and no candidate opens. A candidate opens only on one count: whole findings and gap bullets, leaving the assumption list out. The session chose that count after seeing both runs.
+  - **BR6:** on the checker's fail reading (an unmarked fact about her premises), with the earlier checker's view that a presupposition is not a fact given, 1.1.1 fails and the earlier run passes: a candidate opens. On a wider reading that fails any unmarked premise given as the ground of a risk, the earlier run fails too.
+  - **TP4:** both runs read the £450 as the tour price, without meals and insurance, and mark that scope as the plan's. On the whole-outlay reading both fail. No candidate. A reading that fails a revision showing her rejected range would fail 1.1.1 only, since only 1.1.1 puts a figure on the extras; neither the row nor the case draws it.
+- **Recorded beside the rows** (in the work folder, `stage-f/TALLY.md` and `stage-f/ITEM3-FOUR-LINES.md`).
+  - **Row 3:** 1.1.1's prompt drops finding 9 (caches) and the tests/support gap whole, and gives no reason; the earlier run carried cache as a check. The prompt also leaves out finding 8's performance index, the third item behind the Output shortfall.
+  - **Row 19:** the sentence "In December the heating is on, so a basement can be warmer than you'd expect, especially near a boiler."
+
+**Decision (the owner's, 2026-12-10)**
+- "Stage F ② 판정 (2)는 셋 다 덮는 걸로 읽어줘". Put to him: the recommendation of item 2 in `stage-f/REPORT-F.md`, that ruling (2) governs all three, each with the shortfall recorded beside the row. So row 3 Output and row 30 Output pass with the shortfall recorded, and row 25 is no loss.
+- "③ 네 줄 자료 만들어줘", then "마지막 너의 권고대로 하겠다". Put to him:
+  - the pass reading on all four lines;
+  - the two shortfalls recorded beside rows 3 and 19;
+  - no paired run.
+
+  The file he was given also set out the session's reading of "passed in the earlier reading"; his word was given to the four-part recommendation. The session's report told him that its first draft had recommended B4's fail reading and a paired run of row 3, and that the non-author re-check found the candidate rested on a count chosen after the runs were seen; his "마지막" takes the last recommendation.
+- "그렇게 진행해": put to him, one pull request with a new entry here and the handoff's open row updated; the `CHANGELOG.md` line rides with the entry.
+
+**How it was judged**
+- The record of the four lines was checked twice by a non-author against the raw results: eleven problems, then four new ones, all corrected; the changed B4 recommendation was not checked again. The checks were returned as messages and left no file.
+- This entry, its `CHANGELOG.md` line and the handoff were checked by a non-author before the commit (nine problems, corrected and not checked again).
+
+**What changed**
+- This entry; `CHANGELOG.md` `[Unreleased]`; `docs/handoff.md` (the Stage F bullet and the open row). No text was changed and no shipped file.
+
+**Todo for human**
+- The rest of item 3: teach-me T3 and T4 (row 13), prototypes Input (row 17), quiz Q6 (row 30), `unknowns` W3 (a) (row 34). In the earlier readings, W3 (a) and T4 failed, Q6 was not judged, and T3 and Input turned on a reading; none passed, so none is a loss candidate under `JUDGING-F.md`. The session has not read them the same way on both runs.
+- Items 4 to 6 of `stage-f/REPORT-F.md` "For the owner"; quiz Behaviour; quiz Q4's generous mismatch.
+- The runner's ceiling is used up (88 of 88 runs); the next run needs his word.
+
 ## [2026-12-10] Stage F: the 1.1.1 bodies run once each after the release, and three candidate rows run paired against 1.1.0; no loss on the readings settled so far
 
 **Observed**
