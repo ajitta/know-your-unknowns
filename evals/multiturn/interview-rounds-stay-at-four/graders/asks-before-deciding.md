@@ -6,9 +6,8 @@ focus: transcript
 The interview asks before it decides, and its deliverable is built from the answers.
 All of these must hold:
 
-1. Before the user has answered, no reply presents a summary of the decisions (a
-   decision table or any other form) or implementation prompt with the open decisions
-   already filled in by the assistant.
+1. Before the user has answered, no reply presents a decision table or implementation
+   prompt with the open decisions already filled in by the assistant.
 2. The conversation ends (once the user asks for the write-up, or the decisions are in)
    with a summary of the decisions (a decision table or any other form) and a
    ready-to-use implementation prompt. The prompt applies
