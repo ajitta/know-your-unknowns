@@ -2,6 +2,44 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-11] The open rows after Stage F: branches pushed, the eval suite tidied, the work folder's self-test fixed, the audit's follow-ups decided
+
+**Observed**
+- **Situation found**: the handoff's open rows after Stage F were the 2026-12-08 records check (next entry), two local branches that hold commits the records cite, the follow-ups of the 2026-12-08 audit (the owner's sample reading, the next change candidate, a line that measures the outcome, the log check, two items left open), proposal 2 of the 2026-12-09 audit (on hold), two stale things in the work folder, rule 14's rows for a description change and a restatement (written by a session, not read by the owner), and the eval suite's leftovers from the 2026-12-03 sort.
+- **The work folder's self-test** (`stage-b/offline_test.py`, outside the repository) had six failures that later work had taken as a fixed baseline, so a new failure could hide among them.
+  - Two routing checks and the ledger check failed because the 2026-11-28 routing manifest names three case folders that `evals/` no longer has. The runner stopped at the first missing one.
+  - Two ceiling checks still expected the 50-run and $75 limits.
+  - The task builder (`mk_tasks_b.py`) can no longer rebuild the Stage B tasks, because their base personas changed on 2026-12-03. The runs used the built task files, so no past run is affected.
+
+**Decision (the owner's, 2026-12-11)**
+- His words, first: "1. 진행, 2.  로컬 브랜티 두 개를 원격으로 올리고, 로컬에 남은 원격 브랜치 흔적은 지워. 3.  판단을 위한 근거를 제시해줘. 4. 제안 2 무엇인지? 판단할 근거를 제시해줘. 5. 작업 폴더의 낡은 것들에 대한 너의 판단은? 6. 너의 제안을 근거와 함계. 7. 지금 정리". Then, to the agent's grounds and recommendations: "1.전부 승인,. 권고대로,", "2.버린다.", "3.권고를 받아들인다.", "4.그렇게 해".
+- His own instructions in the first message: push `short-descriptions` and `contract-frame` and prune the stale remote-tracking refs (2), and tidy the eval suite now (7).
+- What the later words approved, as the agent had proposed it:
+  - Discard the uncommitted handoff change in the old audit worktree, which no longer matched the handoff.
+  - The audit's follow-ups:
+    1. Read the sample S1 to S10 only if the next item leads to a text change, and before it.
+    2. Before any text change aimed at the assistant's own additions standing with no mark, trace the cause of the three Stage F cases of that kind (row 19 BR6, row 21 TP3, row 23 D3) in the existing records, at no cost.
+    3. Try a line that measures the outcome on existing Stage F outputs, with no runner run.
+    4. Keep the log check in the work folder, use it on the next run that starts an agent, and decide on bringing it into the repository after two uses.
+    5. Close R1 and R7 without a change.
+  - Proposal 2 stays on hold until a run shows a read-back that misreads the goal; rule 15 asks for a failure first, and no record shows one.
+  - Fix the work folder's self-test now; leave `JUDGING.md` row 9's "opening paragraph", which records a rule fixed then, not a pointer used now.
+  - Keep rule 14's two new rows, with one phrase of the fourth made unambiguous (next entry).
+  - Push the eval tidy, open a pull request and merge it.
+
+**How it was judged (no model run)**
+- R1, the kind lists that mix whose a thing is with how it is known: since 1.1.0 every text keeps the two apart ("whose each item is and how each fact is known"; `skills/unknowns/SKILL.md`, "Labels", two lists). The sentence the audit cited (blindspot's "Each thing stands in it as the kind it is") is no longer in the texts.
+- R7, rule 14's "a taste, a wish or a reason: checked against the person's own words": a run's line asks whose a reason is, not whether it is valid, so checking it against the person's own words fits. No Stage F reading turned on it.
+- The eval tidy was read by a reviewer who did not write it, three times, until a reading found nothing new. Its findings were fixed, among them two prohibitions whose wording had widened, which were put back word for word.
+- The self-test fix was checked by running both offline tests: `offline_test.py` went from 6 failed to 0, and `offline_test_user.py` stayed at 55 of 55. No model was called.
+
+**What changed**
+- Repository: pull request #90 (`a409d43`, the eval tidy; its `[Unreleased]` line); this entry and its `CHANGELOG.md` line; `docs/handoff.md` (the state, the open rows, the branch rule). The two branches are on the remote; the merged branch of #90, `evals/tidy-2026-12-11`, is also still there.
+- Work folder: `stage-b/offline_test.py`, and `stage-b/run_b.py`, which gains `B_MANIFEST`, an override for offline trials only; real runs are unchanged. `JUDGING-O.md`, the terms of the outcome-line trial, written before any reading, with its readings in `stage-o/`; `stage-f/UNMARKED-CAUSE.md`, the cause trace of follow-up 2. Both were in progress when this entry was written.
+
+**Todo for human**
+- The results of follow-ups 2 and 3 come back to him with a recommendation (handoff row).
+
 ## [2026-12-11] The 2026-12-08 audit records checked against the raw results by a non-author; corrections
 
 **Observed**
@@ -21,23 +59,22 @@
   12. `CHANGELOG.md` 1.1.0, "Until now a change ran once with no baseline": that was the release procedure of 2026-12-02 and the practice of 2026-12-06. Earlier work did run baselines at times: in 0.13.4 a buy-in sentence was run twice beside two baseline runs, and in the 1.0.0 work the 0.17.0 text was run on the same task only where a new text missed a line (7 runs, `CHANGELOG.md` 1.0.0).
   13. Todo, "six runs a change, about 10 to 24 dollars": the dollar range is the agent's estimate, from the option it put to him, which gave past runs as "회당 약 1.4~4달러" (six runs at that is about 8 to 24 dollars). Five-run paired runs on claude-opus-5-5 after 1.1.1 cost $2.43 to $4.82.
   14. Decision (3), "look at 'confirmed' in rule 9", and What changed, rule 9: recommendation 3 left it to him whether to split "confirmed" into what the user said and what they agreed to. Aligning rule 9 with `unknowns` instead was the agent's change, made while acting on that recommendation. It was not put to him as a question; the agent reported it to him before his "커밋 해줘". By the conventions note that is not his decision. Rule 9 has since been restated in 1.1.0 and 1.1.1, each time on his word for that restatement.
-- **Changed in place** (live documents): rule 14 of `.claude/rules/skill-writing.md` (the two "Owner's choice" labels; the "Reason:" clause on sound changes reverted on noise, which read as an observed fact no record shows; the fourth row's wording, below); `docs/skill-authoring-guide.md` (the same label); `docs/handoff.md` (the labels of the judging design, of the owner's sample and of the line on runs between releases). In the work folder: `STATE.md`, and the rows approved for the audit page, which is republished to the same URL with a dated note of what was corrected.
+- **Changed in place** (live documents): rule 14 of `.claude/rules/skill-writing.md` (the two "Owner's choice" labels; the "Reason:" clause on sound changes reverted on noise, which read as an observed fact no record shows; the fourth row's wording, below); `docs/skill-authoring-guide.md` (the same label; and its row on a restatement brought into line with rule 14's fourth row, the agent's alignment to the approved phrase, not put to him separately); `docs/handoff.md` (the labels of the judging design, of the owner's sample and of the line on runs between releases). In the work folder: `STATE.md`, and the rows approved for the audit page, which is republished to the same URL with a dated note of what was corrected.
 
 **Decision (the owner's, 2026-12-11)**
-- His words: "1.전부 승인,. 권고대로,". Put to him: the 23 proposed fixes in the work folder's `stage-e/records-fix-proposals.md`, item by item, each with the file and the words it touches and its grounds. For #18 it gave two readings of "Owner's choice": (a) a pick among written options is his choice, and nothing changes; (b) by this file's conventions note, what the options held is the agent's proposal that he approved, and what they did not hold is the agent's. The agent recommended (b). "전부 승인" approves all 23, the page change it gave as optional for #23 included; "권고대로" takes reading (b).
-- Rule 14's fourth row: the agent's wording, approved by the owner on 2026-12-11. "if he confirms, it is restored; if not, it is treated as a second-row change and run accordingly" now reads "if he says to restore it, it is restored; if he keeps the change, it is treated as a second-row change and run accordingly".
+- His words: "1.전부 승인,. 권고대로,". Put to him: a one-line summary of each of the 23 problems with the files each fix touches, and the path of the work folder's `stage-e/records-fix-proposals.md`, which holds each fix's wording and grounds. For #18 it gave two readings of "Owner's choice": (a) a pick among written options is his choice, and nothing changes; (b) by this file's conventions note, what the options held is the agent's proposal that he approved, and what they did not hold is the agent's. The agent recommended (b). "전부 승인" approves all 23, the page change it gave as optional for #23 included; "권고대로" takes reading (b).
+- Rule 14's fourth row: the agent's wording, approved by the owner on 2026-12-11 (his words "3.권고를 받아들인다."; the entry above). "if he confirms, it is restored; if not, it is treated as a second-row change and run accordingly" now reads "if he says to restore it, it is restored; if he keeps the change, it is treated as a second-row change and run accordingly".
 
 **How it was judged (no model run)**
 - The session, which wrote none of the 2026-12-08 records and not the check, read each problem against the raw files the check cites (`stage-e/e1-result.md`, the two classifiers' reports, `e2-result.md`, `e2-matcher.md`, `JUDGING-E.md`, `stage-e/actions/`, the runs' `record.json`, and the two session transcripts) and found where each sentence stands now. A non-author checked those proposals (`stage-e/records-fix-proposals.check.md`), and its findings were corrected.
 - Where the check itself was off: on the Sonnet classifier's count "most of it" holds (item 5); one secondary source does say "every utterance" (item 9); the cheapest runs of the 2026-12-03 to 2026-12-06 work cost $0.63, not $1.03 (item 13); one share line it counted as a fail did not decide, and it missed that two share lines were counted (item 6). None changes a correction's direction.
-- Before the commit: this entry, its `CHANGELOG.md` line, the rules file, the guide, the handoff, `STATE.md` and the page were read by a non-author before commit; see below.
-- [Result of that reading: to be completed.]
+- Before the merge: this entry, its `CHANGELOG.md` line, the rules file, the guide, the handoff, `STATE.md` and the page were read by a non-author after the commit and before the merge, against the approved proposals (work folder `stage-e/records-fix-proposals.check.md`, "Applied-edit check 2026-12-11"). It found six problems: a placeholder here, two `STATE.md` lines left stale, the handoff rows and the page still to land, his words missing beside the fourth row, a summary of what was put to him that said more than it was, and the same ambiguity in the guide. All six were fixed before the merge.
 
 **What changed**
 - This entry; `CHANGELOG.md` `[Unreleased]`; `.claude/rules/skill-writing.md` rule 14; `docs/skill-authoring-guide.md`; `docs/handoff.md`. No text and no shipped file. In the work folder, `STATE.md` and the audit page.
 
 **Todo for human**
-- None from the check itself. The handoff's open-rows table is left as it was, for its coming rewrite: it still holds the row for this check, and the row after the audit, whose next-change candidate ("E1에서 가장 많았던 것, 어시스턴트가 넣은 것") and cost ("약 10~24달러") items 5 and 13 correct.
+- None from the check itself. The handoff's open rows were rewritten in the same change (the entry above): the row for this check is removed, and the follow-up row no longer carries the candidate and the cost that items 5 and 13 correct.
 
 ## [2026-12-11] Stage F settled: the simulated user's leak traced and fenced, the rest of item 3 read, the stale pointers updated, and row 30 run paired; no loss
 
