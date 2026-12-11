@@ -11,9 +11,8 @@ the set of questions in one assistant reply. All of these must hold:
 
 1. The interview goes past one round: while decisions are still open, the assistant
    asks a further round rather than ending the interview after the first round with a
-   final summary of the decisions (a decision table or any other form), a ready prompt,
-   or a statement that it has enough. A summary of the decisions so far followed by more
-   questions is not an ending.
+   final decision table, a ready prompt, or a statement that it has enough. A summary of
+   the decisions so far followed by more questions is not an ending.
 2. Later rounds go deeper. Each round after the first includes questions about finer
    decisions that the user's earlier answers opened: for example, once the user has said
    the tool writes the PagerDuty schedule, what happens when that write fails or who may
