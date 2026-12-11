@@ -40,7 +40,7 @@
      - **Correction, found by the records check the same day, after the deletion:** the ground was wrong.
        - The work folder's `stage-e/records-fix-proposals.check.md` cites `2aaf2c6` from that branch.
        - `evals-tidy-review-2026-12-11.md` cites four commits of #90's branch (`8c8af13`, `5118179`, `d18e010`, `8736764`), and `main`'s squash commit `a409d43` names `8c8af13`.
-       - The search behind the ground covered only the repository's `main`.
+       - The search behind the ground covered only the files on the repository's `main`, not its commit messages or the work folder.
        - Nothing is lost: both branches remain in the owner's clone at their pull requests' tips. The handoff's branch rule now lists them among the local branches that are kept.
   4. **Record these results now, in this entry,** rather than after row 21's run, so that the handoff does not stand stale in the meantime.
 
