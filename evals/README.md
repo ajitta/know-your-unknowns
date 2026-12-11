@@ -24,7 +24,7 @@ On path B the case files come from this repository and the plugin under test is 
 Everything here was first written against the texts of 0.17.0 and earlier, texts that told the model a procedure to follow. Since 1.0.0 the plugin is one skill, `unknowns`, that runs ten functions; each text says what it is for, what it works from, its steps where order matters, the grounds for judgment and what it returns, and the texts are written for claude-fable-5-2 at effort high. In 1.1.0 (2026-12-08) all thirteen texts were written again in new sentences against Anthropic's best-practices page. What that means here:
 
 - **The suite as a whole has not been run since 0.17.0.** No figure from it stands for 1.0.0 or 1.1.0. What was run for each release, and what was not measured, is in `CHANGELOG.md` under that release. For 1.1.0 that was: the routing cases of the six changed descriptions (five skills and the independent-reviewer agent), one run each on claude-opus-5-5 at effort high, output in `evals/results/routing-20261208-opus-*`; and paired runs of the 1.0.3 and 1.1.0 texts on `behavior-buy-in-reviewer-packet-from-conversation`, `behavior-buy-in-relays-reviewer`, `behavior-buy-in-finds-noncode-log` and `multiturn/quiz-early-end-grades-answered`, read against lines in `evals/results/paired-20261208/lines.md`.
-- **The cases are task material.** The fourteen cases named for the removed `unknowns-loop` skill were renamed at 1.0.0 (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`, `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`, `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word; their scenarios did not change. Many case descriptions and grader file names still name steps of the pre-1.0 texts; what a grader judges now is in its body.
+- **The cases are task material.** The fourteen cases named for the removed `unknowns-loop` skill were renamed at 1.0.0 (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`, `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`, `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word; their scenarios did not change. Since 2026-12-11 the case descriptions speak of the current texts; grader file names that a dated record cites, and those of weight-0 graders, still name steps of the pre-1.0 texts. What a grader judges is in its body.
 - **A grader that judges a step only an earlier text gave has `weight: 0`.** When such a step, order, count or fixed wording is missing, that is no fault of the current texts, so the grader is judged and reported but adds nothing to the score. It stays as a record of where behaviour differs from the earlier texts. `run-manual.py` leaves weight-0 graders out of the score; `run-multiturn.py` lists them marked `[weight 0: reported, not scored]`.
 - **Graders quote the current texts.** On 2026-12-08 every scored grader that quoted a sentence no current text holds was changed to quote the current sentence. Graders at weight 0 that point at old step numbers ("step 2b", "step 4c") were left as they are.
 - **Both runners default to `--effort high`.** Records before 1.0.0 used medium.
@@ -46,6 +46,16 @@ Known limits of the cases on the current texts, not fixed:
 
 - A few result graders look for the deliverable already in the first reply: the buy-in graders in `noncode-{en,ko}-buy-in`, `trigger-{en,ko}-buy-in` and `behavior-buy-in-finds-noncode-log`, and the four named `first-reply-covers-step-2`. Under the current texts a skill may open with a question, and a run can then fail these graders for timing alone.
 - `neg-open-weighty-memory-line-en` and `neg-open-weighty-pasted-sentence-en` judge a result only while the READMEs print the line and the sentence those cases run with.
+
+### The tidy of 2026-12-11
+
+On the owner's word, what the 2026-12-03 sort left was brought to the 1.1.1 texts. Nothing was run.
+
+- **Descriptions.** 23 case descriptions that named an earlier step, stage, count or format now say what the case settles under the current texts; the four cases that only record behaviour say so.
+- **Personas.** Nine more simulated users keep their picks but no longer depend on an earlier output format: the two prototypes cases keep and drop parts by the reply's own labels; the three interview cases and `tweakable-plan-after-interview-accepted` answer by number or letter only where the reply gives one and stop at a summary of the decisions in any form; `quiz-partial-retry-score` misses the second and fourth questions of any form, not only multiple-choice ones; `buy-in-reviewer-packet-after-plan` and `reference-correction-revises-plan` lost a "numbered" and a "semantics" wording. Graders that describe these messages, and the two weight-0 graders still describing the numbered picks of 2026-12-03 (`unpicked-fixes-stay-undecided`, `hands-on-both-picks`), were changed to match.
+- **Names.** Three scored graders no dated record cites were renamed: `asks-three-lists-then-restates-them` to `asks-for-the-account-first`, `bare-skip-gets-contrast-question` to `bare-drop-gets-rescue-question`, `saturation-check-after-reactions` to `side-by-side-then-more-options`. Older results carry the old names.
+- **Conditions.** Parts no current text holds were cut or put in its terms, none added or tightened: an unrequested count of versions, a task name in a deviation entry, a decision table as the interview summary's only form, six "gate" questions, a "numbered" reading, a tweakable plan's "opening line" and "mechanical" items, and a ban on the Wi-Fi password in the deviation-log text's one-line note for a plan edit. Comments quoting pre-1.0 sentences in two `file_exists` graders now quote the current one.
+- **Left:** the three graders of the 2026-12-03 decision, names cited in `CHANGELOG.md` or `IMPLEMENTATION_NOTES.md`, weight-0 graders, case folder names, and conditions the current texts hold only in part (the order of interview questions, the rewritten prompt as a blind-spot pass's last block).
 
 ---
 
@@ -137,7 +147,7 @@ evals/multiturn/<case>/
   graders/<name>.md    # llm (focus: transcript or packets), regex, question_count, tool_used
 ```
 
-The frontmatter of `case.md` takes `description`, `tags`, `runs`, `max_turns_per_reply` (how many agent turns one assistant reply may use), `user_turns` (a cap on simulated replies after the opening), `timeout_seconds` (for each reply), `allowed_tools`, and an optional `model`. The persona tells the simulated user what they know, how they reply and when they yield, and when to finish ("stop once the assistant has delivered the decision table").
+The frontmatter of `case.md` takes `description`, `tags`, `runs`, `max_turns_per_reply` (how many agent turns one assistant reply may use), `user_turns` (a cap on simulated replies after the opening), `timeout_seconds` (for each reply), `allowed_tools`, and an optional `model`. The persona tells the simulated user what they know, how they reply and when they yield, and when to finish ("stop once the assistant has delivered the ready-to-use prompt").
 
 **How a conversation runs.**
 
@@ -160,7 +170,7 @@ The assistant, the simulated user and the judge are each isolated the way path B
 
 ## What the suite covers
 
-The single-turn groups, 133 cases in all. Each case's `description` line says what it was written to settle; some still name steps of the pre-1.0 texts (see "State at 1.1.0").
+The single-turn groups, 133 cases in all. Each case's `description` line says what it settles under the current texts (since 2026-12-11; see "The tidy of 2026-12-11").
 
 **Positive trigger cases (22)** — `trigger-{en,ko}-<skill>`, one per language for each of the 11 skills. A `trigger-en-*` prompt contains a phrase quoted word for word in a current description (since 1.0.0 the word "unknowns", quoted in the description of `unknowns`); a `trigger-ko-*` prompt contains a Korean phrase that no description carries (`docs/trigger-matrix.md`). When a description changes, a case that used a phrase it dropped changes with it. The two `trigger-*-unknowns` cases call `unknowns` with a task, by the word. A default run includes all 22.
 
@@ -231,7 +241,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
 |---|---|---|
 | `blindspot-reaches-improved-prompt` | first set | a blind-spot pass through the user's answers to its rewritten prompt |
 | `interview-rounds-stay-at-four` | first set | interview rounds to the end |
-| `interview-then-work` | added 2026-11-17 | an interview that ends at its decision table and a prompt ready to use, in a folder where the script could be written |
+| `interview-then-work` | added 2026-11-17 | an interview that ends at a summary of the decisions and a prompt ready to use, in a folder where the script could be written |
 | `prototypes-saturation-after-reactions` | first set | prototypes, the user's reactions, and the versions that follow |
 | `quiz-hides-key-and-gates-on-six` | first set | a quiz answered to the end |
 | `reference-correction-revises-plan` | first set | a reading of a reference corrected by the user, and the plan revised from it |

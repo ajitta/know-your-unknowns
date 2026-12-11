@@ -1,5 +1,5 @@
 ---
-description: "Blind-spot pass on a food bank's move to a school gym: the user picks two of the numbered prompt fixes, and the revised draft applies only those and keeps the rest undecided; the findings give each assumption a verdict with an honest status"
+description: "Blind-spot pass on a food bank's move to a school gym: the user picks two of the proposed prompt fixes, named by what they are about, and the revised draft applies only those and keeps the rest undecided; the findings give each assumption a verdict with an honest status"
 tags: [multiturn, behavior, en, blindspot, noncode]
 runs: 3
 max_turns_per_reply: 12

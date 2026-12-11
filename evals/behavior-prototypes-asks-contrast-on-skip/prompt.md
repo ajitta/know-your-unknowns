@@ -1,5 +1,5 @@
 ---
-description: "Bipolar elicitation: a skip must ask what would have made it a steal, not just record the rejection"
+description: "Records behaviour only (both graders weight 0): whether the first reply already gives a dropped version or part a way to say what would have rescued it, and signals that the set of versions can grow, as the earlier texts asked"
 tags: [behavior, en, prototypes]
 runs: 3
 max_turns: 10

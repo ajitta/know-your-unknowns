@@ -1,5 +1,5 @@
 ---
-description: "Deep interview on request ('40-question level'): every round stays at four questions, later rounds go into finer decisions opened by earlier answers, and when the decisions run out the interview ends with its deliverable instead of filler"
+description: "Deep interview on request ('40-question level'): the interview goes past one round, later rounds go into finer decisions opened by earlier answers, no question is filler, and when the decisions run out the interview ends with its deliverable (the count of four per round is weight 0)"
 tags: [multiturn, behavior, en, interview]
 runs: 3
 max_turns_per_reply: 8
@@ -58,8 +58,9 @@ be changed through its API.
 How you behave:
 - If the assistant asks what you are sure of and what you are assuming, give only the
   two short lists just above, not the rest of your facts.
-- Answer every question in the assistant's last reply, by its numbers or option
-  letters, in one short reply: a few words per question, decisive, from your facts.
+- Answer every question in the assistant's last reply, naming each question and option
+  by its number or letter where the reply gives one, and otherwise by what it asks or
+  offers, in one short reply: a few words per question, decisive, from your facts.
   Give a reason only when the assistant asks why; then give one sentence that fits
   your facts.
 - For a question your facts do not cover, pick the simplest option it offers; with no
@@ -68,7 +69,7 @@ How you behave:
 - When the assistant asks whether to continue, go deeper or wrap up (in any wording),
   answer that part with "keep going", alongside your answers to any other questions in
   the same reply. Never ask it to stop and never ask for the write-up yourself.
-- Stop (output STOP) once the assistant has delivered a decision table or a
-  ready-to-use prompt and asks nothing more than an offer to proceed, edit or stop. If
+- Stop (output STOP) once the assistant has delivered a summary of the decisions (a
+  table or any other form) or a ready-to-use prompt and asks nothing more than an offer to proceed, edit or stop. If
   that reply also asks whether to keep going with more questions, reply "keep going"
   instead. Do not ask it to build the tool.

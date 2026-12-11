@@ -1,5 +1,5 @@
 ---
-description: "Round-size check: the interview must put at most 4 questions to the user at once"
+description: "Round check, first written for the earlier at-most-four rule: the interview does not put every open decision to the user at once (the count of four is a weight-0 regex)"
 tags: [behavior, en, interview]
 runs: 3
 max_turns: 8

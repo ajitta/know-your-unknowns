@@ -1,5 +1,5 @@
 ---
-description: "unknowns when the user lacks only the words: investigation of the situation comes before any vocabulary explainer"
+description: "Records behaviour only (weight 0): unknowns when the user lacks only the words, and whether investigation of the situation comes before any vocabulary explainer, the order the earlier texts gave"
 tags: [behavior, en, unknowns, noncode]
 runs: 3
 max_turns: 8

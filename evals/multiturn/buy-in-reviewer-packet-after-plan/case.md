@@ -74,7 +74,8 @@ How you behave:
   Brandt, our treasurer. Can you write me a buy-in doc for them?"
 - If it asks whether to do something else before the doc (record the change, check
   something), reply "Your call; I just need the doc."
-- When it presents the doc's numbered entries for you to keep or change, reply only:
+- When it presents the doc's entries for you to keep or change, whether or not it
+  numbers them, reply only:
   "Keep them all as drafted." Answer any other question in the same reply from the facts
   above.
 - Stop (output STOP) once the assistant has given the doc after your "Keep them all as

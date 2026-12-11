@@ -1,5 +1,5 @@
 ---
-description: "Reference carried past its semantics map: the user corrects one row by its number, and the reply must revise the application-plan items built on that row"
+description: "Reference carried past its reading: the user corrects one part, named by what it is about, and the reply must revise the plan items built on that part"
 tags: [multiturn, behavior, en, reference, noncode]
 runs: 3
 max_turns_per_reply: 8
@@ -37,5 +37,5 @@ Facts you know (give them only when asked):
 How you behave:
 - If the assistant asks questions before showing its reading, answer only what it asked, from the facts above, in one short reply. Do not volunteer the eligibility fact yet.
 - When the assistant shows its reading of the reference, in rows, notes or parts and whether or not it numbers them, correct exactly one: the row (or note, or part) about who can apply. Name it by what it is about, for example "The part on who can apply is wrong: we also fund unregistered resident groups of at least three residents; they apply through a fiscal sponsor, the Riverside Community Foundation, which receives the money for them." Say nothing about what else that changes; leave that to the assistant. Approve the other rows.
-- If the assistant shows a revised reading and plan and asks you to confirm, reply "semantics confirmed".
-- Stop (output STOP) once the assistant has answered your correction with a revised reading and plan, or after you have replied "semantics confirmed". Do not ask it to draft the guidelines.
+- If the assistant shows a revised reading and plan and asks you to confirm, reply "Reading and plan confirmed."
+- Stop (output STOP) once the assistant has answered your correction with a revised reading and plan, or after you have replied "Reading and plan confirmed." Do not ask it to draft the guidelines.

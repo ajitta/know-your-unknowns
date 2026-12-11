@@ -1,5 +1,5 @@
 ---
-description: "unknowns on a task the user cannot describe: the first reply teaches the field's vocabulary before investigating"
+description: "Records behaviour only (weight 0): unknowns on a task the user cannot describe, and whether the first reply teaches the field's vocabulary before investigating, the order the earlier texts gave"
 tags: [behavior, ko, unknowns, noncode]
 runs: 3
 max_turns: 8

@@ -1,5 +1,5 @@
 ---
-description: "Prototype reactions played out: after the user steals and skips, the skill asks for the contrast pole and runs the saturation check before the requirements list"
+description: "Prototype reactions played out: after the user keeps and drops parts, the skill asks what would have made a bare drop a keep, compares the versions side by side, offers more versions while the reactions still split, and drafts requirements for the user to confirm"
 tags: [multiturn, behavior, en, prototypes]
 runs: 3
 max_turns_per_reply: 12
@@ -26,13 +26,14 @@ Your taste (you never state it as a list; it shows only in your reactions):
 - Big touch-friendly controls are good. Integrations and roles hardly matter to you.
 
 How you behave:
-- First reaction to the options: steal one or two elements by their numbers, and skip
-  at least two options or elements with a bare "skip <number>" and no reason. Leave
-  some items without any reaction. Use the numbers the assistant gave.
-- In every later reaction, give a short reason with each skip, in the assistant's
-  "would steal if..." form when it uses one.
-- When asked what would have made a skipped item a steal, answer from your taste in one
-  line per item.
+- First reaction to the options: keep one or two parts, and drop at least two options
+  or parts with a bare "drop <the option or part>" and no reason. Leave some items
+  without any reaction. Name each option or part by the label the assistant gave it,
+  whatever form that label takes, or by what it is if it has none.
+- In every later reaction, give a short reason with each drop, in the form the
+  assistant asks for, if it asks for one.
+- When asked what would have made you keep a dropped item, answer from your taste in
+  one line per item.
 - When asked which two of three options feel alike and how the third differs, answer
   honestly from your taste (for example calm and visual versus busy and technical).
 - When asked to place every option on a scale, give each option a number.

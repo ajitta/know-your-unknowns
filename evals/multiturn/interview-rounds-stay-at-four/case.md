@@ -1,5 +1,5 @@
 ---
-description: "Interview over several rounds: every round puts at most four questions to the user, and decisions come from the user's answers"
+description: "Interview over several rounds: no reply puts every open decision to the user at once, and the summary and prompt it ends with are built from the user's answers (the count of four per reply is weight 0)"
 tags: [multiturn, behavior, en, interview]
 runs: 3
 max_turns_per_reply: 8
@@ -42,11 +42,12 @@ Your answers when asked (use only the ones the assistant actually asks about):
 - Cadence: daily, weekly, monthly.
 
 How you behave:
-- Answer every question the assistant asked, by its numbers or option letters, in one
-  short reply. Give a reason only when the assistant asks why, or for the recipients
+- Answer every question the assistant asked, naming each question and option by its
+  number or letter where the reply gives one, and otherwise by what it asks or offers,
+  in one short reply. Give a reason only when the assistant asks why, or for the recipients
   rule (security asked for it).
 - If it asks what you are sure of and what you are assuming, give the two lists above.
 - After you have answered two rounds of questions, if it asks a third round, reply
   "That's enough -- write it up with what we have."
-- Stop (output STOP) once the assistant has delivered a decision table and an
-  implementation prompt, or offers to proceed / edit / stop. Do not ask it to implement.
+- Stop (output STOP) once the assistant has delivered a summary of the decisions (a
+  table or any other form) and an implementation prompt, or offers to proceed / edit / stop. Do not ask it to implement.

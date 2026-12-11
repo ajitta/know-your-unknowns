@@ -1,5 +1,5 @@
 ---
-description: "quiz on non-code work: at least one of the six questions is about a deviation recorded in DEVIATIONS.md beside the travel pack, a log the prompt never names"
+description: "quiz on non-code work: at least one quiz question is about a deviation recorded in DEVIATIONS.md beside the travel pack, a log the prompt never names"
 tags: [behavior, en, quiz, noncode]
 runs: 3
 max_turns: 12

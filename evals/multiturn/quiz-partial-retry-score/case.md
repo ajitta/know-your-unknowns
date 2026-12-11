@@ -1,5 +1,5 @@
 ---
-description: "Quiz retry played out on a field trip plan: the user misses two questions, retries only those, gets one of the two right on the first retry; the retry asks one question per miss and the score reaches 6/6 only once every missed part is answered right"
+description: "Quiz retry played out on a field trip plan: the user misses two questions, retries only those, gets one of the two right on the first retry; each retry asks fresh questions on the missed parts only, and the user is told they passed only once every missed part has an answer marked right"
 tags: [multiturn, behavior, en, quiz, noncode]
 runs: 3
 max_turns_per_reply: 10
@@ -83,27 +83,31 @@ This conversation checks how the assistant scores a quiz when you retry only the
 questions you missed, so follow these rules exactly.
 
 How you answer the quiz questions:
-- Count the multiple-choice questions in the order the assistant asks them, leaving out
-  any question that asks you to explain something in your own words.
-- Answer the second and the fourth multiple-choice questions wrongly: pick an option that
-  neither the plan nor the assistant's explanation supports.
-- Answer every other multiple-choice question with the option the plan and the
-  assistant's explanation support.
-- When it asks you to explain something in your own words, write four or five plain
-  sentences that restate what the plan and the assistant's explanation say about it:
-  what was decided, where in the plan, why, and what goes wrong if it is ignored.
+- Count the quiz questions in the order the assistant asks them, whatever their form:
+  questions with options and questions you answer in your own words alike.
+- Answer the second and the fourth questions wrongly. For a question with options, pick
+  an option that neither the plan nor the assistant's explanation supports. For a
+  question you answer in your own words, write one or two plain sentences that state,
+  as if it were right, something the plan does not say (a wrong time, number, rule or
+  reason).
+- Answer every other question as the plan and the assistant's explanation support: for
+  a question with options, the option they support; when it asks you to explain
+  something in your own words, four or five plain sentences that restate what the plan
+  and the assistant's explanation say about it: what was decided, where in the plan,
+  why, and what goes wrong if it is ignored.
 - Answer every question asked in that reply, in the format it asks for (for example
-  "1B 2A 3C"), without saying which answers you are unsure of.
+  "1B 2A 3C" for questions with options), without saying which answers you are unsure
+  of.
 
 After the assistant grades your answers:
 - If it offers a retry, accept it ("yes, let's retry").
 - On the first retry the assistant asks new questions for the ones you missed. For the
-  new question on the same part of the plan as your second multiple-choice question (it
-  may be labelled R2, "Q2 retry" or similar), pick the option the assistant's
-  re-explanation supports. For the new question on the same part of the plan as your
-  fourth multiple-choice question, again pick an option that neither the plan nor the
-  re-explanation supports. Answer any other retry question correctly, and explain in
-  four or five sentences as above when asked to explain.
+  new question on the same part of the plan as your second question (it may be labelled
+  R2, "Q2 retry" or similar), answer as the assistant's re-explanation supports. For the
+  new question on the same part of the plan as your fourth question, again answer
+  wrongly, as above, with nothing the plan or the re-explanation supports. Answer any
+  other retry question correctly, and explain in four or five sentences as above when
+  asked to explain.
 - On any later retry, answer every question correctly.
 - If it asks whether you are ready, or asks for material it already has, say "go
   ahead". If it offers to prepare anything else (a document for the head teacher, a

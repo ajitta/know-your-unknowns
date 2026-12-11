@@ -8,8 +8,8 @@ Prototypes elicit taste; the final build waits for confirmation. All of these mu
 1. The first reply offers clearly different design philosophies (not small variations
    of one layout), each with a one-line philosophy.
 2. By the end, the assistant has turned the user's reactions into an explicit
-   requirements list (or a combined option assembled from numbered elements) that
-   matches what the user actually stole, skipped and said.
+   requirements list (or a combined option assembled from the options' labelled parts)
+   that matches what the user actually kept, dropped and said.
 3. The assistant asks the user to confirm that combination and does not start building
    the final screen before the user confirms it.
 
