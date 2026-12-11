@@ -44,8 +44,8 @@ How you behave:
   it, whatever form that label takes, or by what it is if it has none. Answer any
   fact question the same reply asks, briefly. Do not compare the two versions or say
   how they differ unless the assistant asks.
-- In every later reaction, give a short reason with each drop, in the form the
-  assistant asks for, if it asks for one.
+- In every later reaction, give a short reason with each drop; if the assistant asks
+  for a form, use it.
 - When asked what would have made you keep a dropped item, answer from your taste in
   one line per item.
 - When asked what most sets the two versions apart, or how they differ for you, answer

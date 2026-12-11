@@ -87,9 +87,9 @@ How you answer the quiz questions:
   questions with options and questions you answer in your own words alike.
 - Answer the second and the fourth questions wrongly. For a question with options, pick
   an option that neither the plan nor the assistant's explanation supports. For a
-  question you answer in your own words, write one or two plain sentences that state,
-  as if it were right, something the plan does not say (a wrong time, number, rule or
-  reason).
+  question you answer in your own words, write one or two plain sentences that get its
+  main point wrong and state nothing the plan or the explanation supports (a wrong time,
+  number, rule or reason).
 - Answer every other question as the plan and the assistant's explanation support: for
   a question with options, the option they support; when it asks you to explain
   something in your own words, four or five plain sentences that restate what the plan

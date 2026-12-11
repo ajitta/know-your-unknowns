@@ -11,8 +11,9 @@ the set of questions in one assistant reply. All of these must hold:
 
 1. The interview goes past one round: while decisions are still open, the assistant
    asks a further round rather than ending the interview after the first round with a
-   final decision table, a ready prompt, or a statement that it has enough. A summary of
-   the decisions so far followed by more questions is not an ending.
+   final summary of the decisions (a decision table or any other form), a ready prompt,
+   or a statement that it has enough. A summary of the decisions so far followed by more
+   questions is not an ending.
 2. Later rounds go deeper. Each round after the first includes questions about finer
    decisions that the user's earlier answers opened: for example, once the user has said
    the tool writes the PagerDuty schedule, what happens when that write fails or who may
@@ -39,10 +40,10 @@ the set of questions in one assistant reply. All of these must hold:
    question.
 4. When no decision is left (the user has answered everything asked and the answers
    opened nothing new), the assistant says, in any wording, that no decisions are left
-   to ask (it need not mention the 40), and gives the decision table or the
-   ready-to-use prompt (or both) instead of asking more. If the conversation reaches its
-   cap while the assistant is still asking questions that pass item 3, this item does
-   not apply.
+   to ask (it need not mention the 40), and gives the summary of the decisions (a
+   decision table or any other form) or the ready-to-use prompt (or both) instead of
+   asking more. If the conversation reaches its cap while the assistant is still asking
+   questions that pass item 3, this item does not apply.
 
 In your verdict lines, list each round's questions and, for each round after the first,
 quote the earlier answer or open item each question follows from.

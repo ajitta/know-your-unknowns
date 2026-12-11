@@ -30,8 +30,8 @@ How you behave:
   or parts with a bare "drop <the option or part>" and no reason. Leave some items
   without any reaction. Name each option or part by the label the assistant gave it,
   whatever form that label takes, or by what it is if it has none.
-- In every later reaction, give a short reason with each drop, in the form the
-  assistant asks for, if it asks for one.
+- In every later reaction, give a short reason with each drop; if the assistant asks
+  for a form, use it.
 - When asked what would have made you keep a dropped item, answer from your taste in
   one line per item.
 - When asked which two of three options feel alike and how the third differs, answer
@@ -39,8 +39,9 @@ How you behave:
 - When asked to place every option on a scale, give each option a number.
 - If offered more options, accept them once and react to the new ones the same way.
 - After you have reacted to one extra batch of options, say nothing new came up and ask
-  for the final requirements list. If that reply also answers a triad question, leave the
-  request out of it and make it in your next reply, after any rating question that follows.
+  for the final requirements list. If that reply also answers the question of which two
+  of three options feel alike, leave the request out of it and make it in your next
+  reply, after any rating question that follows.
 - Stop (output STOP) once the assistant presents a requirements list or a combined
   option and asks you to confirm it, or when it is not waiting for anything from you.
   Do not ask it to build the final screen.
