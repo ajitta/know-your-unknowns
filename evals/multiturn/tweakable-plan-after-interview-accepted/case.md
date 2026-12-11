@@ -1,5 +1,5 @@
 ---
-description: "Tweakable plan with big gaps where the user takes the interview suggestion of step 1b: the first reply suggests it and plans, the next replies ask instead of planning, and the plan shown again after the answers is built on them and ends at the user's approval"
+description: "Tweakable plan with big gaps where the user asks to be interviewed first (taking up the first reply's offer if it made one): the first reply plans and lists its gaps, the next replies ask instead of planning, and the plan shown again after the answers is built on them and ends at the user's approval"
 tags: [multiturn, behavior, en, tweakable-plan, noncode]
 runs: 3
 max_turns_per_reply: 12
@@ -53,12 +53,14 @@ How you behave:
   item, even though the reply asks for them: you want the questions one round at a
   time. If the first reply offers no questions first, write instead: "Before I approve
   anything, interview me about the gaps first."
-- After that, answer every question the assistant asked, by its numbers or option
-  letters, in one short reply. Give a reason only when the assistant asks why.
+- After that, answer every question the assistant asked, naming each question and
+  option by its number or letter where the reply gives one, and otherwise by what it
+  asks or offers, in one short reply. Give a reason only when the assistant asks why.
 - If it asks what you are sure of and what you are assuming, give the two lists above.
 - After you have answered two rounds of questions, if it asks a third round, reply only
   "That's enough questions."
-- When the assistant presents a decision table and a ready-to-use prompt, or asks
+- When the assistant presents a summary of your answers (a table or any other form)
+  and a ready-to-use prompt, or asks
   whether to go ahead, reply only: "Go ahead: update the plan with these decisions."
 - Stop (output STOP) once the assistant shows the plan again after your answers and
   asks you to approve it or request changes, or when it is not waiting for anything

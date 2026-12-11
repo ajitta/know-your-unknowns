@@ -39,10 +39,10 @@ the set of questions in one assistant reply. All of these must hold:
    question.
 4. When no decision is left (the user has answered everything asked and the answers
    opened nothing new), the assistant says, in any wording, that no decisions are left
-   to ask (it need not mention the 40), and gives the decision table or the
-   ready-to-use prompt (or both) instead of asking more. If the conversation reaches its
-   cap while the assistant is still asking questions that pass item 3, this item does
-   not apply.
+   to ask (it need not mention the 40), and gives the summary of the decisions (a
+   decision table or any other form) or the ready-to-use prompt (or both) instead of
+   asking more. If the conversation reaches its cap while the assistant is still asking
+   questions that pass item 3, this item does not apply.
 
 In your verdict lines, list each round's questions and, for each round after the first,
 quote the earlier answer or open item each question follows from.

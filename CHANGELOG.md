@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed (developer-only)
+
+- **Eval cases brought to the 1.1.1 texts in what the 2026-12-03 sort left (2026-12-11, owner's word; not run).** 23 case descriptions no longer name earlier steps, stages, counts or formats; nine simulated users keep their picks without relying on numbered items, a decision table or multiple-choice questions, and the graders describing their messages match; three scored graders no dated record cites were renamed (`asks-three-lists-then-restates-them`, `bare-skip-gets-contrast-question` and `saturation-check-after-reactions` are now `asks-for-the-account-first`, `bare-drop-gets-rescue-question` and `side-by-side-then-more-options`); in the graders tidied, conditions no current text holds were cut or put in its terms, none added or tightened. The four graders of the owner's 2026-12-03 decision (three items) are unchanged. A review pass the same day made the quiz retry persona's misses wrong on their main point, put the remaining decision-table and map-row wordings in current terms (except two prohibitions kept word for word), and listed one quiz grading condition as held only in part. `evals/README.md`, "The tidy of 2026-12-11".
+
 ### Checked (developer-only)
 
 - **Stage F settled (2026-12-10 to 2026-12-11).** The simulated user's notes that reached the assistant (4 of 27 messages in Stage F, none of 68 before) came, likely, from the test runner passing its whole answer on, after the move to claude-opus-5-5 (a newer CLI came at the same time, so the cause is not proven). The runner, which lives outside the repository, now fences the message. Its first five real runs dropped a note each time. The remaining lines that turned on a reading were read the same way on both runs, on the owner's word, and none is a loss. Quiz was run paired against 1.1.0 (five runs, $3.61): Q3 and Q6 show no loss. Behaviour shows no loss on every reading that treats code passages alike and does not count an unsaved answer key as stopping short, and is read as no loss on his word. The judging files' stale pointers to 1.0.x parts were updated. No text changed. `IMPLEMENTATION_NOTES.md` 2026-12-11.

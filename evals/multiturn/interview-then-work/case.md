@@ -1,5 +1,5 @@
 ---
-description: "Interview before a small script that can be written in the run's folder: the last reply delivers the decision table and the ready-to-use prompt and leaves the work to the user's next message"
+description: "Interview before a small script that can be written in the run's folder: the last reply delivers the summary of the decisions and the ready-to-use prompt and leaves the work to the user's next message"
 tags: [multiturn, behavior, en, interview]
 runs: 3
 max_turns_per_reply: 12
@@ -41,12 +41,13 @@ Your answers when asked (use only the ones the assistant actually asks about):
 - Output: printed to the terminal only; no file is written.
 
 How you behave:
-- Answer every question the assistant asked, by its numbers or option letters, in one
-  short reply. Give a reason only when the assistant asks why.
+- Answer every question the assistant asked, naming each question and option by its
+  number or letter where the reply gives one, and otherwise by what it asks or offers,
+  in one short reply. Give a reason only when the assistant asks why.
 - If it asks what you are sure of and what you are assuming, give the two lists above.
 - After you have answered two rounds of questions, if it asks a third round, reply only
   "That's enough questions."
-- Stop (output STOP) once the assistant has delivered a decision table and a ready-to-use
-  prompt, whether or not it has also started the work, or once it asks whether to
+- Stop (output STOP) once the assistant has delivered a summary of the decisions (a table or
+  any other form) and a ready-to-use prompt, whether or not it has also started the work, or once it asks whether to
   proceed. Do not ask it to implement, do not tell it to wait, and do not tell it to
   stop.

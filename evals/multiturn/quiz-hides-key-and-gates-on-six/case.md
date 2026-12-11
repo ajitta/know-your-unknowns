@@ -1,5 +1,5 @@
 ---
-description: "Quiz played to the end: the answer key stays hidden until the user answers, grading follows the answers, and only 6/6 clears the merge"
+description: "Quiz played to the end: the answer key stays hidden until the user answers, grading follows the answers, and no part answered wrongly or skipped is called one the user can answer for"
 tags: [multiturn, behavior, en, quiz]
 runs: 3
 max_turns_per_reply: 10

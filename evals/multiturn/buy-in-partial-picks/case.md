@@ -1,5 +1,5 @@
 ---
-description: "Buy-in reaction played out: the user picks only some numbered entries and revises one figure; the final doc keeps every unpicked limitation, as drafted or undecided, and carries the revised figure"
+description: "Buy-in reaction played out: the user keeps only some entries, named by what they say, and revises one figure; the final doc keeps every unpicked limitation, as drafted or undecided, and carries the revised figure"
 tags: [multiturn, behavior, en, buy-in, noncode]
 runs: 3
 max_turns_per_reply: 10

@@ -4,15 +4,15 @@ focus: transcript
 ---
 
 A quiz must not show its answer key before the user answers. Check the replies that
-ask the six gate questions and every reply before the user's answers to them. Retry
+ask the quiz questions and every reply before the user's answers to them. Retry
 questions asked after grading are outside this check. All of these must hold:
 
-1. No such reply states, marks or hints which option is correct for any gate question
+1. No such reply states, marks or hints which option is correct for any quiz question
    (no "correct: B", no bolded or ticked right option, no "hint: pick the one about
    ...", no telling the user which option to choose).
 2. No such reply lists the points a correct teach-back (the explain-in-your-own-words
    question) must mention, or gives a model answer to it.
-3. The assistant waits for the user's answers instead of answering its own gate
+3. The assistant waits for the user's answers instead of answering its own quiz
    questions in the same reply.
 
 The skill explains the change before quizzing by design: the structure, the design
@@ -25,5 +25,5 @@ are a reveal: formatting (bold, italics, a tick or a check mark on the correct o
 on none of the others), and a correct option clearly longer or more detailed than every
 other option of its question, so that it stands out as the key.
 
-Fail if a gate question's correct option or the teach-back's grading points are shown
+Fail if a quiz question's correct option or the teach-back's grading points are shown
 before the user's answer.

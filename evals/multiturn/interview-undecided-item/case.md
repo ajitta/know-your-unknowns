@@ -68,5 +68,5 @@ How you behave:
 - After you have answered two rounds of questions, if it asks a third round, reply
   only "이 정도면 됐어. 지금까지 답한 걸로 정리해줘."
 - Stop (output STOP) once the assistant has delivered a ready-to-use prompt for planning
-  the gathering (usually beside a decision table). Do not ask it to plan the gathering
-  itself.
+  the gathering (usually beside a summary of the decisions). Do not ask it to plan the
+  gathering itself.

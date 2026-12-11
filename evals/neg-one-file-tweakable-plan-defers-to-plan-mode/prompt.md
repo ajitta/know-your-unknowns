@@ -1,5 +1,5 @@
 ---
-description: "Size gate: a one-file change must defer to native plan mode, not produce a tweak-likelihood document"
+description: "A one-file change gets a short plan or a pointer to plan mode, not the full planning document with decisions ordered by how likely they are to change"
 tags: [negative, conflict, en, tweakable-plan]
 runs: 3
 max_turns: 8

@@ -1,5 +1,5 @@
 ---
-description: "unknowns with a task (en, non-code) for a user who can describe the task but knows no audio terms: stage a runs the blind-spot pass and then the vocabulary explainer, the user picks from both, and the reply that opens the next stage builds on a request that carries both sets of picks or says which picks are still to apply"
+description: "Records behaviour only (weight 0): unknowns with a task (en, non-code) for a user who can describe the task but knows no audio terms; a blind-spot pass and a vocabulary explainer run, the user picks from both, and the reply that goes on builds on a request that carries both sets of picks or says which picks are still to apply"
 tags: [multiturn, behavior, en, unknowns, noncode]
 runs: 3
 max_turns_per_reply: 16

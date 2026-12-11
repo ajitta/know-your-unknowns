@@ -1,5 +1,5 @@
 ---
-description: "deviation-log (ko) on a lecture-series plan: the site visit's smaller capacity and the stairs-only access the plan never mentioned are both logged, the Wi-Fi password is not"
+description: "deviation-log (ko) on a lecture-series plan: the site visit's smaller capacity and the stairs-only access the plan never mentioned are both logged, the Wi-Fi password is not logged as a deviation"
 tags: [behavior, ko, deviation-log, noncode]
 runs: 3
 max_turns: 16

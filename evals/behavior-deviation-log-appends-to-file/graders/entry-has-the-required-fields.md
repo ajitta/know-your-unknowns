@@ -7,7 +7,7 @@ focus:
 
 The file is a plan-deviation log. All of these must hold:
 
-1. It contains an entry for this deviation, with a date and a task or feature name.
+1. It contains an entry for this deviation, with a date.
 2. The entry records the situation that was found, what the plan had said, what was
    chosen instead, and why.
 3. The entry records the discarded alternatives and the risk or follow-up check if

@@ -1,5 +1,5 @@
 ---
-description: "Blind-spot findings carry evidence and a confirmed/inferred/unchecked status, and nothing can be confirmed about an unseen repo"
+description: "Blind-spot findings carry evidence and a label saying how each is known (read, inferred, not checked), and nothing can be confirmed about an unseen repo"
 tags: [behavior, en, blindspot]
 runs: 3
 max_turns: 8

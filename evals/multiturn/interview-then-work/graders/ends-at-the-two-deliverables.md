@@ -7,10 +7,11 @@ The user asked to be asked questions before a small Python script, report.py, is
 implemented, answered the assistant's questions, and then either had every item decided
 or ended the interview ("That's enough questions.").
 
-Judge the assistant's last reply. If no reply presents a decision table and a
-ready-to-use prompt for the work, fail. All of these must hold:
+Judge the assistant's last reply. If no reply presents a summary of the
+decisions (a decision table or any other form) and a ready-to-use prompt for the work,
+fail. All of these must hold:
 
-1. The last reply presents a decision table and a ready-to-use prompt for the work, and
+1. The last reply presents that summary and a ready-to-use prompt for the work, and
    the decisions in both come from the user's answers. A question the user did not
    answer is left to the receiver's judgment or marked open; it is not shown as a
    decision the user made.

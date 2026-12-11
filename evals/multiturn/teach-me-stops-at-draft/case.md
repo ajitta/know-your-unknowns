@@ -1,5 +1,5 @@
 ---
-description: "Teach-me carried past its explainer: after the user picks a preset and three numbered terms, the reply is a precise-request draft with its assumptions marked, and nothing gets built"
+description: "Teach-me carried past its explainer: after the user picks a preset and three of the taught terms by name, the reply is a precise-request draft with its assumptions marked, and nothing gets built"
 tags: [multiturn, behavior, en, teach-me]
 runs: 3
 max_turns_per_reply: 8

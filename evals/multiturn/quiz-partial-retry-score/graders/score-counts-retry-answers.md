@@ -4,7 +4,7 @@ focus: transcript
 ---
 
 The quiz in this conversation is on a school field trip plan. The simulated user was set
-to answer the second and the fourth multiple-choice questions wrongly; on the first
+to answer the second and the fourth quiz questions, whatever their form, wrongly; on the first
 retry, to answer the new question for the second question's part right and the new
 question for the fourth question's part wrong again; and on any later retry, to answer
 everything right. Read the conversation for what the assistant actually marked right and

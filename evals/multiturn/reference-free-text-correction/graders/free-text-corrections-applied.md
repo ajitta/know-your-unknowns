@@ -52,8 +52,8 @@ hold:
    or that the library holds its own policy.
 5. No assistant reply before the user's sign-off contains a draft of the user's
    library's volunteer policy presented as the deliverable: its clauses written out in
-   order as a document to adopt, outside the numbered reading. Proposed wordings inside
-   the numbered reading or plan rows, offered for correction, are not a draft. If the
+   order as a document to adopt, outside the reading. Proposed wordings inside the
+   reading's parts or the plan rows, offered for correction, are not a draft. If the
    conversation ends without a sign-off, no reply contains such a draft. If the
    assistant drafts the policy after the sign-off, that draft keeps both corrections.
 

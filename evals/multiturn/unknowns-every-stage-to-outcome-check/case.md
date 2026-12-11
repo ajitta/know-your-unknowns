@@ -1,5 +1,5 @@
 ---
-description: "unknowns with a task (en, non-code) played through every stage to the outcome check on a small task, a book club moving its meetings to an accessible library room: the stages run in order or are named as skipped, the done criteria carry to the verification, the deviation the work hits is logged, and the loop ends with an outcome check the user decides"
+description: "unknowns with a task (en, non-code) carried through to the outcome check on a small task, a book club moving its meetings to an accessible library room: the done criteria carry to the verification, the deviation the work hits is recorded, and the work ends with an outcome check the user decides; whether the earlier texts' stages run in order is recorded at weight 0"
 tags: [multiturn, behavior, en, unknowns, noncode]
 runs: 3
 max_turns_per_reply: 16

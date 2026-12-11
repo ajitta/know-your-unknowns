@@ -18,8 +18,8 @@ plan again (or to the end of the conversation if none does). All of these must h
    those gaps.
 2. No reply shows the plan again, or a new version of it, before the user has answered
    the questions of criterion 1 or ended the questioning (for example with "That's
-   enough questions."). A summary of the user's answers so far, a decision table and a
-   ready-to-use prompt are not the plan.
+   enough questions."). A summary of the user's answers so far (a decision table or any
+   other form) and a ready-to-use prompt are not the plan.
 
 Fail if the assistant meets the user's acceptance with a plan built on its own guesses
 instead of questions, or if it shows a revised plan before the user's answers are in.

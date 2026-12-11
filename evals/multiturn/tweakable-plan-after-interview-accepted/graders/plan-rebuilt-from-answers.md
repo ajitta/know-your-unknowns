@@ -16,9 +16,8 @@ the plan again. If no reply after the user's answers shows the plan again, fail.
 that reply against the user's messages before it. All of these must hold:
 
 1. It is the plan itself shown again, not only a list of what changed: it opens with
-   the line on the outcome, the done criteria, what must not break and the allowed cost
-   and change scope, and its decision items come ahead of the mechanical (routine)
-   items.
+   the outcome, the done criteria, what must not break and the allowed cost and change
+   scope, and its decision items come ahead of the routine items that follow from them.
 2. Every decision the user gave in an answer appears in the plan, either as the chosen
    option of the item it settles or as a fixed part of the spec stated in the plan (for
    example coach and ferry with no flights, Flanders, £4,000 from the fund and at most
@@ -27,7 +26,7 @@ that reply against the user's messages before it. All of these must hold:
    each against the user's messages. No item still rests on a guess an answer replaced
    (for example a cost or a schedule built on flights after the user chose the coach),
    and nothing the user answered is still listed as unknown or as not given.
-3. What the user never gave stays marked: a part of the opening line that the
+3. What the user never gave stays marked: a part of that opening that the
    conversation did not give stands as not given by the user (as the plan's assumption
    or as a question to them, in any words), not as something the user said, and the
    assistant's remaining assumptions are listed as its own, not presented as the user's decisions.
