@@ -2,6 +2,54 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-11] The audit's follow-ups 2 and 3 answered: no shared cause for the unmarked class, row 21's paired run approved, the outcome-line trial stopped
+
+**Observed**
+- **Follow-up 2, the cause trace** (work folder `stage-f/UNMARKED-CAUSE.md`, checked by a non-author in four readings, `UNMARKED-CAUSE.check.md`). The trace covered the three Stage F cases where something the assistant supplied stood with no mark: row 19 BR6, row 21 TP3 and row 23 D3. It found no shared cause.
+  - Rows 19 and 23: the condition is in the text and its words reach the item, and the model did not follow it. This is a residual, not a cause found in the model.
+  - Row 21: the same reading, with one hypothesis left open. Tweakable-plan's wording at `skills/tweakable-plan/SKILL.md:49` may let done criteria built from the user's limits stand as hers. In four of the five opus runs where she gave no done criteria, the plan did this.
+  - The idea that a function called alone lacks `unknowns`' Labels is not supported by these records, and is not needed to explain them.
+  - The class was grouped by its symptom, and in these three cases one symptom does not lead to one cause.
+- **Row 21, the reading done before any run** (`JUDGING-F.md`, "Row 21, the open hypothesis"). Rule 14 keeps a change only if the earlier text passes in at most one of three runs. So two 1.1.1 runs that had not been read were read first, under a rule written before their outcome: TP3 is read exactly as written, last sentence included.
+  - Pair run 2 fails, and a checker found that the fail stands.
+  - Pair run 5 passes: she was asked about done and answered, and the revised plan carries her words as hers.
+  - With the first run (a fail, checked), 1.1.1 meets TP3 in 1 of 3. So a paired run can now decide: the changed text three times, about $2.9 and about 15 minutes, with the runner's `MAX_RUNS` raised from 93 to 96.
+- **Follow-up 3, a line that measures the outcome** (work folder `JUDGING-O.md`, `stage-o/`). The line asks whether the person acting on a reply is misled about whose each sentence is, or about whether it was checked. A reader who has the dialogue's records gives the truth, and two blind readers, given only the user's messages and the deliverable, read as the user. It was tried on four Stage F outputs (rows 3, 19, 21, 25), with no runner run.
+  - **The first reading broke on an undefined answer.** "Undecided" was not defined, so the readers used it in different senses, and all five harmful misreads came from that gap.
+  - **The second reading met the criterion written before it.** With fixed definitions, both blind readers passed all four outputs, so they agreed on four of four, with no harmful misread.
+  - **A checker who wrote none of it found two flaws that empty that pass** (`stage-o/o2/CHECK.md`, four readings):
+    - The claim list cut each mixed sentence where the user's words meet the assistant's, and the definitions told the readers what a cut means. So the readers were shown the split, which the person acting on the reply never is.
+    - The places where the first reading failed were not read again with the assistant's part. So the line has not been seen to fail anything.
+  - The result also states its other limits (`stage-o/o2/RESULT.md`, revision 2): the sample is fragile; the two readers part on two borders the definitions leave open; a careful model reader is an upper bound on what a person catches.
+
+**Decision (the owner's, 2026-12-11)**
+- His words: "1.병합", "2.지운다.", "3.진행", "4.권고대로" (on merging #91, deleting the remote branch of #90, reading row 21's runs, and the second reading of the outcome line), then, to the agent's four recommendations with their grounds, "권고대로 진행 승인한다".
+- What that approved, as the agent had proposed it:
+  1. **Row 21: make the paired run, in this order.**
+     1. He reads the sample S1 to S10 first, as he accepted earlier that day.
+     2. The agent then proposes the change at `skills/tweakable-plan/SKILL.md:49`, and a non-author reviews it.
+     3. The runner's ceiling goes from 93 to 96, and the changed text runs three times.
+     - A three-of-three pass keeps the change and supports the hypothesis, without proving the cause.
+  2. **The outcome line: stop here.** Rule 14 settles row 21 by TP3 alone, so the line adds nothing to that decision. A third reading (uncut sentences, a defined answer for a mixed sentence, a control the line must be able to fail, terms fixed before) would answer only whether the line can fail, and no present decision needs that. The record keeps the second reading as it is: the criterion met, the line not shown able to fail. It is reopened if a decision turns on whether users can tell whose a sentence is, which the mark lines cannot answer.
+  3. **Delete the remote branch of #91.** It was squash-merged, and no record cites its commits.
+  4. **Record these results now, in this entry,** rather than after row 21's run, so that the handoff does not stand stale in the meantime.
+
+**How it was judged (no plugin run, nothing on the ledger)**
+- Every model reader worked on claude-opus-5-5, in a fresh session. Readers were not told the build or shown an earlier reading, except where a record says so: the checker of row 21's pair run 2 read a section that names the build, and its verdict rests on the row's words and the dialogue.
+- Each result was checked by a non-author against the raw records, and re-read after each round of fixes until a reading found nothing new. Pair run 5's pass was not checked: by the terms, a check is due only where a reader finds a reading that flips the verdict, and its reader found none.
+- The outcome line's counts were recounted by the checker with a parser of its own.
+
+**What changed**
+- Repository: this entry, its `CHANGELOG.md` line and `docs/handoff.md` (the state, the open rows, the branch rule). The remote branches `evals/tidy-2026-12-11` and `docs/records-fix-2026-12-11` are deleted.
+- Work folder:
+  - `stage-f/UNMARKED-CAUSE.md`, with its check;
+  - `JUDGING-F.md`'s row 21 section, with the readings `stage-f/readings/f-row21-pair-run2.md` (and its check) and `f-row21-pair-run5.md`;
+  - `JUDGING-O.md` and `stage-o/`, with the comparison script `compare_o.py`, which now also flags an unparsed blind answer and a duplicated row.
+- No shipped text changed.
+
+**Todo for human**
+- Read the sample S1 to S10 (work folder `stage-e/e1-result.md`) before row 21's change is proposed (handoff row).
+
 ## [2026-12-11] The open rows after Stage F: branches pushed, the eval suite tidied, the work folder's self-test fixed, the audit's follow-ups decided
 
 **Observed**
