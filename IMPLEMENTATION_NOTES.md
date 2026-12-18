@@ -2,6 +2,19 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-18] Local branches no record cites, deleted; two that records cite by name, kept
+
+**Observed**
+- After the handoff was cut, 14 local branches stood outside its keep table. Searched by the 7-character hashes of their commits not on main, none was cited in the repository, main's commit messages or the work folder. Searched by branch name as well, two were: the work folder's `JUDGING-D.md` and `STATE.md` cite `validity-kinds-2026-12-06` for its first- and second-round states (`356c466`, `9cbacb9`) and `kinds-apart-2026-12-06` for the three changes as run (`cbbc00c`). Squash merges left those commits off main.
+- The other twelve were merged by their PRs (#35–#39, #45–#47, #58, #72, #73) or held no commit beyond main (`worktree-agent-a34b03162b6b60455`). `release-0.13.1` appears in the records only as the name of a results folder.
+
+**Decision (the owner's, 2026-12-18)**
+- His words: "권고대로, handoff PR도 같이 진행해", to the agent's recommendation to delete the twelve, keep the two in the handoff's table, and record it in a small handoff PR.
+
+**What changed**
+- Deleted, local only (tips, for recovery from the reflog while it lasts): `docs-handoff-0.13.1` `2b14334`, `docs/after-0.13.4` `49d620b`, `docs/after-1.0.3` `dca771e`, `docs/agent-report-relay` `741d310`, `docs/handoff-title-0.13.4` `cd3d869`, `docs/interactive-check-a` `5806a1d`, `interview-decided-stays-decided` `611958e`, `interview-ends-at-deliverables` `2b2ecb6`, `outcome-as-stated-as-read` `a56a118`, `release-0.13.1` `67f86e1`, `after-0170` `7ba5e9a`, `worktree-agent-a34b03162b6b60455` `c3de0d3`.
+- `docs/handoff.md`: the two branches join the keep table; the open row on the 14 is removed; the branch rule now asks for a search by branch name as well as by hash before a deletion.
+
 ## [2026-12-18] Documents agents read, cut to what they need (second of two cleanups)
 
 **Observed**
