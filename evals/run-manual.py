@@ -923,6 +923,8 @@ def main():
     parser.add_argument("--budget-fraction", type=float, metavar="F",
                         help="skillListingBudgetFraction for the run (default budget is "
                              "0.01 of the context window); small values force overflow")
+    parser.add_argument("--model", default="claude-opus-5-5",
+                        help="model under test when a case sets none (default: claude-opus-5-5, enough for judging runs under rule 14; 'default' leaves the CLI default)")
     parser.add_argument("--effort", default="high",
                         help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
@@ -969,6 +971,7 @@ def main():
               "budget_fraction": args.budget_fraction,
               "isolated_config": bool(crowd_root) or not args.own_config,
               "effort": None if args.effort == "default" else args.effort,
+              "model": None if args.model == "default" else args.model,
               "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "cases": []}
 
@@ -976,6 +979,8 @@ def main():
         if args.timeout:
             case["timeout_seconds"] = args.timeout
         case["effort"] = None if args.effort == "default" else args.effort
+        if not case["model"] and args.model != "default":
+            case["model"] = args.model
         runs = args.runs or case["runs"]
         print("\n=== %s (%d run(s) x %d arm(s))" % (case["name"], runs, len(arms)))
         entry = {"name": case["name"], "description": case["description"],

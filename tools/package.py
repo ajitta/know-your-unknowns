@@ -49,7 +49,6 @@ SHIPPED_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".svg"}
 RESOURCE_RE = re.compile(r"(?<![\w/.-])((?:references|assets|scripts)/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)\b")
 PROJECT_FILES = {"IMPLEMENTATION_NOTES.md", "DEVIATIONS.md", "CHANGELOG.md", "CLAUDE.md",
                  "AGENTS.md", ".gitignore"}
-PROJECT_PREFIXES = (".unknowns/",)
 FILE_PATH_RE = re.compile(r"(?!/)[\w .<>/$+-]+\.[A-Za-z0-9]+(?:#[\w-]+)?")
 
 
@@ -198,7 +197,7 @@ def validate_markdown_paths(skill_name, files, skill_body):
                      if not re.match(r"[a-z]+:|#|/", link))
         for rel in sorted(paths):
             rel = rel.split("#", 1)[0]
-            if posixpath.normpath(rel) in PROJECT_FILES or posixpath.normpath(rel).startswith(PROJECT_PREFIXES):
+            if posixpath.normpath(rel) in PROJECT_FILES:
                 continue
             candidates = {posixpath.normpath(prefix + rel),
                           posixpath.normpath(posixpath.dirname(path) + "/" + rel)}

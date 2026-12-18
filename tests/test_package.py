@@ -260,7 +260,7 @@ class PackageTest(unittest.TestCase):
         skill = ROOT / "skills" / "tweakable-plan"
         resource = "skills/tweakable-plan/references/check.md"
         for pointer in ("`docs/missing.md`", "`missing.md`", "`references/missing.md`",
-                        "[missing](missing.md)", "`../outside.md`", "`.unknowns/../missing.md`",
+                        "[missing](missing.md)", "`../outside.md`",
                         "`docs/missing file$.md`"):
             with self.subTest(pointer=pointer):
                 changed = dict(self.files)
@@ -270,7 +270,7 @@ class PackageTest(unittest.TestCase):
         changed = dict(self.files)
         changed[resource] = b"Read `guide.md`, `docs/guide.md` and `../SKILL.md`.\n"
         changed[resource] += b"Also read `docs/guide file$.md`.\n"
-        changed[resource] += b"Use `.unknowns/2026-01-01-quiz-x-key.md`, `IMPLEMENTATION_NOTES.md`, `DEVIATIONS.md`, `CHANGELOG.md`, `CLAUDE.md` and `.gitignore` for project records.\n"
+        changed[resource] += b"Use `IMPLEMENTATION_NOTES.md`, `DEVIATIONS.md`, `CHANGELOG.md`, `CLAUDE.md` and `.gitignore` for project records.\n"
         changed["skills/tweakable-plan/references/guide.md"] = b"Guide.\n"
         changed["skills/tweakable-plan/docs/guide.md"] = b"Guide.\n"
         changed["skills/tweakable-plan/docs/guide file$.md"] = b"Guide.\n"
