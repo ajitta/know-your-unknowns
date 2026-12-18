@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **tweakable-plan: an outcome or done criterion the plan builds from the user's words in another role is the plan's assumption until confirmed (2026-12-18, owner's word on the wording; undecided until its paired run).** Three sentences in the document's opening section: words the user gave as one of the three items, or as a decision, a certainty or an assumption, keep their standing where the plan commits them to no more and nothing else; an item built from them that commits to more or to something else, including an outcome or a done criterion made from words not given as that item, stands as the plan's assumption. Aimed at row 21's TP3, where done criteria built from the user's limits stood labelled as hers. Reviewed by a non-author in four readings; three runs of the changed text are judged under rule 14 before it can be kept.
+
 ### Changed (developer-only)
 
 - **The handoff's branch rule brought up to the remote (2026-12-18, owner's word; no run).** The remote branches of #90 and #91, deleted on 2026-12-11 and pushed back the same day, and the branch of #92 are listed as kept on the remote, since the records cite their commits.
