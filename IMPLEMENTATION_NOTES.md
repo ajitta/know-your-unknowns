@@ -2,6 +2,22 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-18] The handoff's branch rule brought up to the remote: three branches the records cite are kept there
+
+**Observed**
+- The handoff (the 2026-12-11 audit follow-up bullet and the branch rule) said the remote branches of #90 and #91 were deleted and kept only locally. The remote holds both, and also `docs/row21-o2-2026-12-11`, the branch of #92 (`git ls-remote`, 2026-12-18).
+- The work folder's `STATE.md` ("Open rows after Stage F") records why: on the owner's word "2 권고대로" (2026-12-11), both deleted branches were pushed back; #92 was merged on "1 병합"; its branch stays on the remote because `stage-o/o2/RECORDS-CHECK.md` cites its commit `449271f`. The same file asked for the handoff to be fixed in the next repository PR. What was put to him with "2 권고대로" is not recorded beyond that.
+- `stage-o/o2/RECORDS-CHECK.md` also cites `7c4f605` of that branch.
+
+**Decision (the owner's, 2026-12-18)**
+- His words: "handoff 브랜치 수정 PR 진행해", to the agent's recommendation to correct the branch rule in a small documents PR now rather than with row 21's change.
+
+**What changed**
+- `docs/handoff.md`: the 2026-12-11 bullet and the branch rule now say the two branches were pushed back (right after #92 was merged, by the remote's reflog), list `docs/row21-o2-2026-12-11` among the kept branches, and name the five branches outside `main` kept on the remote. The rule's opening no longer says such commits are on local branches only.
+- `CHANGELOG.md`: one developer-only line under `[Unreleased]`. Row 21's open row points to a reading sheet for S1 to S10 in the work folder (`stage-e/s1-s10-reading-sheet.md`, written the same day on his word "S1~S10 읽기 시트 만들어 주고"; not checked by a non-author).
+- A non-author checked the diff against the remote, the branches, the work folder and `STATE.md`: no fact was wrong; two unclear sentences in the handoff and three smaller points were fixed. The fixes were not read again.
+- This entry. It closes the 2026-12-11 entry's **Todo for human** "Whether to push the two deleted remote branches back". No shipped text changed.
+
 ## [2026-12-11] The audit's follow-ups 2 and 3 answered: no shared cause for the unmarked class, row 21's paired run approved, the outcome-line trial not adopted
 
 **Observed**
