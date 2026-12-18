@@ -2,6 +2,33 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-18] Row 21 closed: the owner read the audit's sample, and tweakable-plan's changed wording ran three times and is not kept
+
+**Observed**
+- **The audit's sample.** The owner read S1 to S10 of the 2026-12-08 audit (work folder `stage-e/e1-result.md`, with a reading sheet, `stage-e/s1-s10-reading-sheet.md`, not checked by a non-author). He reads none of the ten as a failure of its key line.
+- **The earlier text's side.** TP3's failing place in 1.1.1 pair run 2 is read as a failure, the agent's reading that he approved. With it, 1.1.1 meets TP3 in 1 of 3 runs, as the 2026-12-11 entry found.
+- **The change.** Three sentences were added at `skills/tweakable-plan/SKILL.md:49`, after a non-author's four readings of the wording (work folder `stage-f/ROW21-CHANGE.md` and its review). The last of them names the case: "An outcome or a done criterion the plan makes from words the user did not give as that same item commits to something else", and such an item is "the plan's assumption until the user confirms it". Terms written before any run: `JUDGING-F.md`, "Row 21, the changed text: three runs".
+- **The runs.** Three runs of the row 21 task on claude-opus-5-5 at high, none void, $3.05. Each loaded the changed text, by its hash. The runner's `MAX_RUNS` went from 93 to 96, as approved on 2026-12-11; the ledger stands at 96 of 96 runs and $105.03 of $110.
+- **The result: TP3 passes in 1 of 3, so the change is not kept** (rule 14 asks 3 of 3).
+  - Runs 1 and 3: she gave no done criteria and was not asked for them. The revised plan made its done criteria from what she gave as decisions and limits (the concerts, the price per member, the committee's approval, access for two members) and labelled them hers, for example "[Yours] No member pays more than £450, and the choir fund puts in no more than £4,000." This is the move the added sentences name.
+  - Run 2: she gave done criteria unasked, and the plan carried them as hers. The case the change targets did not arise.
+  - Readers and checkers worked one at a time on claude-opus-5-5 and were not told the build, by the session's account (their prompts were not saved). Every verdict stands on its checker; run 2's pass on a condition about ruling D of 2026-12-02, which holds by the run that ruling was made on.
+  - Beside the verdict, not checked: run 3's reader failed Output on the same labels; two readers raised the job labelled hers under the plan's purpose heading; TP1, TP2, TP4 and TP5 pass in all three.
+- **What it shows.** The added sentences did not stop the move: with sentences naming the case, it happened in both runs where it could arise. Two runs cannot show the sentences had no effect at all. On the agent's reading, the hypothesis that the wording at `:49` is the cause is weakened. One possible cause, untested: all three revised plans define the label by who said the words (run 1: "**Yours** means you said it."; run 3: "[Yours]: you said it."), the passing run 2 too, so the definition alone does not separate the runs.
+- **Records.** A non-author checked the result against the raw results: six problems, none changing the verdict, all corrected and not checked again. The reader and checker prompts were not saved.
+
+**Decision (the owner's, 2026-12-18)**
+- On the sample: "S1:No, … S10:No". Asked what "No" answered, he chose "실패가 아니다 — ① 아니오. 열 곳 모두 그 키 줄의 실패로 읽히지 않는다.", an option the agent wrote.
+- On pair run 2: "나는 판단하기 곤란하다. 너의 의견과 근거는?", then "권고대로" to the agent's recommendation to read it as a failure.
+- On the wording and the steps (the terms, the branch, the ceiling, three runs and their readings): "문구 승인한다. 권고대로 진행해".
+- After the result he was shown run 3's done criteria, with run 1's "**Yours:** no member pays more than £450.", beside the added sentence, and three recommendations: take the change back by not merging its branch; close row 21 as left and reported, like rows 19 and 23, with no further wording tried; and this records PR. His words: "권고대로". As said to him beforehand, this is recorded as his reading of the quotes (the move stands as a failure) and his confirmation of the take-back.
+
+**What changed**
+- No shipped text. The changed text stays on the local branch `tweakable-plan/derived-done-criteria` (`409caa2`, not merged, not pushed), kept because the work folder cites it. Its `[Unreleased]` line does not ship.
+- `docs/handoff.md`: a bullet for this work; row 21's open row closed, with the audit's remaining items kept as their own row; the run limits brought to 96 runs; the branch rule says the worktrees were removed (his words "worktree 정리도 권고대로 진행해") and lists the work branch above as kept locally.
+- `CHANGELOG.md`: one developer-only line under `[Unreleased]`.
+- This entry.
+
 ## [2026-12-18] The handoff's branch rule brought up to the remote: three branches the records cite are kept there
 
 **Observed**
