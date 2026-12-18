@@ -222,7 +222,7 @@ class MultiturnGradingTest(unittest.TestCase):
     def test_tool_used_counts_selected_replies(self):
         data = transcript("a", "b")
         data["turns"][3]["tool_calls"] = [
-            {"name": "Write", "input": {"file_path": ".unknowns/2026-01-01-quiz-x-key.md"}}]
+            {"name": "Write", "input": {"file_path": "notes/2026-01-01-quiz-x-key.md"}}]
         grader = {"type": "tool_used", "tool": "Write", "input_match": "quiz-[^\"]*-key\\.md",
                   "turn": "all", "name": "k"}
         self.assertTrue(mt.grade_mechanical(grader, data)[0])

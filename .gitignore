@@ -10,8 +10,5 @@ CLAUDE.local.md
 .claude/settings.local.json
 .claude/superclaude/
 
-# Runtime output written by the plugin's own skills
-.unknowns/
-
 # Built skill zips for the Claude Desktop / web upload
 dist/

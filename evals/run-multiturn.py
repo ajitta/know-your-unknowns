@@ -789,6 +789,7 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
     transcript = {
         "case": case["name"],
         "arm": arm,
+        "user_model": user_model,
         "isolated_config": not OWN_CONFIG,
         "plugin_dir": plugin_dir if arm == "with" else None,
         "stop_reason": stop_reason,
@@ -1024,13 +1025,14 @@ def judge_run(run_dir, claude_bin, model, force=False):
             if not force and before.get("judged") \
                     and before.get("criteria") == entry.get("criteria") \
                     and before.get("focus", "transcript") == focus:
-                for key in ("passed", "judged", "judge_raw", "explanation"):
+                for key in ("passed", "judged", "judge_raw", "explanation", "judge_model"):
                     entry[key] = before.get(key)
                 continue
             verdict, raw = judge_grader(entry.get("criteria", ""), transcript, claude_bin,
                                         model, focus)
             entry["passed"] = verdict
             entry["judged"] = verdict is not None
+            entry["judge_model"] = model
             entry["judge_raw"] = raw
             entry["explanation"] = ("judge: %s" % ("PASS" if verdict else "FAIL")
                                     if verdict is not None else "unjudged (no OVERALL line)")
@@ -1124,13 +1126,17 @@ def main(argv=None):
     parser.add_argument("--timeout", type=int, help="override timeout_seconds (per reply)")
     parser.add_argument("--arm", choices=["with", "without", "both"], default="with")
     parser.add_argument("--plugin-dir", help="plugin root (default: repository plugins/unknowns/)")
+    parser.add_argument("--model", default="claude-opus-5-5",
+                        help="model under test when a case sets none (default: claude-opus-5-5, enough for judging runs under rule 14; 'default' leaves the CLI default)")
     parser.add_argument("--effort", default="high",
                         help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
     parser.add_argument("--own-config", action="store_true",
                         help="run in your own Claude config instead of a fresh one: the account's connectors and your installed plugins are loaded and the run can use them")
-    parser.add_argument("--user-model", help="model for the simulated user (default: CLI default)")
-    parser.add_argument("--judge-model", help="model for the judge (default: CLI default)")
+    parser.add_argument("--user-model", default="claude-opus-5-5",
+                        help="model for the simulated user (default: claude-opus-5-5; 'default' leaves the CLI default)")
+    parser.add_argument("--judge-model", default="claude-opus-5-5",
+                        help="model for the judge (default: claude-opus-5-5; 'default' leaves the CLI default)")
     parser.add_argument("--jobs", type=int, default=1, help="conversations run in parallel")
     parser.add_argument("--out", help="results directory (default: evals/results/multiturn-<ts>)")
     parser.add_argument("--force", action="store_true",
@@ -1154,6 +1160,8 @@ def main(argv=None):
     global OWN_CONFIG
     OWN_CONFIG = args.own_config
     args.claude_bin = shutil.which(args.claude) or args.claude
+    args.user_model = None if args.user_model == "default" else args.user_model
+    args.judge_model = None if args.judge_model == "default" else args.judge_model
     if args.judge_dir:
         if shutil.which(args.claude) is None and not os.path.exists(args.claude):
             raise SystemExit("claude binary not found: %s" % args.claude)
@@ -1190,6 +1198,8 @@ def main(argv=None):
     os.makedirs(out_dir, exist_ok=True)
     for case in cases:
         case["effort"] = None if args.effort == "default" else args.effort
+        if not case["model"] and args.model != "default":
+            case["model"] = args.model
     arms = ["with", "without"] if args.arm == "both" else [args.arm]
     jobs = [(case, arm, index, out_dir, args, plugin_dir)
             for case in cases for arm in arms

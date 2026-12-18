@@ -2,7 +2,7 @@
 
 This directory holds the cases that check whether the `unknowns` plugin's skills load when they should, stay quiet when they should, and return what they promise. They are for developers only: nothing here is copied into the installed plugin.
 
-There are two kinds of case. Single-turn cases (one folder per case, each with a `prompt.md`) are run by `run-manual.py`. Multi-turn cases under `multiturn/` play a whole conversation against a simulated user and are run by `run-multiturn.py`. `--verify` on either runner prints the current count: 133 single-turn and 20 multi-turn cases, with 297 and 72 graders, on 2026-12-09. Earlier counts are in the `CHANGELOG.md` entries that changed them.
+There are two kinds of case. Single-turn cases (one folder per case, each with a `prompt.md`) are run by `run-manual.py`. Multi-turn cases under `multiturn/` play a whole conversation against a simulated user and are run by `run-multiturn.py`. `--verify` on either runner prints the current count: 133 single-turn and 20 multi-turn cases, with 296 and 72 graders, on 2026-12-18. Earlier counts are in the `CHANGELOG.md` entries that changed them.
 
 The runners score the mechanical graders themselves. An `llm` grader needs a judge: `run-multiturn.py --judge` runs one for the multi-turn cases, while `run-manual.py` writes the single-turn rubrics out for a judge or a person to read.
 
@@ -27,10 +27,10 @@ Everything here was first written against the texts of 0.17.0 and earlier, texts
 - **The cases are task material.** The fourteen cases named for the removed `unknowns-loop` skill were renamed at 1.0.0 (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`, `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`, `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word; their scenarios did not change. Since 2026-12-11 the case descriptions speak of the current texts; grader file names that a dated record cites, and those of weight-0 graders, still name steps of the pre-1.0 texts. What a grader judges is in its body.
 - **A grader that judges a step only an earlier text gave has `weight: 0`.** When such a step, order, count or fixed wording is missing, that is no fault of the current texts, so the grader is judged and reported but adds nothing to the score. It stays as a record of where behaviour differs from the earlier texts. `run-manual.py` leaves weight-0 graders out of the score; `run-multiturn.py` lists them marked `[weight 0: reported, not scored]`.
 - **Graders quote the current texts.** On 2026-12-08 every scored grader that quoted a sentence no current text holds was changed to quote the current sentence. Graders at weight 0 that point at old step numbers ("step 2b", "step 4c") were left as they are.
-- **Both runners default to `--effort high`.** Records before 1.0.0 used medium.
-- **How descriptions route.** Only the description of `unknowns` quotes the word "unknowns". A function without a label ends its description with "Use only when the unknowns skill runs it."; the five with a label end with `Use only on "<label>" or when the unknowns skill runs it.` A `trigger-en-<function>` case entered by the word therefore loads `unknowns`, and `--verify` looks for the word in that skill's description.
+- **Both runners default to `--effort high` and `--model claude-opus-5-5`** (from 2026-12-18; a case's own `model:` wins). `run-multiturn.py` also defaults `--user-model` and `--judge-model` to claude-opus-5-5. Pass `default` to any of these to leave the CLI's own default. The model under test is read from the run's stream and recorded, and the multi-turn records name the simulated user's model (`transcript.json`) and, on each judged grader, the judge's (`result.json`; a verdict reused from an older run keeps what it had, which is nothing for runs before 2026-12-18). With `default` the record holds `null`. Records before 1.0.0 used medium effort; runs before 2026-12-18 set the model through `ANTHROPIC_MODEL` or left the CLI default.
+- **How descriptions route.** Only the description of `unknowns` quotes the word "unknowns". A function without a label ends its description with "Use only when the unknowns skill runs it."; the five with a label end with `Use only on "<label>" or when the unknowns skill runs it.` A `trigger-en-<function>` case entered by the word should therefore load `unknowns` as well as the function, and `--verify` looks for the word in that skill's description. Its `fires-unknowns-<function>` grader checks only that the function loaded, so read from the run's record (the Skill calls) whether `unknowns` loaded too.
 
-The grader count on 2026-12-09, read from the frontmatter: 369 graders, of which 223 are scored, 44 are at weight 0 and 102 are display-only Skill indicators.
+The grader count on 2026-12-18, read from the frontmatter: 368 graders, of which 222 are scored, 44 are at weight 0 and 102 are display-only Skill indicators.
 
 ### The sort of the graders (2026-12-02)
 
@@ -223,7 +223,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
   | `behavior-deviation-log-appends-to-file` | the deviation record is written to `IMPLEMENTATION_NOTES.md` with its fields filled, not only summarised in chat |
   | `behavior-blindspot-labels-evidence-status` | findings say how each is known, and nothing about a repository nobody has seen is labelled as read |
   | `behavior-prototypes-asks-contrast-on-skip` | a skipped version leads to a question about what would have made it worth taking (records behaviour only) |
-  | `behavior-tweakable-plan-opens-with-done-criteria` | the done criteria come first in the plan, marked as not set when the user supplied none, and the alternatives to each decision are lettered (scored, weight 0.5) |
+  | `behavior-tweakable-plan-opens-with-done-criteria` | the done criteria come first in the plan, marked as not set when the user supplied none, and each decision the plan chose lists its alternatives with why each was turned down (scored, weight 0.5) |
   | `behavior-buy-in-relays-reviewer` | what the independent-reviewer found, and its judgement of the outcome, end up in the buy-in doc |
 
 - **Cases from the second rule-based review (18)**, 2026-11-10. Each was made to decide one open question before a text was changed, and `IMPLEMENTATION_NOTES.md` (2026-11-10) holds the rule, the results and the decision for each. They include: a test that fails partway through a task; a user who wants to skip the investigation; reporting deviations and wrapping up; a renamed public interface, and a difference no plan mentioned; blindspot ruling on every assumption; brainstorm discovering a module nobody uses; a quiz on submitted work; a deep interview; buy-in coming across a deviation record for non-code work; the scout verifying a pinned library version.
@@ -258,7 +258,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
 
 - **`type: tool_used`, `tool: Skill`, no `arm:`.** A routing indicator that is shown and never scored, in either arm, so on its own it cannot shift Δ. Every case therefore carries an outcome grader as well, and that one counts.
 - **`min: 0` + `max: 0` + `arm: both`.** The form of a must-not-fire guard. Without the plugin the skill does not exist and the guard passes automatically, so for a negative case the difference between arms comes from the outcome grader next to it.
-- **`weight: 0.5`.** A secondary check tied to wording in a `SKILL.md`, such as a heading or a numbering habit. Always paired with an outcome grader, which is the primary.
+- **`weight: 0.5`.** A secondary check, always paired with an outcome grader, which is the primary.
 - **`min: 0` + `weight: 0` on a `tool_used` grader whose tool is not Skill.** An indicator shown and not scored, needed because the runner's display-only form applies to `tool: Skill` alone. Examples: `spawns-unknowns-scout` (in `behavior-blindspot-scout-assumption-verdicts`, `behavior-blindspot-scout-many-contracts`, `behavior-brainstorm-scout-inventory-monorepo`), `reads-the-log` (in `behavior-quiz-finds-noncode-log`), and `spawns-a-subagent` (in the unnamed agent requests).
 - **`weight: 0` on an `llm` grader.** Judged and shown, never scored. This covers the step graders described under "The sort of the graders", the scout-path graders of the two too-much-to-read cases (which pass if the scout never ran), and `packet-leaves-out-producer-summary` in `behavior-buy-in-reviewer-packet-from-conversation`, whose miss is recorded separately.
 
@@ -271,7 +271,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
 
 ## Recording results
 
-Figures from a release check belong in that version's **Checked** section of `CHANGELOG.md`, and anything left unmeasured under **Not measured**. Raw output remains in `evals/results/`, which is not committed. New files and new `IMPLEMENTATION_NOTES.md` entries are written in English; Korean records already in the repository are kept, edits inside them (freeze banners too) follow their language, and `docs/handoff.md`, the owner's document, stays in Korean.
+Figures from a release check belong in that version's **Checked** section of `CHANGELOG.md`, and anything left unmeasured under **Not measured**. Raw output remains in `evals/results/`, which is not committed. New files and new `IMPLEMENTATION_NOTES.md` entries are written in English; Korean records already in the repository are kept, edits inside them follow their language, and `docs/handoff.md`, the owner's document, stays in Korean.
 
 A record names at least the model and effort, the CLI version, which path ran, each case's score, the Δ against the no-plugin arm when that arm ran, and what went unmeasured. The run's `evals/results/*/summary.md` already gives method, arms, config and mechanical scores; the CLI version and Δ are added by hand.
 
