@@ -10,7 +10,7 @@ There are two ways to run the cases. The CLI's own runner, `claude plugin eval`,
 
 | path | command | judges `llm` rubrics? | status |
 |---|---|---|---|
-| A — the CLI's own runner | `claude plugin eval --help` (below) | yes, with a judge model | not tried on this layout |
+| A — the CLI's own runner | `claude plugin eval` on a copy (below) | yes, with a judge model | works on a copy outside the repository (2026-12-21) |
 | B — headless by hand | `python3 evals/run-manual.py` | no; writes them out for a person | works |
 
 On path B the case files come from this repository and the plugin under test is the generated `plugins/unknowns/`.
@@ -69,13 +69,25 @@ The generated `plugins/unknowns/.claude-plugin/plugin.json` carries no eval conf
 
 ## Path A — `claude plugin eval`
 
-The plugin to test is `plugins/unknowns/`; the cases are in the repository's `evals/`. The CLI's `--eval-dir` names a directory below the plugin, and this repository keeps the cases outside the plugin folder. Whether the CLI can be pointed at a suite outside the plugin has not been checked, so no working command is claimed here.
+The plugin to test is `plugins/unknowns/`; the cases are in the repository's `evals/`. The CLI takes its cases only from below the plugin: `--eval-dir ../../evals` fails with "--eval-dir must stay inside the plugin root (no ..)" (CLI 2.1.353). So path A runs on a copy outside the repository, with `evals/` placed inside the copy; the generated plugin in the repository is never given eval files. From the repository root, in Git Bash:
 
 ```bash
-claude plugin eval --help
+W="<a folder outside the repository>"
+cp -r plugins/unknowns "$W/unknowns"
+mkdir -p "$W/unknowns/evals"
+for d in evals/*/; do n=$(basename "$d"); [ "$n" = results ] || [ "$n" = multiturn ] && continue; cp -r "$d" "$W/unknowns/evals/$n"; done
+ENABLE_CLAUDEAI_MCP_SERVERS=false claude plugin eval "$W/unknowns" --case 'trigger-*' --runs 1 -j 4 \
+  --model claude-opus-5-5 --judge-model claude-opus-5-5 --no-publish --trust-plugin \
+  --max-cost-usd 30 --threshold 0 --json "$W/trigger.json"
 ```
 
-Use path B. Before trying path A some day: check that the installed CLI supports an external suite, include a baseline arm without the plugin, grant writing tools only to cases that need them, and keep results private unless asked otherwise. Do not copy eval files into the generated plugin to make discovery work.
+- **Arms.** A plugin found by path gets a baseline arm without it by default (`--ablation with-without`), and a `tool_used: Skill` grader then counts as an indicator that the plugin fired, not toward the score.
+- **Models.** Pin both: the judge defaults to haiku, below the owner's model floor. The CLI has no effort flag, so these runs use the CLI's default effort, unlike the `--effort high` of path B; figures from the two paths are not comparable on that ground alone.
+- **Isolation.** By the CLI's documentation each run gets a temporary home, working directory and configuration with only the plugin loaded; it does not name claude.ai connectors, hence `ENABLE_CLAUDEAI_MCP_SERVERS=false`.
+- **Cases that need tools or files.** Cases with `case.yaml` need `--scaffold` to lay out their files, and cases whose `allowed_tools` include Bash, Write or Edit need `--allow-tools`; neither was tried.
+- **Reports** go to `<copy>/evals/results/<timestamp>/`; `--no-publish` keeps the HTML report off claude.ai.
+
+The first runs (a one-case smoke and the 22 `trigger-*` cases, $10.91) are in `IMPLEMENTATION_NOTES.md` 2026-12-21.
 
 ## Path B — manual headless
 
@@ -110,7 +122,7 @@ claude -p "<prompt body from prompt.md>" --output-format stream-json --verbose \
 
 **Input material.** When a case needs actual files, such as a repository under review or a report and its records, they sit in `files/`, and `case.yaml` names a `place-files.sh` under `context: scaffold_script:` (the CLI's own convention; `claude plugin eval --scaffold` executes it). Before the run, `run-manual.py` executes that script with bash inside the run's fresh cwd. Scripts can create git history too: the independent-reviewer code case commits the change to be reviewed so it sits at `HEAD~1..HEAD`. Whatever an agent spawned during the run reports is saved as `agent_reports` next to `last_message`, letting a `focus: trace` grader judge the agent's own findings rather than how the caller retold them.
 
-Results are written to `evals/results/manual-<timestamp>/`: a `manual-result.json`, plus a `summary.md` listing every rubric that still needs a verdict. `manual-result.json` does not record a grader's `focus`; read it from the grader file's frontmatter, and for `focus: trace` give the judge the Agent tool-call inputs, which `manual-result.json` keeps under `tool_calls`.
+Results are written to `evals/results/manual-<timestamp>/`: a `manual-result.json`, plus a `summary.md` listing every rubric that still needs a verdict. Graders read `last_message`, the run's final text; `reply_texts` keeps every text of the reply in order (none from a spawned agent), so a document drafted before a closing note can still be read (from 2026-12-21; older results have only `last_message`). `manual-result.json` does not record a grader's `focus`; read it from the grader file's frontmatter, and for `focus: trace` give the judge the Agent tool-call inputs, which `manual-result.json` keeps under `tool_calls`.
 
 ## Multi-turn cases — `run-multiturn.py`
 

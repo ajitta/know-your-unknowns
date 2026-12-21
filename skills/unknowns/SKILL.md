@@ -95,7 +95,7 @@ A host that can start agents offers two: `unknowns-scout` reads sources too big 
 - **Keep your verdict from a checker.** Once a checker has the producer's conclusion, it checks the story told about the work instead of the work.
 - **Pass the report on whole.** The user sees an agent's report only through you, so whatever you drop or rephrase never reaches them. Carry every finding with how it is known, and everything the agent left unread, unchecked or unsettled; where you omit something, name it and give your reason.
 
-If no agent can be started, you do the reading and the checking. Where the work under check is your own, say openly that this is the producer checking itself.
+If no agent can be started, you do the reading. When `independent-reviewer` cannot be started, you do the checking. Where the work under check is your own, say openly that this is the producer checking itself.
 
 ## The ten functions
 

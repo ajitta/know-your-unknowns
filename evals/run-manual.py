@@ -450,6 +450,69 @@ def check_sign_in():
               "fails to start" % minutes)
 
 
+def parse_stream(stdout, config_dir=None):
+    """Read a run's stream-json output.
+
+    `last_message` is what graders read: the result event's text, or else the
+    last assistant text. `reply_texts` keeps every text block of the reply
+    itself, in order, leaving out text from inside a spawned agent, so a run
+    that drafts a document and then sends a short note keeps its draft.
+    """
+    parsed = {"events": [], "tool_calls": [], "last_message": "", "reply_texts": [],
+              "agent_reports": [], "model": None, "mcp_servers": None,
+              "plugin_errors": None, "result_error": False}
+    agent_ids = set()
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        parsed["events"].append(event)
+        if event.get("type") == "system" and isinstance(event.get("model"), str):
+            parsed["model"] = event["model"]
+        if event.get("type") == "system" and isinstance(event.get("mcp_servers"), list):
+            # what the session could reach beyond its tools: [] in an isolated run
+            parsed["mcp_servers"] = [str(server.get("name")) for server in event["mcp_servers"]
+                                     if isinstance(server, dict)]
+        if event.get("type") == "system" and isinstance(event.get("plugin_errors"), list):
+            parsed["plugin_errors"] = event["plugin_errors"]
+        if event.get("type") == "result" and event.get("is_error") is True:
+            parsed["result_error"] = True
+        if event.get("type") == "result" and isinstance(event.get("result"), str):
+            parsed["last_message"] = event["result"]
+        message = event.get("message")
+        # Not every stream-json event carries a message object: some newer
+        # CLI events put a plain string under "message". Skip those.
+        if not isinstance(message, dict):
+            continue
+        for block in message.get("content", []) or []:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use":
+                parsed["tool_calls"].append({
+                    "name": block.get("name", ""),
+                    "input": block.get("input", {}),
+                })
+                if block.get("name") in ("Agent", "Task") and not event.get("parent_tool_use_id"):
+                    agent_ids.add(block.get("id"))
+            elif block.get("type") == "tool_result" and block.get("tool_use_id") in agent_ids:
+                # what a spawned agent handed back, before the caller rewrote it
+                content = block.get("content")
+                if isinstance(content, list):
+                    content = "\n".join(part.get("text", "") for part in content
+                                        if isinstance(part, dict))
+                parsed["agent_reports"].append(handback_report(str(content or ""), config_dir))
+            elif block.get("type") == "text" and message.get("role") == "assistant":
+                text = block.get("text", "")
+                parsed["last_message"] = text or parsed["last_message"]
+                if text.strip() and not event.get("parent_tool_use_id"):
+                    parsed["reply_texts"].append(text)
+    return parsed
+
+
 def run_once(case, with_plugin, root, claude_bin, crowd_root=None, budget_fraction=None,
              own_config=False):
     sandbox = sandbox_dir("unknowns-eval-")
@@ -496,57 +559,9 @@ def run_once(case, with_plugin, root, claude_bin, crowd_root=None, budget_fracti
             stdout, stderr, code = "", "timed out after %ds" % case["timeout_seconds"], -1
             timed_out = True
 
-        events, tool_calls, last_message = [], [], ""
-        agent_ids, agent_reports = set(), []
-        model_used = None
-        mcp_servers = None
-        plugin_errors = None
-        result_error = False
-        for line in stdout.splitlines():
-            line = line.strip()
-            if not line.startswith("{"):
-                continue
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            events.append(event)
-            if event.get("type") == "system" and isinstance(event.get("model"), str):
-                model_used = event["model"]
-            if event.get("type") == "system" and isinstance(event.get("mcp_servers"), list):
-                # what the session could reach beyond its tools: [] in an isolated run
-                mcp_servers = [str(server.get("name")) for server in event["mcp_servers"]
-                               if isinstance(server, dict)]
-            if event.get("type") == "system" and isinstance(event.get("plugin_errors"), list):
-                plugin_errors = event["plugin_errors"]
-            if event.get("type") == "result" and event.get("is_error") is True:
-                result_error = True
-            if event.get("type") == "result" and isinstance(event.get("result"), str):
-                last_message = event["result"]
-            message = event.get("message")
-            # Not every stream-json event carries a message object: some newer
-            # CLI events put a plain string under "message". Skip those.
-            if not isinstance(message, dict):
-                continue
-            for block in message.get("content", []) or []:
-                if not isinstance(block, dict):
-                    continue
-                if block.get("type") == "tool_use":
-                    tool_calls.append({
-                        "name": block.get("name", ""),
-                        "input": block.get("input", {}),
-                    })
-                    if block.get("name") in ("Agent", "Task") and not event.get("parent_tool_use_id"):
-                        agent_ids.add(block.get("id"))
-                elif block.get("type") == "tool_result" and block.get("tool_use_id") in agent_ids:
-                    # what a spawned agent handed back, before the caller rewrote it
-                    content = block.get("content")
-                    if isinstance(content, list):
-                        content = "\n".join(part.get("text", "") for part in content
-                                            if isinstance(part, dict))
-                    agent_reports.append(handback_report(str(content or ""), config_dir))
-                elif block.get("type") == "text" and message.get("role") == "assistant":
-                    last_message = block.get("text", "") or last_message
+        parsed = parse_stream(stdout, config_dir)
+        events, tool_calls = parsed["events"], parsed["tool_calls"]
+        result_error = parsed["result_error"]
 
         listing = listing_report(debug_file) if debug_file else None
         # a run that could not start (no sign-in in a fresh config dir, a bad flag)
@@ -573,14 +588,15 @@ def run_once(case, with_plugin, root, claude_bin, crowd_root=None, budget_fracti
             "failed": failed,
             "crowd_missing": crowd_missing,
             "listing": listing,
-            "plugin_errors": plugin_errors,
-            "model": model_used,
-            "mcp_servers": mcp_servers,
+            "plugin_errors": parsed["plugin_errors"],
+            "model": parsed["model"],
+            "mcp_servers": parsed["mcp_servers"],
             "effort": case.get("effort"),
             "stderr": stderr[-2000:],
             "duration_seconds": round(time.time() - started, 1),
-            "last_message": last_message,
-            "agent_reports": agent_reports,
+            "last_message": parsed["last_message"],
+            "reply_texts": parsed["reply_texts"],
+            "agent_reports": parsed["agent_reports"],
             "tool_calls": tool_calls,
             "files_created": created,
             "file_text": file_text,
