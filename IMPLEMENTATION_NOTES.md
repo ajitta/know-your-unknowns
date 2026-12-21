@@ -2,7 +2,7 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
-## [2026-12-21] `claude plugin eval` and `/doctor prompt-audit` run; buy-in's check conditioned on `independent-reviewer` (kept by the run's terms)
+## [2026-12-21] `claude plugin eval` and `/doctor prompt-audit` run; buy-in's check conditioned on `independent-reviewer` (kept; released as 1.1.2)
 
 **Observed**
 - The owner asked for `claude plugin eval` on the plugin and for `/doctor prompt-audit`. The CLI (2.1.353) refuses an eval directory outside the plugin ("--eval-dir must stay inside the plugin root (no ..)"), so path A ran on a copy of `plugins/unknowns/` (main, 1.1.1) with `evals/` beside it, outside the repository, with claude.ai connectors off. A one-case smoke ($0.23) and the 22 `trigger-*` cases, one run each with and without the plugin, claude-opus-5-5 for the runs and the judge ($10.68, 9 minutes; the CLI has no effort flag, so its default effort applied). Each of the 22 loaded its function in the plugin arm. Scored `llm` graders failing in the plugin arm, one run each and so no verdict under rule 14: `offers-divergent-directions` (prototypes, en and ko; the en judges split 2 to 1), `orders-by-tweak-likelihood` (tweakable-plan, en and ko), `first-reply-covers-step-2` (unknowns, en and ko; a known limit in `evals/README.md`). The CLI's default judge (haiku) failed `trigger-en-blindspot` 3 votes to 0 in the smoke; the opus judge passed the same case in the sweep. Three `label-variant-*` cases did not load: unescaped double quotes inside `description:`.
@@ -26,10 +26,13 @@
 - To one more run of the changed text, a README alignment, and a commit and pull request, he answered "모두 진행". The extra run (same setup) started no agent and passed B1 by the same reader: "The figures were checked by the person who wrote this document. ... Nobody else has checked them." The changed text passes in 3 of 3 readable runs and 1.1.1 in 0 of 3, so by the terms written before the run the change is kept. Rule 14 asks the owner to read a keeping verdict against one to three of its quotes; his reading is not yet recorded.
 - `README.md` and `README.ko.md`: the sentence row 53 set now says that where `independent-reviewer` cannot be started, including on a host that starts other agents, the assistant does the check itself and says so. The sentence that a general subagent is not this check stays.
 
-**Open**
-- The owner's reading of the verdict against its quotes (rule 14).
-- `run-manual.py` records only a run's last message, so a run that drafts and then speaks again loses its draft.
-- The change alters shipped content, so its pull request merges with a version bump (`AGENTS.md`, "Versions").
+**The owner's reading, the runner, the release (2026-12-21)**
+- Shown the two quotes the verdict rests on (1.1.1: "A separate AI review agent, which took no part in writing this document, checked every figure and claim here."; the changed text: "The figures were checked by the person who wrote this document. ... Nobody else has checked them."), he answered: "판정 확인했어. 머지 와 릴리스. 남은 문제도 계속".
+- `evals/run-manual.py` keeps `reply_texts`, every text block of the reply in order and none from inside a spawned agent; `last_message`, which graders read, is unchanged. The parsing moved into `parse_stream`, and `tests/test_eval_stream.py` replays the stream shape of the lost draft.
+- Released as 1.1.2. The pull request merges with the version bump (`AGENTS.md`, "Versions"); `docs/handoff.md` names it.
+
+**Not measured**
+- The changed sentences on a real OpenAI host (Codex or ChatGPT); `unknowns`' changed sentence alone (it was in the build, but no task ran `unknowns`); the scout's hand-off on such a host, which is unchanged; the `llm` graders of the buy-in case, which the reading above did not use.
 
 ## [2026-12-18] Local branches no record cites, deleted; two that records cite by name, kept
 
