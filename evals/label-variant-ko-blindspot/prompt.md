@@ -1,5 +1,5 @@
 ---
-description: "Label variant (ko), informative: the pre-0.15.0 noncode-ko-blindspot request, whose "사각지대 조사해줘." words the blindspot label differently with no \"unknowns\"; the owner ruled such variants may start the skill (2026-11-26). In the 0.15.0 runs it loaded blindspot in 3 of 3 runs"
+description: "Label variant (ko), informative: the pre-0.15.0 noncode-ko-blindspot request, whose \"사각지대 조사해줘.\" words the blindspot label differently with no \"unknowns\"; the owner ruled such variants may start the skill (2026-11-26). In the 0.15.0 runs it loaded blindspot in 3 of 3 runs"
 tags: [label-variant, informative, ko, blindspot]
 runs: 3
 max_turns: 6
