@@ -2,6 +2,26 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-22] The health pass's rule sentences approved; the list of practices not adopted closed to additions without the owner's word
+
+**Observed**
+- The entry below lists the sentences the session wrote into the rules as its own proposals, and the handoff's table held them for the owner's word.
+- Among them, "the page wins" excepted the practices the guide lists under "Practices not adopted". No record held a ruling on those six, and nothing said who may add to the list, so a session could have set the page aside by adding a line.
+
+**Decision (the owner's, 2026-12-22)**
+- The owner's words: "권고대로 진행해", and, after that turn was interrupted before any work, "권고대로."
+- What was put to the owner, as ten numbered items with the wording before and after, and approved by those words: keep nine as they stand (rule 2; rule 6; rule 17's lead; where the reason of a kept limit may stand; rule 18's paragraph on a label said in other words; in `AGENTS.md`, that a push waits for authorization, and where a developer-only change is recorded; in the handoff, where the after-tag checks are recorded and what a session without the work folder does not do, put as one item; the prerelease exception in the release workflow). For the tenth, the exception to "the page wins", approve the six practices not adopted and add that a further one needs the owner's word.
+- These are the agent's proposals that the owner approved, not sentences the owner stated.
+
+**What changed**
+- `.claude/rules/skill-writing.md` (the precedence paragraph) and `docs/skill-authoring-guide.md` ("Practices not adopted") carry the added sentence. `AGENTS.md` points at the guide's list and is unchanged.
+- `docs/handoff.md`: the row is removed, the state says so, and the branch table no longer cites it.
+- `tweakable-plan/derived-done-criteria` (`409caa2`) is pushed to origin, on the owner's "둘 다 진행" to that and to merging this change; until then the commit was on one computer only. The handoff's branch table says so.
+- No shipped file changed; no model was run.
+
+**Left open**
+- The GitHub settings under the entry below's "Todo for human".
+
 ## [2026-12-22] A repository health pass in three rounds; the repository's own criteria audited, fixed and checked with the files
 
 **Observed**

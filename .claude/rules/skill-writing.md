@@ -8,7 +8,7 @@ paths:
 
 The first reader of a skill or agent text is a model; maintainers come second. The target is claude-fable-5-2 at effort high.
 
-Anthropic's [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) sets the standard. If one of these rules contradicts that page, the page wins and the rule here is rewritten (owner's ruling, 2026-12-08). The exceptions are the model a judging run uses, which the owner ruled, and the practices this repository does not adopt; `docs/skill-authoring-guide.md` gives both, under "Supported models and effort" and "Practices not adopted". For a practice-by-practice comparison of the page with this repository, see `docs/skill-authoring-guide.md`.
+Anthropic's [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) sets the standard. If one of these rules contradicts that page, the page wins and the rule here is rewritten (owner's ruling, 2026-12-08). The exceptions are the model a judging run uses, which the owner ruled, and the practices this repository does not adopt; `docs/skill-authoring-guide.md` gives both, under "Supported models and effort" and "Practices not adopted". Adding a practice to that second list needs the owner's word. For a practice-by-practice comparison of the page with this repository, see `docs/skill-authoring-guide.md`.
 
 How the rules divide:
 
