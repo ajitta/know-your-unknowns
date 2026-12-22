@@ -247,7 +247,10 @@ class MultiturnGradingTest(unittest.TestCase):
         self.assertTrue(mt.reply_failed(dict(base, exit_code=0)))
         self.assertFalse(mt.reply_failed(dict(base, exit_code=0, is_error=False)))
         self.assertFalse(mt.reply_failed(dict(base, text_blocks=["a real reply"])))
-        self.assertFalse(mt.reply_failed(dict(base, tool_calls=[{"name": "Read"}])))
+        # as before this test: tool calls and no text at all is a reply that died
+        self.assertTrue(mt.reply_failed(dict(base, text="", tool_calls=[{"name": "Read"}])))
+        self.assertFalse(mt.reply_failed(dict(base, text="done", text_blocks=["done"],
+                                              tool_calls=[{"name": "Read"}])))
 
     def test_stop_and_verdict_parsing(self):
         self.assertTrue(mt.parse_stop("STOP"))

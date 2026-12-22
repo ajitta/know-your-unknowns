@@ -642,13 +642,16 @@ def parse_stream(stdout):
 
 
 def reply_failed(reply):
-    """A reply that never started: the CLI reports an error and the assistant did nothing.
+    """A reply the CLI reports as an error and that holds nothing of the assistant's to grade.
 
-    The error may still arrive as text in the result event ("Not logged in"), so the
-    text is not the test; run-manual.py reads a failed run the same way.
+    That is a reply with no text at all, or one whose only text is the result event's
+    ("Not logged in") with no assistant text and no tool call behind it. A reply with
+    assistant text is graded even when the CLI then reports an error; run-manual.py
+    is stricter there and fails any errored run that made no tool call.
     """
-    return bool((reply["exit_code"] != 0 or reply["is_error"])
-                and not reply["text_blocks"] and not reply["tool_calls"])
+    if not (reply["exit_code"] != 0 or reply["is_error"]):
+        return False
+    return not reply["text"].strip() or (not reply["text_blocks"] and not reply["tool_calls"])
 
 
 def assistant_turn(case, claude_bin, plugin_dir, sandbox, message, session_id, timeout,
