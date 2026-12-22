@@ -105,7 +105,7 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 | Practice | Status | Note |
 |---|---|---|
 | Only what the model does not already know | covered | Rules 6 and 17. |
-| No time-sensitive information | covered | No skill or agent text carries a date. |
+| No time-sensitive information | covered | No skill or agent text carries a date (`tests/test_portability.py` refuses a year in any of the thirteen). |
 | One term per concept | covered | Rule 9 gives each thing one name across all thirteen texts. |
 | One default rather than a menu | covered | Each text returns one stated thing; where the way is open it gives grounds, not a list of options. |
 | Concrete examples; templates only as strict as needed | covered | Examples stay short and are never taken from a case that judges the text (rule 6). Labels are fixed while layout is free. Only deviation-log has a template: its entry layout, shown in a code block and marked as a default. |

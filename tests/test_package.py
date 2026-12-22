@@ -68,16 +68,18 @@ class PackageTest(unittest.TestCase):
                         self.assertEqual(set(fields) - pkg.ALLOWED_KEYS, set(), (name, member))
 
     def test_generated_skills_copy_their_source_folders(self):
-        # No shared references are vendored: each generated skill is its source folder.
+        # Read from plugins/unknowns/ on disk. No shared references are vendored, and
+        # claude-code/skill-frontmatter.json adds a key to no skill, so each generated
+        # skill folder is its source folder; a skill that gains a key changes this test.
+        self.assertEqual(pkg.claude_code_frontmatter(), {})
         for skill in self.skills:
-            own = pkg.source_files(skill)
-            prefix = "skills/" + skill.name + "/"
-            self.assertEqual(own, {k[len(prefix):]: v for k, v in self.files.items() if k.startswith(prefix)})
+            generated = ROOT / "plugins" / "unknowns" / "skills" / skill.name
+            self.assertEqual(pkg.source_files(skill), pkg.source_files(generated), skill.name)
 
     def test_source_and_generated_skill_bodies_are_identical(self):
         for skill in self.skills:
-            self.assertEqual((skill / "SKILL.md").read_bytes(),
-                             self.files["skills/" + skill.name + "/SKILL.md"])
+            generated = ROOT / "plugins" / "unknowns" / "skills" / skill.name / "SKILL.md"
+            self.assertEqual((skill / "SKILL.md").read_bytes(), generated.read_bytes(), skill.name)
 
     def test_no_repository_files_shipped(self):
         allowed = {".claude-plugin", "README.md", "LICENSE", "NOTICE", "skills", "agents"}
@@ -325,11 +327,11 @@ class PackageTest(unittest.TestCase):
         cases = (
             ("same content, same version", {"version": version, "digest": digest}, False),
             ("changed content, same version", {"version": version, "digest": "0" * 64}, True),
-            ("changed content, base is earlier", {"version": earlier, "digest": "0" * 64}, False),
+            ("changed content, base is earlier", {"version": "0.0.1", "digest": "0" * 64}, False),
             ("changed content, base is later", {"version": later, "digest": "0" * 64}, True),
+            ("changed content, base version unreadable", {"version": "banana", "digest": "0" * 64}, True),
         )
         for label, base, fails in cases:
-            ("changed content, base version unreadable", {"version": "banana", "digest": "0" * 64}, True),
             with self.subTest(label), mock.patch.object(pkg, "release_at", return_value=base):
                 errors = pkg.check_against("origin/main", self.files)
                 self.assertEqual(bool(errors), fails, errors)
@@ -350,10 +352,10 @@ class PackageTest(unittest.TestCase):
         if shutil.which("git") is None or subprocess.run(
                 ["git", "rev-parse", "--git-dir"], cwd=str(ROOT), capture_output=True).returncode != 0:
             self.skipTest("not a git checkout")
-        missing = subprocess.run([sys.executable, script, "--check", "--against", "no-such-ref"], capture_output=True)
-        self.assertEqual(missing.returncode, 1)
         empty = subprocess.run([sys.executable, script, "--check", "--against", ""], capture_output=True)
         self.assertEqual(empty.returncode, 2)
+        missing = subprocess.run([sys.executable, script, "--check", "--against", "no-such-ref"], capture_output=True)
+        self.assertEqual(missing.returncode, 1)
         self.assertIn(b"cannot read plugin-release.json", missing.stdout)
 
     def test_bad_frontmatter_is_rejected(self):

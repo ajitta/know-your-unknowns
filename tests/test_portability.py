@@ -62,6 +62,15 @@ class PortabilityTest(unittest.TestCase):
         for path in paths:
             self.assertIsNone(hangul.search(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix())
 
+    def test_shipped_texts_carry_no_date(self):
+        # docs/skill-authoring-guide.md, "No time-sensitive information": no skill or
+        # agent text carries a date. A year is the part every written date has.
+        year = re.compile(r"\b(?:19|20)\d\d\b")
+        texts = list((PLUGIN / "skills").glob("*/SKILL.md")) + list((PLUGIN / "agents").glob("*.md"))
+        self.assertEqual(len(texts), 13)
+        for path in texts:
+            self.assertIsNone(year.search(path.read_text(encoding="utf-8")), path)
+
     def test_agents_inherit_every_tool(self):
         for path in (PLUGIN / "agents").glob("*.md"):
             fm = re.match(r"^---\n(.*?)\n---\n", path.read_text(encoding="utf-8"), re.S).group(1)

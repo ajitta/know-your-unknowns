@@ -71,6 +71,12 @@ class RenamedSkillsTest(unittest.TestCase):
                 self.assertIn(new, names, base)
                 self.assertNotIn(old, names, base)
 
+    def test_every_docs_file_is_checked(self):
+        # docs/ once held dated reports that were exempt; they left the tree, and the
+        # exemption must not let a new docs file through unread. docs/README.md lists the same set.
+        docs = {rel for rel in tracked_files() if rel.startswith("docs/")}
+        self.assertEqual(docs, CURRENT_DOCS)
+
     def test_no_current_file_addresses_an_old_name(self):
         hits = []
         for rel in tracked_files():

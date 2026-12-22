@@ -1,8 +1,11 @@
 """Every script a person runs from a console must survive one that cannot encode its text.
 
 An old Windows console (cp437, cp949) raises on a dash or an arrow unless the stream
-replaces what it cannot encode. `--help` is the cheapest path that prints the script's
-own non-ASCII text; no model is called.
+replaces what it cannot encode. Of the four `--help` texts only the skill-zip helper's
+holds a non-ASCII character, so for the other three this file checks that the setup is
+in the source; tests/test_eval_scaffold.py runs a failed run-manual batch on an ASCII
+console, and tests/test_multiturn_evals.py holds run-multiturn's messages to ASCII.
+No model is called.
 """
 import os
 import subprocess
@@ -24,6 +27,11 @@ class ConsoleTest(unittest.TestCase):
                 result = subprocess.run([sys.executable, str(ROOT / script), "--help"],
                                         capture_output=True, env=env)
                 self.assertEqual(result.returncode, 0, result.stderr[-600:])
+
+    def test_the_packager_is_ascii(self):
+        # AGENTS.md: the packager's console messages are ASCII. The whole file is, which
+        # is the simplest way to hold every message it can print.
+        (ROOT / "tools" / "package.py").read_bytes().decode("ascii")
 
     def test_each_script_sets_replace_on_its_streams(self):
         for script in SCRIPTS:
