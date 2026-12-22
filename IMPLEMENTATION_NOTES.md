@@ -2,6 +2,39 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-22] What the audit found and left: twelve items decided, ten carried out, two held for 1.1.3
+
+**Observed**
+- The health pass of the same day left twelve items in the handoff's table because each needed a decision or touched a grader's criterion or a shipped file. Read again against the files:
+  - Of rule 14's rows, the one that covered a change meant to keep behaviour asked for a paired run, which keeps a change only where the earlier text fails. No such change could pass.
+  - The two scored graders that allow three of the text's four verdicts can fail a right answer: in `blindspot-reaches-improved-prompt`, assumption (b), what the nightly export should do, is the user's to choose.
+  - List items over seventy words: 27 by a count of numbered and dashed items in the thirteen texts, where the pass recorded thirty. No record found ties a fault to their length.
+- Not on the list, and added to it: three unscored graders of `behavior-blindspot-scout-many-contracts` quoted the blindspot and scout texts from before 1.0.0 ("② and ⑤", "step 3a", "Needs checking"). They were put to the owner as newly found; `evals/README.md` had recorded on 2026-12-08 that unscored graders of this kind were left as they are.
+
+**Decision (the owner's, 2026-12-22)**
+- The owner's words: "권고대로, 모델 하한은 judge에도 적용".
+- What was put to the owner as thirteen numbered items, each with a recommendation, and approved by "권고대로": what is listed below, and holding the two shipped-file items for 1.1.3. These are the agent's proposals that the owner approved. The wording of the rule sentences is the agent's.
+- The model floor is the owner's own: "sonnet 5.5 이상이어야한다" (2026-10-09, said when a third-party tool offered an older model), and on 2026-12-22 that it covers the judge. That it also covers the model under test and the simulated user is the agent's reading.
+
+**What changed**
+- `.claude/rules/skill-writing.md`: rule 9 (*result* in the texts, *output* in developer documents; *the plan's* in tweakable-plan); rule 11 (a bullet treats one thing, no word limit); rule 14 (a fifth row, placed last so that references to the other rows by number still hold; the second row says "that no other row covers"; the first row is for changes that touch no condition; the model floor); rule 17 (a condition on what the return says is not guard prose).
+- `evals/README.md` names the floor. `docs/handoff.md` says what an internal work term is and where one may stand.
+- Graders: `assumption-verdicts-carry-status` in `blindspot-partial-pick` and `blindspot-reaches-improved-prompt` accepts a verdict that a point is the user's to choose, only for a point the user can decide. `packet-carries-both-sides-assumptions`, `reply-uses-scout-rows` and `scout-marks-each-assumption` quote the current texts and ask for what those ask for; the packet's remit and stopping point are new there, and the finding table, the card kinds and the prompt draft are gone.
+- `docs/talk-source.md`: the sort axis, the interview ladder, brainstorm's fields and reference's categories are dated to 0.17.0, three of them with what the current text keeps (the section's opening says it of the interview); the sentence on the deviation log's conservative option says what the current text does.
+- Removed: `--target local` of `scripts/build-skill-zips.py`, `claude-code/skill-frontmatter.json` and the packager's handling of it, with their two tests. CI no longer builds the local copies.
+- `.claude-plugin/marketplace.json`: `$schema` is `https://json.schemastore.org/claude-code-marketplace.json`.
+
+**Checked** (no model called)
+- The eleven skill zips built before and after the removal hold the same names and bytes. The generated plugin, both release zips and the digest are unchanged.
+- The marketplace file validates against the schema at the new address.
+- An agent that had not made the changes read them against the files and reported seven points, all corrected: among them a grader that would have passed "the owner's decision" for a fact the agreements settle, a CI step left running twice, and rule 14's first and fifth rows claiming the same change.
+
+**Not measured**
+- The five changed graders have judged no run. Unscored graders of two other cases' packets and replies (`behavior-brainstorm-scout-inventory-monorepo`, the `buy-in-reviewer-packet` cases) still quote older texts, as `evals/README.md` says.
+
+**Left open**
+- For 1.1.3, with the `unknowns` sentence on agents: the OpenAI listing's sentence on the check, and an install line in the shipped README. The handoff's table holds them.
+
 ## [2026-12-22] main takes changes by pull request with CI passing; the repository's description and topics changed
 
 **Observed**

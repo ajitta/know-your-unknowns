@@ -1,5 +1,5 @@
 {
-  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "know-your-unknowns",
   "description": "The unknowns plugin, served from its own repository — one command to add, one to install, always at the version this repository declares.",
   "owner": {

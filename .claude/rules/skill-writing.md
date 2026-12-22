@@ -82,14 +82,14 @@ Rule numbers are permanent, and so is each rule's subject. Older wording lives i
 
    | Thing | Its one name |
    |---|---|
-   | What the AI makes; what the user is trying to achieve | *output*; *outcome* (Korean 산출물 and 성과; plain "outcome", with no qualifier) |
+   | What the AI makes; what the user is trying to achieve | *result* in the skill and agent texts (`unknowns` has "output" once, for sheer volume), *output* in developer documents; *outcome* in both (Korean 산출물 and 성과; plain "outcome", with no qualifier) |
    | How "done" is recognised | *done criteria* |
    | What must keep working, and what may be used up or altered | *limits* |
    | A point where the work departed from its plan; the record that collects them | *deviation*; *deviation record* (the skill is `deviation-log`; no body calls the record a log, so no body speaks the skill's label) |
    | The cells | the ordinary words in rule 0's table (pane names only in developer documents and once in each README) |
    | The model; the user | "you"; "the user". Agent texts add "your reader", and the scout calls the person whose request it is the "owner", because an agent never addresses the user. |
    | The tag showing whose something is or how a fact is known | *label* (as noun and verb) |
-   | Whose something is | *the user's* (they said it, or confirmed it once they saw it written down), *yours* (the model put it in), *undecided* (no one has decided it); and *deliberately left open*, which counts as the user's |
+   | Whose something is | *the user's* (they said it, or confirmed it once they saw it written down), *yours* (the model put it in; tweakable-plan writes *the plan's*, because others read that document and "yours" would not tell them whose), *undecided* (no one has decided it); and *deliberately left open*, which counts as the user's |
    | How a fact is known | *read*; *ran*; *inferred* (follows from something read or stated); *general knowledge* (how such things usually go, unchecked here); *not checked*; and *unsettled* for what no one here can settle |
    | In buy-in's document, whatever is unfinished, unknown or unverified | *open items* (never "limits", which belongs to the row above) |
 
@@ -103,7 +103,7 @@ Rule numbers are permanent, and so is each rule's subject. Older wording lives i
    - "each named source read, or reported as not read." and "anything you drop, name and explain.", in blindspot and brainstorm
    - "**Write the report** laid out under "What you return".", in the two agents
 10. **Bold marks a term the reader must find again**, or names a step, a ground or a deliverable at the start of its item. It never covers a whole sentence of running prose. Four bold phrases in one line leave no emphasis at all.
-11. **Parallel items each get their own row or their own labelled bullet, and no bullet is paragraph-sized.** If each of several items is treated in its own way, give every one a table row, or a bullet opening with its bold label. Table cells carry nothing the prose did not. A bullet that is collecting several parenthesised conditions should become a short list or a table.
+11. **Parallel items each get their own row or their own labelled bullet, and a bullet treats one thing.** If each of several items is treated in its own way, give every one a table row, or a bullet opening with its bold label. Table cells carry nothing the prose did not. Length alone is no fault, and there is no word limit: a bullet that treats two things becomes two. A bullet that is collecting several parenthesised conditions should become a short list or a table.
 12. **Moving a sentence can change its meaning.**
     - Nesting it under a sub-bullet or a condition, or pulling it out from under one, changes the cases it covers.
     - Breaking a sentence in two can leave a qualifier that governed all of it governing only one half. Put the qualifier where it still governs every half.
@@ -131,10 +131,11 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 
     | The change | Judged by |
     |---|---|
-    | Wording in a body that cannot alter behaviour (a typo, a heading nothing cites) | Read the whole of `git diff --word-diff=plain` and confirm that each removed condition shows up again and that each moved or split sentence still covers what it did (rule 12). |
-    | Any other change to a body, or to frontmatter other than a description | A paired run on a task for that text. A brand-new text has no earlier version to pair with, so the owner decides what runs it gets. |
+    | Wording in a body that cannot alter behaviour (a typo, a heading nothing cites) | Read the whole of `git diff --word-diff=plain` and confirm that no condition was touched. If one was moved, split or reworded, the last row applies. |
+    | Any change to a body that no other row covers, or to frontmatter other than a description | A paired run on a task for that text. A brand-new text has no earlier version to pair with, so the owner decides what runs it gets. |
     | A change to a skill's or an agent's description, however small | Its routing cases in `evals/` (trigger, non-coding, label and negative cases, plus the negatives on the bare word), one run each. A case that misses is run twice more, and missing two of three makes it a routing miss. If the case missed under the previous description too, the change did not cause it (rule 15). |
     | A whole text or a whole section restated in new sentences, on the owner's word for that restatement | A review of its conditions. Paired runs test the lines a change was aimed at, and a restatement aims at none; the owner may still order old and new text run on the skill's cases. Someone who did not write the restatement sets it against the text it replaces, condition by condition (rule 16), and reads it again after each round of fixes until a reading turns up nothing new. Every condition the review finds added, dropped or altered goes to the owner: if he says to restore it, it is restored; if he keeps the change, it is treated as a second-row change and run accordingly. A changed description brings in the third row as well. Until the text is run it counts as unrun, and the owner decides which runs a release then needs. |
+    | A change to part of a body that is meant to keep behaviour (a paragraph split or reordered, a name brought to rule 9's) | A review of its conditions, by someone who did not make the change: each changed passage is set against the one it replaces, so that each removed condition shows up again and each moved or split sentence still covers what it did (rules 12 and 16). If a condition turns out added, dropped or altered, the change is mended and read again, or it is treated as a second-row change and run. A paired run cannot judge a change of this kind, since it keeps only what the earlier text fails. |
 
     Under any row, run the commands in `AGENTS.md` ("Commands").
 
@@ -155,6 +156,7 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 
       Reason: the model following the text, the simulated user, the readers and the checkers come from a single model family, so their agreement is not outside evidence.
     - **A run on Opus is enough,** both for routing and for a body (owner, 2026-12-08). The texts remain written for claude-fable-5-2 at effort high; a judging run may use claude-opus-5-5 at effort high without a second run on claude-fable-5-2. The record states the model. The model ID and the effort level are the session's interpretation of his words.
+    - **No model below Sonnet 5.5** (`claude-sonnet-5-5`) runs a text, plays the user or judges a run (owner: "sonnet 5.5 이상이어야한다", 2026-10-09, said of a tool's model; "모델 하한은 judge에도 적용", 2026-12-22). Where a tool's own default is lower, pin the model.
     - **A run costs money and the owner's time.** It happens only with the owner's approval, after its price and duration are stated, and a run whose result could not change the decision is skipped (a third run after two misses out of two, a case that no changed text affects).
     - **A text that was not run was not tested with a model;** say so. `evals/run-manual.py --verify` and `evals/run-multiturn.py --verify` only check the eval suite's structure.
 15. **A fault a run shows is changed at its cause, or left and reported.** A symptom does not get its own sentence. Find what the text lacked or got misleading and fix that one thing. If the same task shows the fault under the text from before the change, the change did not introduce it; report it and fix it only as a separate change.
@@ -167,13 +169,13 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 17. **Every sentence says what the text is for, what it works from, what is done, what is returned, or a fact the model needs to judge how.** The plugin is there to surface and resolve what is unknown in rule 0's three cells. Concretely, its texts examine how the plan differs from the ground it lands on, supply vocabulary the user lacks, lay out alternatives for the user to react to, ask about what the AI is in no position to know or weigh, set the AI's own gaps beside the user's, label what has been confirmed apart from what is assumed, keep a record of where the work departed from its plan, test whether the user can account for the result, and confirm with the user whether the result reached the outcome.
 
     Leave out guard prose, meaning:
-    - prohibitions or stop-and-ask fences with no reason attached ("Never …", "Stop and ask before …")
+    - prohibitions or stop-and-ask fences on what the model does, with no reason attached ("Never …", "Stop and ask before …"). A condition on what the return says ("Never label something as run unless you ran it.") belongs to the return and is not one of these.
     - promises to stay read-only, temporary-directory rules, lines forbidding commits or installs
     - `tools:` allow-lists in agent frontmatter, and `allowed-tools` in a skill's
     - identity lines ("You are a …")
     - git procedure (one branch per agent, commits made automatically, `isolation: worktree`)
 
-    What survives is a limit on the return that states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each with its reason in the same sentence or the paragraph before it. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
+    Of limits on what the model does, one survives if it states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each with its reason in the same sentence or the paragraph before it. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
 
     Reason: no sentence can enforce anything. A user who needs enforcement sets it up in their own harness (permission modes, hooks, sandboxes), which does what words cannot; meanwhile every guard sentence costs attention on each run, taken from the sentences that do the work.
 

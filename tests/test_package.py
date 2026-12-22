@@ -41,22 +41,7 @@ class PackageTest(unittest.TestCase):
             fields = pkg.frontmatter(text)[0]
             if set(fields) - pkg.ALLOWED_KEYS:
                 extra[skill.name] = sorted(set(fields) - pkg.ALLOWED_KEYS)
-        # Only the Claude Code keys of claude-code/skill-frontmatter.json go beyond the spec.
-        self.assertEqual(extra, {name: sorted(keys) for name, keys in pkg.claude_code_frontmatter().items()})
-
-    def test_claude_code_frontmatter_rejects_bad_entries(self):
-        from unittest import mock
-        files = {"skills/x/SKILL.md": b"---\nname: x\ndescription: d\ndisable-model-invocation: true\n---\nbody\n"}
-        with mock.patch.object(pkg, "claude_code_frontmatter", return_value={"x": {"disable-model-invocation": "true"}}):
-            with self.assertRaises(ValueError):
-                pkg.claude_code_files(files)
-        files = {"skills/x/SKILL.md": b"---\nname: x\ndescription: d\n---\nbody\n"}
-        with mock.patch.object(pkg, "claude_code_frontmatter", return_value={"x": {"disable-model-invocation": True}}):
-            with self.assertRaises(ValueError):
-                pkg.claude_code_files(files)
-        with mock.patch.object(pkg, "claude_code_frontmatter", return_value={"x": {"disable-model-invocation": "true"}}):
-            out = pkg.claude_code_files(files)["skills/x/SKILL.md"].decode()
-        self.assertEqual(out, "---\nname: x\ndescription: d\ndisable-model-invocation: true\n---\nbody\n")
+        self.assertEqual(extra, {})
 
     def test_release_zips_keep_spec_only_frontmatter(self):
         import zipfile
@@ -68,10 +53,8 @@ class PackageTest(unittest.TestCase):
                         self.assertEqual(set(fields) - pkg.ALLOWED_KEYS, set(), (name, member))
 
     def test_generated_skills_copy_their_source_folders(self):
-        # Read from plugins/unknowns/ on disk. No shared references are vendored, and
-        # claude-code/skill-frontmatter.json adds a key to no skill, so each generated
-        # skill folder is its source folder; a skill that gains a key changes this test.
-        self.assertEqual(pkg.claude_code_frontmatter(), {})
+        # Read from plugins/unknowns/ on disk. No shared references are vendored and
+        # the packager adds no frontmatter, so each generated skill folder is its source folder.
         for skill in self.skills:
             generated = ROOT / "plugins" / "unknowns" / "skills" / skill.name
             self.assertEqual(pkg.source_files(skill), pkg.source_files(generated), skill.name)

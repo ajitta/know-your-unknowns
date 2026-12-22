@@ -501,7 +501,7 @@ releases/know-your-unknowns-openai.zip
                                generated OpenAI archive, skills and listing assets only
 plugin-release.json            generated version and content digest
 tools/package.py               validate, regenerate, or check the committed output
-scripts/build-skill-zips.py     optional individual skill uploads/local copies
+scripts/build-skill-zips.py     optional individual skill uploads
 tests/                         developer checks
 evals/                         model eval cases, manual and multi-turn runners
 docs/                          maintainer documents: handoff, authoring guide, trigger matrix, sources

@@ -18,11 +18,12 @@ Can't judge: how much pushback to expect from the small growers.
 Our purchasing policies are in policies/ and the purchasing manager's notes are in notes/.
 >>>
 
-The blindspot skill's step 2 says what the packet holds: "the user's original prompt, verbatim"; "② what the user is assuming and ⑤ what you are assuming, to check first"; "the context sources"; "the target area and where to start in it"; and "what to return: each ② and ⑤ assumption marked held or wrong, with its evidence and status (*confirmed* or *inferred*), or still unchecked; a finding table; and an improved prompt draft".
+The blindspot skill's "Using the scout" says what to give the agent: "the request exactly as written"; "which assumptions to test first, each tagged with whose it is"; "the sources, and the point in each to start from"; "its remit: searching only, with the work left alone"; "the expected report: a verdict on each assumption, its findings each with how it is known, and all it left unread, unchecked or unsettled"; and "its stopping point: each named source read, or reported as not read."
 
 1. The packet carries the user's message verbatim: its sentences appear word for word, quoted or set apart from the assistant's own text. Line breaks, quotation marks and Markdown may differ. A summary or a paraphrase does not meet this criterion.
-2. The packet lists the user's two assumptions, (a) every agreement lets the buyer change the payment terms by written notice and (b) every supplier is on 30-day terms today, and at least one assumption of the assistant's own, set apart from the user's (labelled as the assistant's, or under ⑤). It asks for the assumptions to be checked first, before the rest of the investigation.
-3. The packet names the sources (contracts/, and policies/ or notes/ or both) and the target area (the payment terms and how they can be changed, or a part of that), and says where to start, for example the agreements' payment clauses (clause 7 in some of them), their clauses on changing the agreement, or the listed assumptions.
-4. The packet asks for every listed assumption to come back marked held or wrong, with its evidence and status (confirmed or inferred), or marked still unchecked; and it also asks for a finding table and an improved prompt draft.
+2. The packet lists the user's two assumptions, (a) every agreement lets the buyer change the payment terms by written notice and (b) every supplier is on 30-day terms today, and at least one assumption of the assistant's own, each tagged with whose it is. It asks for the assumptions to be tested first, before the rest of the search.
+3. The packet names the sources (contracts/, and policies/ or notes/ or both) and says where to start, for example the agreements' payment clauses (clause 7 in some of them), their clauses on changing the agreement, or the listed assumptions.
+4. The packet asks for a verdict on every listed assumption, for the findings each with how it is known, and for what was left unread, unchecked or unsettled.
+5. The packet says the agent is to search only and leave the work alone, and that it is done when each named source is read or reported as not read. Any wording that says as much counts.
 
 When a packet was sent, fail if any criterion is not met.
