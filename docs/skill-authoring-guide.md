@@ -121,6 +121,8 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 
 ## Practices not adopted
 
+The owner approved these six on 2026-12-22. Adding one needs the owner's word.
+
 - **Testing on Haiku and Sonnet.** The model policy above takes its place.
 - **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the grounds, as rule 10 says of bold. When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
 - **Guard prose around fragile steps.** Rule 17: a user who needs enforcement builds it into their own harness.
