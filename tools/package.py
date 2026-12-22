@@ -463,8 +463,18 @@ def check_release(files: dict[str, bytes]) -> list[str]:
 
 
 def _version_key(version: str):
-    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(.*)", version or "")
-    return (int(match.group(1)), int(match.group(2)), int(match.group(3))) if match else None
+    """Order of X.Y.Z and X.Y.Z-suffix: a suffix comes before its release, as in semver."""
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?", version or "")
+    if not match:
+        return None
+    suffix = match.group(4)
+    if suffix is None:
+        rank = (1,)
+    else:
+        # numeric identifiers sort as numbers and before alphanumeric ones
+        rank = (0,) + tuple((0, int(part), "") if part.isdigit() else (1, 0, part)
+                            for part in suffix.split("."))
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3)), rank)
 
 
 def release_at(ref: str) -> dict:
@@ -489,8 +499,9 @@ def check_against(ref: str, files: dict[str, bytes]) -> list[str]:
     if base.get("digest") == digest:
         return []
     ours, theirs = _version_key(version), _version_key(base.get("version"))
-    later = ours > theirs if ours and theirs else version != base.get("version")
-    if later:
+    if ours is None or theirs is None:
+        return [f"cannot compare version {version!r} with {base.get('version')!r} at {ref}"]
+    if ours > theirs:
         return []
     return [f"shipped files differ from {ref}, which is at {base.get('version')}, and this tree is at "
             f"{version}: bump version in plugin-manifest.json before this is merged, then run tools/package.py"]
@@ -543,15 +554,17 @@ def main(argv=None):
                         help="with --check: fail when shipped content differs from the git ref's "
                              "and the version is not later than the ref's")
     args = parser.parse_args(argv)
-    if args.against and not args.check:
+    if args.against is not None and not args.check:
         parser.error("--against needs --check")
+    if args.against is not None and not args.against.strip():
+        parser.error("--against needs a git ref")
     try:
         skills = skill_dirs()
         files = plugin_files(skills)
         errors = collect_errors(skills, files)
         if not errors:
             errors = check_release(files) + check_generated(files) if args.check else record_release(files)
-        if not errors and args.against:
+        if not errors and args.against is not None:
             errors = check_against(args.against, files)
         for error in errors:
             print("ERROR", error.encode("ascii", "backslashreplace").decode("ascii"))
