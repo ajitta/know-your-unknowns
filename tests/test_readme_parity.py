@@ -10,6 +10,7 @@ Asserted:
   * equal counts of headings, fenced-code-block delimiters and table rows
   * identical sets of URLs and `/unknowns:<skill>` commands
   * removed hook environment variables do not return in either README
+  * the repository layout's manifest line names the version in plugin-manifest.json
 
 Deliberately not asserted: heading text, ordering, or word counts — those are
 translation, not structure.
@@ -106,6 +107,16 @@ class ReadmeParityTest(unittest.TestCase):
         ko = set(ENV_NAME.findall(self.ko))
         self.assertEqual(en, set(), "%s still documents removed hook variables" % EN)
         self.assertEqual(ko, set(), "%s still documents removed hook variables" % KO)
+
+    def test_layout_names_the_manifest_version(self):
+        # The repository layout in each README names the current version; 1.1.2 was
+        # released with the line still at 1.1.1.
+        import json
+        version = json.loads(read("plugin-manifest.json"))["version"]
+        for name, text in ((EN, self.en), (KO, self.ko)):
+            line = next((l for l in text.splitlines() if l.startswith("plugin-manifest.json")), "")
+            self.assertTrue(line, "%s: no plugin-manifest.json line in the repository layout" % name)
+            self.assertTrue(line.rstrip().endswith(" " + version), "%s: %r does not end with %s" % (name, line, version))
 
     def test_twins_link_to_each_other(self):
         self.assertIn(KO, self.en)

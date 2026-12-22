@@ -21,7 +21,7 @@
 
 Thariq Shihipar(Anthropic, Claude Code 팀)의 방법론을 패키징했습니다. 두 자료가 원 출처입니다: 강연 **"Field Guide to Fable"**(AI Engineer World's Fair 2026 키노트)과 예시 모음 **"Know your unknowns"**(11개 인터랙티브 예시) — https://thariqs.github.io/html-effectiveness/unknowns/. 함수 열 개가 원문 11개 예시를 모두 커버합니다(prototypes가 2개를 커버, `unknowns`는 원문 대응이 없는 호출자). 사실검증 상세는 [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) 참조.
 
-1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 지금의 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고, 그 뒤로 claude-opus-5-5로 바뀐 설명 여섯 개의 라우팅 케이스를 돌렸고 buy-in과 quiz를 1.0.3 텍스트와 짝지어 돌렸으며, 나머지 본문은 기준에 대어 읽은 실행이 없습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼습니다.
+1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고(1.1.0), 2026-12-09에 새 문장으로 다시 말했으며(1.1.1), 1.1.2에서 buy-in과 `unknowns`가 확인을 independent-reviewer에 넘기는 조건이 바뀌었습니다. 다시 쓴 뒤로 돌린 것은 모두 claude-opus-5-5입니다: 1.1.0에서는 바뀐 설명 여섯 개의 라우팅 케이스, 그리고 buy-in과 quiz를 1.0.3 텍스트와 짝지은 실행. 1.1.1에서는 릴리스 뒤에 열세 텍스트를 각각 그 텍스트의 기준을 적어 둔 과제로 한 번씩, 그리고 tweakable-plan, scout, buy-in, quiz를 1.1.0과 짝지은 실행. 1.1.2에서는 buy-in을 1.1.1과 짝지은 실행. 텍스트를 한 번 돌린 것은 눈에 띄는 고장만 보여 줄 뿐 그 이상을 재지 않습니다. 실행마다의 수치와 한계는 `CHANGELOG.md`에 있습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼습니다.
 
 ---
 
@@ -90,7 +90,7 @@ Claude Code 세션 안에서 마켓플레이스로 설치합니다:
 
 플러그인은 `unknowns`입니다. 요청에 "unknowns"를 넣거나 슬래시 형식을 씁니다: Claude Code는 `/unknowns:<skill>`, Codex는 `$unknowns:<skill>`. 둘 다 없는 일상 요청에는 스킬 없이 평소대로 답합니다.
 
-**소유자가 0.12.2에서 확인함(2026-10-28):** claude.ai의 Add marketplace 설치(Claude 모바일 앱에도 이어짐), ChatGPT zip 업로드와 ChatGPT 모바일에서 스킬 호출. **소유자가 0.14.0에서 확인함(2026-11-26):** claude.ai Add marketplace 설치, Codex CLI 마켓플레이스 설치, ChatGPT 데스크톱 마켓플레이스 설치(셋 다 플러그인이 설치되고 주 스킬이 시작됨), Claude 데스크톱, 그리고 0.14.0의 ChatGPT zip 업로드. **소유자가 1.0.0에서 확인함(2026-12-02):** Claude Code, claude.ai, Claude 데스크톱의 설치. **소유자가 아직 확인하지 않음:** claude.ai zip 업로드(마켓플레이스 경로를 쓰면 필요 없음), 1.0.0에서의 Codex CLI·ChatGPT 데스크톱 마켓플레이스 설치, ChatGPT zip 업로드, ChatGPT 모바일과 Claude 모바일 앱, 그리고 1.0.1, 1.0.2, 1.0.3에서의 모든 경로. 소유자 확인이 아닌 기록된 자동 실행: 0.10.0, 0.12.1, 0.12.3, 0.13.0–0.13.4에서 이 플러그인을 쓴 Codex CLI 실행과, 0.13.2부터 1.0.3까지 모든 릴리스에서(1.0.2는 따로 릴리스하지 않고 병합만 했습니다) 두 마켓플레이스(이 저장소와 `ajitta/claude-plugins`)로부터 빈 Claude Code 설정에 설치한 것이 있습니다. `CHANGELOG.md`를 보세요.
+**소유자가 0.12.2에서 확인함(2026-10-28):** claude.ai의 Add marketplace 설치(Claude 모바일 앱에도 이어짐), ChatGPT zip 업로드와 ChatGPT 모바일에서 스킬 호출. **소유자가 0.14.0에서 확인함(2026-11-26):** claude.ai Add marketplace 설치, Codex CLI 마켓플레이스 설치, ChatGPT 데스크톱 마켓플레이스 설치(셋 다 플러그인이 설치되고 주 스킬이 시작됨), Claude 데스크톱, 그리고 0.14.0의 ChatGPT zip 업로드. **소유자가 1.0.0에서 확인함(2026-12-02):** Claude Code, claude.ai, Claude 데스크톱의 설치. **소유자가 아직 확인하지 않음:** claude.ai zip 업로드(마켓플레이스 경로를 쓰면 필요 없음), 1.0.0에서의 Codex CLI·ChatGPT 데스크톱 마켓플레이스 설치, ChatGPT zip 업로드, ChatGPT 모바일과 Claude 모바일 앱, 그리고 1.0.1과 그 뒤 모든 버전에서의 모든 경로. 소유자 확인이 아닌 기록된 자동 실행: 0.10.0, 0.12.1, 0.12.3, 0.13.0–0.13.4에서 이 플러그인을 쓴 Codex CLI 실행과, 0.13.2부터 1.0.3까지 모든 릴리스(1.0.2는 따로 릴리스하지 않고 병합만 했습니다)와 1.1.2에서 두 마켓플레이스(이 저장소와 `ajitta/claude-plugins`)로부터 빈 Claude Code 설정에 설치한 것이 있습니다(1.1.0과 1.1.1에는 그런 실행의 기록이 없습니다). `CHANGELOG.md`를 보세요.
 
 **모델:** 1.0.0의 텍스트는 claude-fable-5-2, high effort를 전제로 썼고, 릴리스를 위해 돌린 것은 Claude Code에서 그 모델로 돌렸습니다. 2026-12-08부터는 변경을 판단하는 실행을 claude-opus-5-5, high effort로 할 수 있고, 기록에 모델을 적습니다. 다른 모델과 effort 수준에서도 플러그인은 로드되지만 약속하는 것은 없으며, 릴리스 때 GPT 6.2 Sol로 하는 확인은 더 하지 않습니다.
 
@@ -168,13 +168,7 @@ claude --plugin-dir ./know-your-unknowns/plugins/unknowns
 
 `plugins/unknowns/skills/<name>/`의 폴더 전체를 `agents/openai.yaml`까지 복사합니다. 스킬 폴더마다 자기 완결적입니다. 함수를 복사할 때는 `unknowns`도 함께 복사하세요: 함수 다섯 개(brainstorm, interview, quiz, reference, teach-me)는 `unknowns`가 실행할 때나 슬래시 명령으로만 시작되며, `unknowns` 없이 설치한 함수에 대해서는 약속하는 것이 없습니다.
 
-Claude Code의 `.claude/skills/`에 복사하면서 에이전트 이름의 네임스페이스를 빼려면:
-
-```bash
-python3 scripts/build-skill-zips.py --target local
-```
-
-`dist/local/`에서 원하는 폴더를 복사합니다. 선택적으로 에이전트 프롬프트를 `claude-code/agents/*.md`에서 `.claude/agents/`로 복사할 수 있습니다. 호출은 `/unknowns`, `/quiz`처럼 짧아집니다.
+같은 폴더를 Claude Code의 `.claude/skills/`에 그대로 복사해도 됩니다: 텍스트가 두 에이전트를 플러그인 접두사 없이 부르기 때문입니다. 선택적으로 에이전트 프롬프트를 `claude-code/agents/*.md`에서 `.claude/agents/`로 복사할 수 있습니다. 호출은 `/unknowns`, `/quiz`처럼 짧아집니다.
 
 Customize › Skills에서 스킬을 하나씩 받는 호스트용으로는:
 
@@ -501,7 +495,7 @@ brainstorm은 오늘 오후의 수정부터 분기 단위 베팅까지 후보를
 ```
 skills/<name>/                 소스: SKILL.md, agents/openai.yaml
 claude-code/agents/             소스: Claude Code 에이전트 프롬프트
-plugin-manifest.json           소스 매니페스트, 현재 1.1.1
+plugin-manifest.json           소스 매니페스트, 현재 1.1.2
 packaging/                     배포 README, 목록 아이콘, OpenAI 인터페이스와 SVG
 .claude-plugin/marketplace.json 마켓플레이스 -> ./plugins/unknowns
 plugins/unknowns/               생성된 Claude 플러그인; 설치되는 페이로드
@@ -536,7 +530,7 @@ CHANGELOG.md에 내용이 있는 `## [Unreleased]` 항목이 있으면 배포 �
 
 텍스트는 UTF-8과 LF를 씁니다. 릴리스 아카이브는 바이트 재현성을 위해 ZIP_STORED와 고정 시각·모드를 사용합니다. 패키저는 표준 라이브러리만 사용하고 Python 3.7+를 지원하며, 선택적인 개별 스킬 도우미는 Python 3.9+를 사용합니다.
 
-CI 개발 도구 테스트는 Ubuntu와 Windows에서 실행되며, 엄격한 플러그인 검증은 Ubuntu에서 실행됩니다. `docs/trigger-matrix.md`와 `CHANGELOG.md`의 라우팅 결과는 각각 명시한 버전의 것입니다. 구조 검사는 스킬의 동작·로딩·업로드를 측정하지 않습니다. `evals/`의 eval 스위트는 1.0.0 이전 텍스트를 위해 쓰였고 1.0.0에서는 돌리지 않았습니다. 채점기는 2026-12-02에 1.0.0 텍스트에 대어 분류하고 2026-12-03, 2026-12-08, 2026-12-09에 지금 텍스트에 맞춰 고쳤으며, 그 뒤로 돌리지 않았습니다. 지금 어떻게 읽는지는 `evals/README.md`에 있습니다.
+CI 개발 도구 테스트는 Ubuntu와 Windows에서 실행되며, 엄격한 플러그인 검증은 Ubuntu에서 실행됩니다. `docs/trigger-matrix.md`와 `CHANGELOG.md`의 라우팅 결과는 각각 명시한 버전의 것입니다. 구조 검사는 스킬의 동작·로딩·업로드를 측정하지 않습니다. `evals/`의 eval 스위트는 1.0.0 이전 텍스트를 위해 쓰였고 1.0.0에서는 돌리지 않았습니다. 채점기는 2026-12-02에 1.0.0 텍스트에 대어 분류하고 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-11, 2026-12-18에 지금 텍스트에 맞춰 고쳤습니다. 스위트 전체는 그 뒤로 돌리지 않았고, 2026-12-21에 `trigger-*` 케이스 22개를 1.1.1 사본으로 한 번씩 돌렸는데 한 번으로는 채점기에 대한 판정이 나오지 않습니다. 지금 어떻게 읽는지는 `evals/README.md`에 있습니다.
 
 ---
 

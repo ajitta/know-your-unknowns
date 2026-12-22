@@ -58,9 +58,9 @@ CI에서 `tests/test_trigger_containment.py`는 두 가지를 검사한다: READ
 
 ## 측정
 
-어느 측정이든 Skill 호출과 세션 기록에서 무엇이 로드됐는지만 읽었다. 수치와 한계는 `CHANGELOG.md` 1.0.0과 1.1.0의 Checked에 있다.
+어느 측정이든 Skill 호출과 세션 기록에서 무엇이 로드됐는지만 읽었다. 수치와 한계는 `CHANGELOG.md` 1.0.0과 1.1.0의 Checked, 그리고 1.1.2의 Changed (developer-only)에 있는 2026-12-21 실행 항목에 있다.
 
-**잰 적 없는 것**: 1.1.0에서 설명이 바뀌지 않은 여섯 함수(brainstorm, deviation-log, prototypes, quiz, teach-me, tweakable-plan)의 케이스는 1.0.0 뒤로 다시 돌리지 않았다. 1.0.0 첫 측정에서 통과한 비코딩·unknown-cell·네거티브 케이스 가운데 1.1.0에서 돌린 라우팅 케이스 38개에 들지 않은 것도 지금 게이트로는 돌리지 않았다. 경계 케이스(`What are the unknowns in this plan?`)는 한 번도 돌리지 않았다. 0.17.0과 비교하는 실행은 하지 않았다.
+**잰 적 없는 것**: 1.1.0에서 설명이 바뀌지 않은 여섯 함수(brainstorm, deviation-log, prototypes, quiz, teach-me, tweakable-plan)의 케이스 가운데 `trigger-*`는 2026-12-21에 1.1.1 사본으로 한 번씩 돌렸고(`claude plugin eval`, CLI 기본 effort; 22개 모두 자기 함수를 로드) 나머지는 1.0.0 뒤로 다시 돌리지 않았다. 1.0.0 첫 측정에서 통과한 비코딩·unknown-cell·네거티브 케이스 가운데 1.1.0에서 돌린 라우팅 케이스 38개에 들지 않은 것도 지금 게이트로는 돌리지 않았다. 경계 케이스(`What are the unknowns in this plan?`)는 한 번도 돌리지 않았다. 0.17.0과 비교하는 실행은 하지 않았다.
 
 ## 경계와 남은 위험
 
