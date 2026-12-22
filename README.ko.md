@@ -504,7 +504,7 @@ releases/know-your-unknowns-openai.zip
                                생성된 OpenAI 아카이브, 스킬과 목록 자산만 포함
 plugin-release.json            생성된 버전과 콘텐츠 다이제스트
 tools/package.py               검증, 재생성, 커밋된 생성물 검사
-scripts/build-skill-zips.py     선택적인 개별 스킬 업로드/로컬 복사
+scripts/build-skill-zips.py     선택적인 개별 스킬 업로드
 tests/                         개발용 검사
 evals/                         모델 eval 케이스, 수동·멀티턴 러너
 docs/                          유지보수 문서: 인계, 작성 지침, 트리거 매트릭스, 출처

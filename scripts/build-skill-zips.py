@@ -3,10 +3,10 @@
 
 Run tools/package.py first. Each skill folder is self-contained. Upload zips
 use the short descriptions in scripts/skill-descriptions.json (the same texts as
-the SKILL.md descriptions since 0.13.0) and name/description frontmatter only. --target local keeps full frontmatter and removes agent plugin namespaces.
-Neither target contains hooks, presentation assets, or executable files.
+the SKILL.md descriptions since 0.13.0) and name/description frontmatter only.
+They contain no hooks, presentation assets, or executable files.
 
-Usage: python3 scripts/build-skill-zips.py [--out dist] [--target upload|local]
+Usage: python3 scripts/build-skill-zips.py [--out dist]
 """
 import argparse
 import json
@@ -25,14 +25,6 @@ SKILLS = ROOT / "plugins" / "unknowns" / "skills"
 NAME_MAX = 64
 DESC_MAX = 200
 SHORT = json.loads((ROOT / "scripts" / "skill-descriptions.json").read_text(encoding="utf-8"))
-
-AGENTS = sorted(path.stem for path in (ROOT / "plugins" / "unknowns" / "agents").glob("*.md"))
-
-
-def local_body(body: str) -> str:
-    """Copied Claude Code agents have no plugin namespace."""
-    return re.sub(r"\bunknowns:(%s)\b" % "|".join(map(re.escape, AGENTS)), r"\1", body)
-
 
 def split_frontmatter(text: str) -> tuple[str, str]:
     match = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
@@ -63,14 +55,10 @@ def emit_frontmatter(fields: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def build(out_dir: Path, target: str = "upload") -> int:
+def build(out_dir: Path) -> int:
     if not any(SKILLS.glob("*/SKILL.md")):
         print("Run python tools/package.py before building skill uploads.", file=sys.stderr)
         return 1
-    local = target == "local"
-    if local:
-        out_dir = out_dir / "local"
-        out_dir.mkdir(parents=True, exist_ok=True)
     problems, built = [], []
     staging = out_dir / ".staging"
     if staging.exists():
@@ -81,7 +69,7 @@ def build(out_dir: Path, target: str = "upload") -> int:
         raw, body = split_frontmatter(skill_md.read_text(encoding="utf-8"))
         fields = parse_frontmatter(raw)
         name = fields.get("name", "")
-        description = SHORT.get(folder) if not local else fields.get("description", "")
+        description = SHORT.get(folder)
         if description is None:
             problems.append(f"{folder}: no short description in "
                             f"scripts/skill-descriptions.json")
@@ -92,35 +80,24 @@ def build(out_dir: Path, target: str = "upload") -> int:
             problems.append(f"{folder}: frontmatter name {name!r} != folder name")
         if len(name) > NAME_MAX:
             problems.append(f"{folder}: name is {len(name)} chars (max {NAME_MAX})")
-        if not local and len(description) > DESC_MAX:
+        if len(description) > DESC_MAX:
             problems.append(f"{folder}: description is {len(description)} chars — the "
                             f"upload form documents a {DESC_MAX}-char maximum")
 
-        ported = local_body(body) if local else body
         skill_dir = staging / folder
         shutil.copytree(skill_md.parent, skill_dir)
-        header = f"---\n{raw}\n---\n" if local else emit_frontmatter(fields)
-        (skill_dir / "SKILL.md").write_bytes((header + ported).encode("utf-8"))
-        if local:
-            archive = out_dir / folder
-            if archive.exists():
-                shutil.rmtree(archive)
-            shutil.copytree(skill_dir, archive)
-        else:
-            archive = out_dir / f"{folder}.zip"
-            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-                for path in sorted(skill_dir.rglob("*")):
-                    if path.is_file():
-                        zf.write(path, path.relative_to(staging).as_posix())
+        (skill_dir / "SKILL.md").write_bytes((emit_frontmatter(fields) + body).encode("utf-8"))
+        archive = out_dir / f"{folder}.zip"
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
+            for path in sorted(skill_dir.rglob("*")):
+                if path.is_file():
+                    zf.write(path, path.relative_to(staging).as_posix())
         built.append(archive)
 
     shutil.rmtree(staging)
     for archive in built:
-        size = (sum(f.stat().st_size for f in archive.rglob("*") if f.is_file())
-                if archive.is_dir() else archive.stat().st_size)
-        print(f"  {archive.name:<18} {size:>6} bytes")
-    kind = "skill folders" if local else "skill zips"
-    print(f"built {len(built)} {kind} in {out_dir}/")
+        print(f"  {archive.name:<18} {archive.stat().st_size:>6} bytes")
+    print(f"built {len(built)} skill zips in {out_dir}/")
     if problems:
         print("\nproblems:", file=sys.stderr)
         for problem in problems:
@@ -135,10 +112,7 @@ if __name__ == "__main__":
             stream.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="dist", help="output directory (default: dist)")
-    parser.add_argument("--target", choices=("upload", "local"), default="upload",
-                        help="upload: zips for Customize → Skills (default); "
-                             "local: folders for a Claude Code .claude/skills/ copy")
     args = parser.parse_args()
     destination = (ROOT / args.out).resolve()
     destination.mkdir(parents=True, exist_ok=True)
-    raise SystemExit(build(destination, args.target))
+    raise SystemExit(build(destination))

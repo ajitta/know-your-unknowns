@@ -273,28 +273,33 @@ judge).
   *types* its seven cards (Landmine / Convention / Missing concept / History) and does not
   rank them. Until 2026-09-30 the plugin sorted by "importance × impact", which names the
   same quantity twice ("importance" occurs zero times across the index, all 11 demos, and
-  the talk transcript); it now sorts by likelihood × blast radius — how likely this task is
-  to hit a finding, times how much breaks if it does. "Blast radius" is demo 06's word (for
+  the talk transcript); up to 0.17.0 it then sorted by likelihood × blast radius — how likely
+  this task is to hit a finding, times how much breaks if it does. The current texts keep
+  that order for findings, with no cards, and call it exposure. "Blast radius" is demo 06's word (for
   interview questions); "likelihood" and applying it to blindspot cards are the plugin's.
   Still an extension, not the source.
-- **The interview priority ladder** (structure → harm → compatibility → cost → taste; in
+- **The interview priority ladder** (up to 0.17.0: structure → harm → compatibility → cost → taste; in
   code, architecture → data loss or security → external APIs and existing code →
   performance → taste) — demo 06 orders by "blast radius" with four labels only:
   Architecture, Data model, UX, Polish.
 - **Brainstorm's fields on the picks** — demo 05 spreads its ten interventions along one
-  axis ("Ship this afternoon → Quarter-long bet") with S/M/L/XL effort badges; the plugin
-  keeps that axis, generates the candidates with judgment deferred (name, one line,
-  `Already exists — <where>`), and attaches expected impact, effort size, key risks and a
-  success measure only to the candidates the user picks.
-- **Reference's four analysis categories** — demo 07 reports three: Preserved exactly /
-  Deliberately changed / Dropped.
+  axis ("Ship this afternoon → Quarter-long bet") with S/M/L/XL effort badges. Up to 0.17.0
+  the plugin gave each candidate a name, one line and `Already exists — <where>`, and
+  attached expected impact, effort size, key risks and a success measure only to the
+  candidates the user picked. The current text keeps the axis, the deferred judgment and
+  detail for picks alone: what carrying the pick out involves, the opening step, its risks
+  and the sign that the problem has changed.
+- **Reference's four analysis categories** (up to 0.17.0) — demo 07 reports three: Preserved
+  exactly / Deliberately changed / Dropped. The current text reads each part as kept,
+  reshaped or left out.
 - **The deviation log's wrap-up review order** (up to 0.17.0, entries touching the
   structure of the work, what others see or were promised, data or money, or security
   and safety were listed first; since 1.1.0 the reply lists entries waiting on the user
   first, then those that change who is affected, data or money, or what others see or
   were promised) — demo 09's prompt only says to "pick the
-  conservative option, log it under 'Deviations', and keep going", which the
-  `deviation-log` skill also does.
+  conservative option, log it under 'Deviations', and keep going". The
+  current `deviation-log` text keeps the idea for what is the model's to settle (the way that
+  binds the user least and can be reversed) and leaves what is the user's to them.
 
 Numeric defaults in these extensions were deliberate initial guesses, not
 source-derived, and 1.0.0 drops them; for example the interview cap of 4

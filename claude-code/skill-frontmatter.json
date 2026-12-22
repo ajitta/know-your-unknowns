@@ -1,3 +1,0 @@
-{
-  "_comment": "Frontmatter keys added to a skill's SKILL.md in the Claude Code plugin only (plugins/unknowns/). The release zips and the single-skill upload zips keep the spec-only frontmatter of skills/, because claude.ai rejects other keys on upload. No skill has an entry in 1.0.0: unknowns-loop, the one skill that had one (disable-model-invocation, owner decision 2026-11-26, IMPLEMENTATION_NOTES.md), is removed."
-}

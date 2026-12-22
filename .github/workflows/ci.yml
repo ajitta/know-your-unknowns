@@ -37,8 +37,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build individual skill uploads
         run: python scripts/build-skill-zips.py
-      - name: Build individual local skills
-        run: python scripts/build-skill-zips.py --target local
 
   version-bump:
     # A pull request whose shipped content differs from its base carries a later

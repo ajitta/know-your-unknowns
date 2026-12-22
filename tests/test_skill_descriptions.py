@@ -138,33 +138,6 @@ class SkillZipBuildTest(unittest.TestCase):
                 self.assertNotIn("CLAUDE_PLUGIN_ROOT", text)
                 self.assertNotIn("/references/", text)
 
-    def build(self, *extra):
-        out = tempfile.mkdtemp()
-        self.addCleanup(__import__("shutil").rmtree, out, True)
-        result = subprocess.run(
-            [sys.executable, os.path.join(ROOT, "scripts", "build-skill-zips.py"),
-             "--out", out, *extra],
-            capture_output=True, text=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        return Path(out)
-
-    def test_local_target_keeps_full_frontmatter_and_standalone_instructions(self):
-        out = self.build("--target", "local") / "local"
-        self.assertEqual({p.name for p in out.iterdir()}, skill_names())
-        body = (out / "blindspot" / "SKILL.md").read_text(encoding="utf-8")
-        original = (SKILLS_DIR / "blindspot" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertNotIn("$ARGUMENTS", body)
-        self.assertNotIn("argument-hint:", body)
-        # full description, frontmatter byte-for-byte
-        self.assertEqual(body.split("\n---\n", 1)[0], original.split("\n---\n", 1)[0])
-        self.assertNotIn("${CLAUDE_PLUGIN_ROOT}", body)
-        self.assertEqual({p.name for p in (out / "blindspot").iterdir()}, {"SKILL.md", "agents"})
-        buy_in = (out / "buy-in" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("independent-reviewer", buy_in)
-        self.assertNotIn("unknowns:independent-reviewer", buy_in)
-        self.assertNotIn("unknowns:unknowns-scout",
-                         (out / "blindspot" / "SKILL.md").read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

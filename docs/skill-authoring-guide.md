@@ -137,5 +137,5 @@ The owner approved these six on 2026-12-22. Adding one needs the owner's word.
 3. If the description changes, keep its gate word for word unless the gate is the thing being changed, stay within 200 characters with no XML tags (rule 18), and make the same change in `scripts/skill-descriptions.json`.
 4. Place each new condition, with its reason, at the sentence that makes what it conditions (rule 3).
 5. Run the commands in `AGENTS.md` ("Commands"); the unit tests run both eval runners' `--verify`.
-6. Judge the change as rule 14 says: read the word-diff, or, on the owner's approval, run the text before and after the change on its task; for a description, run the routing cases of rule 14 once each.
+6. Judge the change as rule 14 says: read the word-diff, or have its conditions reviewed, or, on the owner's approval, run the text before and after the change on its task; for a description, run the routing cases of rule 14 once each.
 7. One reader who is not the change's author reviews it once (rule 16); the release's records say what went unrun.
