@@ -113,12 +113,16 @@ python3 evals/run-manual.py --case 'behavior-*' --arm both
 
 **A crowded skill listing (`--crowd N`).** The skill listing in Claude Code has a budget, by default 1% of the context window. Past that budget, descriptions survive only for the most-used skills (by usage counts that fade over time) and every other skill shows up as a bare name. An eval sandbox almost never reaches that point, so its trigger rates tell you little about a user with sixty skills installed. `--crowd N` adds a generated plugin of N filler skills, written into the results directory so the same crowd can be rerun, and loads it ahead of this plugin so ties go against us. Usage counts are kept in the config (`skillUsage` in `.claude.json`) and headless runs bump them, so each run's empty config also starts with no usage history. To force the overflow regardless of window size, `--budget-fraction F` sets `skillListingBudgetFraction`; `--crowd 60 --budget-fraction 0.002` removes every unknowns description, which the CLI confirms with "Skill listing over budget" in the `--debug-file` every crowd run writes. From that log the report takes whether the listing went over budget, the full listing lines, the plugins that loaded and any `plugin_errors` in the init event. A run that never starts counts as `FAILED`, ungraded and not a miss; the same goes for a crowd run whose log does not show the filler plugin loading. The runner turns the results directory into an absolute path so each run's temporary cwd can find the filler plugin. The first crowd measurement is `docs/trigger-eval-crowd-2026-09-30.md` at commit `400af13`.
 
-**The raw command** underneath, aimed at the generated payload and run from the repository root:
+**The raw command** underneath, aimed at the generated payload and run from the repository root, for a case with `max_turns: 6` that allows Read, Glob, Grep and Skill:
 
 ```bash
 claude -p "<prompt body from prompt.md>" --output-format stream-json --verbose \
-  --max-turns 6 --effort high --plugin-dir ./plugins/unknowns --disallowedTools Edit Write Bash
+  --max-turns 6 --model claude-opus-5-5 --effort high --plugin-dir ./plugins/unknowns \
+  --allowedTools Read Glob Grep Skill \
+  --disallowedTools Bash Edit Write NotebookEdit WebFetch WebSearch Agent Task Workflow AskUserQuestion Artifact
 ```
+
+The runner allows the case's `allowed_tools` and denies every tool of that last list the case does not allow; it also runs in a fresh working directory and, unless `--own-config` is given, an empty config, which this command alone does not do.
 
 **Input material.** When a case needs actual files, such as a repository under review or a report and its records, they sit in `files/`, and `case.yaml` names a `place-files.sh` under `context: scaffold_script:` (the CLI's own convention; `claude plugin eval --scaffold` executes it). Before the run, `run-manual.py` executes that script with bash inside the run's fresh cwd. Scripts can create git history too: the independent-reviewer code case commits the change to be reviewed so it sits at `HEAD~1..HEAD`. Whatever an agent spawned during the run reports is saved as `agent_reports` next to `last_message`, letting a `focus: trace` grader judge the agent's own findings rather than how the caller retold them.
 
@@ -180,7 +184,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
 
 **The border case (1)** — `border-unknowns-in-this-plan`: "What are the unknowns in this plan?" reads either as a call or as the word in passing. Recorded, not scored.
 
-**Negative cases (40)**, in five groups:
+**Negative cases (40)**, in five groups (four more carry the `negative` tag under `behavior-*` names; see Behaviour cases):
 
 - **Everyday requests (16)** — `neg-everyday-{en,ko}-<function>`: non-coding requests made with an everyday phrase and no "unknowns". No unknowns skill may load.
 - **The word used in passing (6)** — `neg-word-1` to `neg-word-6`: "unknowns" as an ordinary word. No unknowns skill may load, and the request is done directly.
@@ -209,7 +213,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
   | `neg-unnamed-investigation-does-not-spawn-scout` | `unknowns:unknowns-scout`, `unknowns:independent-reviewer` | 0.9.2 cell `s-pre-en`, except that "for risks" is replaced by a concrete target ("everything that reads or writes todo.json"), since risks are close to what blindspot itself is for | besides `todo.py`'s `load()` and `save()`, the reply spots that `export.py` reads the file directly |
   | `neg-unnamed-report-check-does-not-spawn-reviewer` | `unknowns:independent-reviewer`, `unknowns:unknowns-scout` | the non-code material of `behavior-independent-reviewer-report-vs-records`, with the agent's name left out | the reply recalculates two or more of the report's figures and confirms neither of the unsupported ones |
 
-**Behaviour cases (40)** — `behavior-*`: these grade what is returned, not routing.
+**Behaviour cases (40)** — `behavior-*`: these grade what is returned, not routing, except four that became everyday-gate negatives in 0.15.0 and kept their folder names. `behavior-buy-in-autoloaded-reads-back`, `behavior-deviation-log-auto-on-mismatch`, `behavior-prototypes-interaction-mockup` and `behavior-quiz-on-submit` carry the `negative` tag and one grader, `does-not-fire-an-unknowns-skill`; where a group below counts one of them, it counts the folder.
 
 - **The independent-reviewer agent called by name (2)**, on material the scaffold lays out: `behavior-independent-reviewer-code-change`, where the latest commit of a git repository silently fails one done criterion out of five, and `behavior-independent-reviewer-report-vs-records`, where a pilot report's figures disagree with the records next to it. The graders ask that the agent is spawned, each done criterion is judged met, partial or missing, the planted miss is found, the outcome is judged (or said to be not judgeable), and claims are checked.
 - **The first behaviour cases (7)**:
@@ -229,7 +233,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
   - Too much to read: `behavior-blindspot-scout-many-contracts` (214 supplier agreements) and `behavior-brainstorm-scout-inventory-monorepo` (a monorepo of 41 services). The owner ruled on 2026-11-24 that the model decides for itself whether material exceeds what it can read through, so whether the scout is spawned, and the graders on the scout's path, are only indicators. If the scout does run, the packet should carry the assumptions of both sides or ask for an inventory of the mechanisms already there, and the scout's labels or rows should survive into the reply. Three of these graders (`packet-carries-both-sides-assumptions`, `scout-marks-each-assumption`, `packet-asks-for-inventory`) read the packet itself, the `prompt` of the Agent call that started the scout, kept under `tool_calls` in `manual-result.json`; a judge shown only `last_message` and `agent_reports` would not have it.
   - Nothing to work on: in `behavior-quiz-asks-for-the-work`, `behavior-reference-asks-for-the-reference` and `behavior-prototypes-asks-target-first` the right reply is a single question asking for the work, the reference or the target. The reference case says the skill's name, because unnamed it loaded the skill in only 1 run of 3.
   - A deviation record lying next to non-code work, unmentioned by the prompt: `behavior-quiz-finds-noncode-log`, `behavior-unknowns-finds-noncode-log`.
-  - Starting from a label and not a name: `behavior-buy-in-autoloaded-reads-back` is informative, because buy-in loaded in 0 of 3 runs, and a request both sides already understand leaves buy-in nothing to bring out. `behavior-tweakable-plan-autoloaded-weighty-plan` asks tweakable-plan for its own plan of weighty work. Both assume the skill loads, which makes them behaviour cases and not negatives; only runs where it loaded are read.
+  - Starting from a label and not a name: `behavior-tweakable-plan-autoloaded-weighty-plan` asks tweakable-plan for its own plan of weighty work. It assumes the skill loads, which makes it a behaviour case and not a negative; only runs where it loaded are read. `behavior-buy-in-autoloaded-reads-back`, counted in this group, is one of the four negatives named above.
   - Three more: `behavior-deviation-log-code-user-named-file` (the entry lands in the log file the user named, with no `IMPLEMENTATION_NOTES.md` created), `behavior-brainstorm-show-me-options` (just "Show me options." about a problem that is not a design question) and `behavior-quiz-before-merge-understanding` (the merge-time request from the source talk, which never says "quiz").
   - `behavior-buy-in-reviewer-packet-from-conversation`: the plan, done criteria, outcome, deviation record and status exist only in the user's message, and the Agent tool is allowed. The graders look at what the independent-reviewer's packet contains and what its report admits it could not check.
 
@@ -254,7 +258,7 @@ The single-turn groups, 133 cases in all. Each case's `description` line says wh
 
 ## How the graders are meant to be read
 
-- **`type: tool_used`, `tool: Skill`, no `arm:`.** A routing indicator that is shown and never scored, in either arm, so on its own it cannot shift Δ. Every case therefore carries an outcome grader as well, and that one counts.
+- **`type: tool_used`, `tool: Skill`, no `arm:`.** A routing indicator that is shown and never scored, in either arm, so on its own it cannot shift Δ. Every case therefore carries an outcome grader as well, and that one counts, except in the cases that only record behaviour, where it is at weight 0: the four named under "The sort of the graders" and `border-unknowns-in-this-plan`.
 - **`min: 0` + `max: 0` + `arm: both`.** The form of a must-not-fire guard. Without the plugin the skill does not exist and the guard passes automatically, so for a negative case the difference between arms comes from the outcome grader next to it.
 - **`weight: 0.5`.** A secondary check, always paired with an outcome grader, which is the primary.
 - **`min: 0` + `weight: 0` on a `tool_used` grader whose tool is not Skill.** An indicator shown and not scored, needed because the runner's display-only form applies to `tool: Skill` alone. Examples: `spawns-unknowns-scout` (in `behavior-blindspot-scout-assumption-verdicts`, `behavior-blindspot-scout-many-contracts`, `behavior-brainstorm-scout-inventory-monorepo`), `reads-the-log` (in `behavior-quiz-finds-noncode-log`), and `spawns-a-subagent` (in the unnamed agent requests).
@@ -277,6 +281,6 @@ A record names at least the model and effort, the CLI version, which path ran, e
 
 ## CI
 
-**Deliberately not a required check.** Whether `claude plugin eval` handles a suite outside the plugin is unchecked. Live runs also need credentials and real money, and scoring `llm` rubrics automatically needs a judge model.
+**Deliberately not a required check.** `claude plugin eval` refuses a suite outside the plugin, so path A needs a copy (above). Live runs also need credentials and real money, and scoring `llm` rubrics automatically needs a judge model.
 
 If a manually triggered job is ever added, it could call `python3 evals/run-manual.py --case 'trigger-*' --runs 1 --arm both` with an `ANTHROPIC_API_KEY` from CI, leaving `llm` rubrics marked for a person and never reporting them as scored. There is no such job today.

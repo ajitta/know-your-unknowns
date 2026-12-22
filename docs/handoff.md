@@ -22,7 +22,7 @@
 | 제안 2(README 시나리오 A 줄을 "the request as you understand it, the outcome it serves"로): 보류("제안 2는 보류한다", 2026-12-11 "3.권고를 받아들인다."로 계속 보류). 시나리오 A로 되읽기한 실행에서 목표를 잘못 읽은 일이 보이면 다시 연다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-09 둘째 항목 |
 | 에이전트를 시작하는 스킬 셋에 넣을지 보류한 문장: "What you keep of an agent's report keeps how it is known: a finding retold without it reads as yours, and as checked." 부른 쪽이 scout 보고의 표시를 전하지 않는 일(아래 1.0.x 결함) 때문이다. 소유자 승인과 짝 실행이 필요하다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-06, 2026-12-10 셋째 항목 |
 | 실행 한도: 작업 폴더 러너(`stage-b/run_b.py`)는 96회 중 96회, 110달러 중 105.03달러를 썼다. 다음 실행은 소유자의 말로 한도를 올려야 한다. 비용 추정은 여러 번 낮게 나왔다(3달러라 한 것이 3.97, 4.36달러) | 소유자 | `stage-b/run_b.py` |
-| evals: 2026-12-03 정리, 2026-12-11 정리, 2026-12-18 채점기 수정을 모두 모델로 돌리지 않았다. 바뀐 가상 사용자 설정과 채점기를 모델이 뜻대로 읽는지는 실행해야 안다 | 에이전트, 해당 스킬의 다음 변경 때 | `evals/README.md` "The tidy of 2026-12-11" |
+| evals: 2026-12-03 정리, 2026-12-11 정리, 2026-12-18 채점기 수정은 아래 하나를 빼고 모델로 돌리지 않았다. 2026-12-21 path A 실행(1.1.1 사본, `trigger-*` 22개 1회씩)이 2026-12-18에 고친 `orders-by-tweak-likelihood`(tweakable-plan, en·ko)를 읽었고 둘 다 실패했다. 같은 실행에서 `offers-divergent-directions`(prototypes, en·ko)와 `first-reply-covers-step-2`(unknowns, en·ko; `evals/README.md`가 적어 둔 한계)도 실패했다. 모두 1회라 규칙 14로는 판정이 아니고, 원인은 찾지 않았다. 바뀐 가상 사용자 설정과 나머지 채점기를 모델이 뜻대로 읽는지는 실행해야 안다 | 에이전트, 해당 스킬의 다음 변경 때 | `evals/README.md` "The tidy of 2026-12-11" |
 
 ## 1.0.x에서 본 결함, 1.1.x에서 확인하지 않은 것
 
