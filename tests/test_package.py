@@ -358,6 +358,14 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(missing.returncode, 1)
         self.assertIn(b"cannot read plugin-release.json", missing.stdout)
 
+    def test_changelog_newest_version_is_the_manifest_version(self):
+        # The release order moves [Unreleased] under the new version; a bump without its
+        # section, or a section without its bump, stops here.
+        version = json.loads((ROOT / "plugin-manifest.json").read_text(encoding="utf-8"))["version"]
+        headings = re.findall(r"^## \[?(\d+\.\d+\.\d+[0-9A-Za-z.-]*)\]?", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+        self.assertTrue(headings)
+        self.assertEqual(headings[0], version)
+
     def test_bad_frontmatter_is_rejected(self):
         for text in (
             "name: plan\n",

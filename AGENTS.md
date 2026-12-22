@@ -35,4 +35,4 @@ python3 scripts/build-skill-zips.py
 
 ## Release
 
-After the versioned change is merged and CI is green, pushing an annotated tag unknowns--vX.Y.Z triggers .github/workflows/release.yml. The workflow verifies the tag, the generated files, the tests and the version recorded in each zip's manifest, and then attaches the two committed zips, using the tag message as release notes. Do not commit to main directly: work on a branch, and push, tag or merge only with the user's authorization.
+After the versioned change is merged and CI is green, pushing an annotated tag unknowns--vX.Y.Z triggers .github/workflows/release.yml. The workflow verifies the tag (annotated, named for the manifest version, pointing at a commit on main), the generated files, the tests, the version recorded in each zip's manifest and that CHANGELOG.md holds no [Unreleased] notes, and then attaches the two committed zips, using the tag message as release notes. Do not commit to main directly: work on a branch, and push, tag or merge only with the user's authorization.
