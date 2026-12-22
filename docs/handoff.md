@@ -14,7 +14,7 @@
 
 ## 남은 일
 
-열린 일은 이 표 하나로 추적한다. 끝난 행은 지우고 결과는 `CHANGELOG.md`와 `IMPLEMENTATION_NOTES.md`로 보낸다. '누가'에 소유자가 없는 행은 에이전트의 권고이고 소유자 결정이 아니다.
+결정이나 작업이 필요한 열린 일은 이 표 하나로 추적한다. 실행을 읽을 때 볼 것은 아래 '1.0.x에서 본 결함' 절의 두 목록에 있다. 끝난 행은 지우고 결과는 `CHANGELOG.md`와 `IMPLEMENTATION_NOTES.md`로 보낸다. '누가'에 소유자가 없는 행은 에이전트의 권고이고 소유자 결정이 아니다.
 
 | 남은 일 | 누가 | 어디서 시작 |
 |---|---|---|
@@ -22,7 +22,8 @@
 | 제안 2(README 시나리오 A 줄을 "the request as you understand it, the outcome it serves"로): 보류("제안 2는 보류한다", 2026-12-11 "3.권고를 받아들인다."로 계속 보류). 시나리오 A로 되읽기한 실행에서 목표를 잘못 읽은 일이 보이면 다시 연다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-09 둘째 항목 |
 | 에이전트를 시작하는 스킬 셋에 넣을지 보류한 문장: "What you keep of an agent's report keeps how it is known: a finding retold without it reads as yours, and as checked." 부른 쪽이 scout 보고의 표시를 전하지 않는 일(아래 1.0.x 결함) 때문이다. 소유자 승인과 짝 실행이 필요하다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-06, 2026-12-10 셋째 항목 |
 | 실행 한도: 작업 폴더 러너(`stage-b/run_b.py`)는 96회 중 96회, 110달러 중 105.03달러를 썼다. 다음 실행은 소유자의 말로 한도를 올려야 한다. 비용 추정은 여러 번 낮게 나왔다(3달러라 한 것이 3.97, 4.36달러) | 소유자 | `stage-b/run_b.py` |
-| evals: 2026-12-03 정리, 2026-12-11 정리, 2026-12-18 채점기 수정은 아래 하나를 빼고 모델로 돌리지 않았다. 2026-12-21 path A 실행(1.1.1 사본, `trigger-*` 22개 1회씩)이 2026-12-18에 고친 `orders-by-tweak-likelihood`(tweakable-plan, en·ko)를 읽었고 둘 다 실패했다. 같은 실행에서 `offers-divergent-directions`(prototypes, en·ko)와 `first-reply-covers-step-2`(unknowns, en·ko; `evals/README.md`가 적어 둔 한계)도 실패했다. 모두 1회라 규칙 14로는 판정이 아니고, 원인은 찾지 않았다. 바뀐 가상 사용자 설정과 나머지 채점기를 모델이 뜻대로 읽는지는 실행해야 안다 | 에이전트, 해당 스킬의 다음 변경 때 | `evals/README.md` "The tidy of 2026-12-11" |
+| 1.1.2의 검토가 남긴 것(소유자의 말 "남은 문제도 계속", 2026-12-21): `unknowns` 본문의 Agents 절 첫 문장("A host that can start agents offers two")은 두 에이전트가 없는 호스트(OpenAI zip)에서도 둘이 있다고 말한다. 에이전트를 시작할 수 있다는 조건의 표현이 blindspot(호스트 기준), brainstorm·buy-in(에이전트 이름 기준), `unknowns`에서 서로 다르다. scout 쪽은 그대로 두었으므로 그런 호스트에서 큰 자료를 대화 안에서 읽게 된다. 본문 변경이라 소유자 승인과 규칙 14의 판정이 필요하다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-21의 "What changed"와 "Not measured" |
+| evals: 2026-12-03 정리, 2026-12-11 정리, 2026-12-18 채점기 수정 가운데 모델이 읽은 것은 2026-12-21 path A 실행(1.1.1 사본, `trigger-*` 22개, 플러그인이 있는 쪽과 없는 쪽 1회씩)이 읽은 `trigger-*` 케이스의 채점기뿐이다. 거기에는 2026-12-03에 고친 파일 11개와 2026-12-18에 고친 `orders-by-tweak-likelihood`(tweakable-plan, en·ko)가 들어 있다. 그 실행에서 `orders-by-tweak-likelihood`(en·ko), `offers-divergent-directions`(prototypes, en·ko), `first-reply-covers-step-2`(unknowns, en·ko; `evals/README.md`가 적어 둔 한계)가 실패했다. 모두 1회라 규칙 14로는 판정이 아니고, 원인을 찾은 기록은 없다. `trigger-*` 밖의 케이스와 바뀐 가상 사용자 설정은 돌리지 않았고, path A의 `--scaffold`와 `--allow-tools`는 써 보지 않았다. 바뀐 것을 모델이 뜻대로 읽는지는 실행해야 안다 | 에이전트, 해당 스킬의 다음 변경 때 | `evals/README.md` "The tidy of 2026-12-11" |
 
 ## 1.0.x에서 본 결함, 1.1.x에서 확인하지 않은 것
 
