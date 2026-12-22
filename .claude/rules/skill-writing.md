@@ -195,4 +195,6 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 
     Names and quoted labels keep their exact wording ("Teach me my unknowns", "tweakable plan").
 
+    A request that says a label in other words may start that label's function without the word "unknowns", and that start is not a routing miss (owner, 2026-11-26 and 2026-12-02; the `label-variant-*` cases, whose routing is shown and not scored). Everyday phrases that name what a function does are still not triggers.
+
     An agent's description has no 200-character limit. It says what the agent does and what it should be handed, and ends by saying when to spawn it ("only when the user names this agent or an unknowns skill (…) calls for it") and where other workflows' agents take over ("use the agent that workflow names"); `tests/test_agent_descriptions.py` fixes both.
