@@ -215,6 +215,9 @@ def validate_skill(skill, files):
     if set(fields) - ALLOWED_KEYS:
         errors.append("unsupported frontmatter keys: " + repr(sorted(set(fields) - ALLOWED_KEYS)))
     if not 1 <= len(fields.get("description", "")) <= 1024:
+    if "allowed-tools" in fields:
+        # The Agent Skills spec allows the key; this project's texts carry no tool list.
+        errors.append("allowed-tools is a tool list, and no skill or agent text here carries one")
         errors.append("description must have 1..1024 characters")
     if re.search(r"anthropic|claude", name):
         errors.append("name must not contain the reserved words anthropic or claude")

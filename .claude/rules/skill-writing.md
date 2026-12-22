@@ -165,7 +165,7 @@ All thirteen texts have been restated whole twice, each time on the owner's word
     Leave out guard prose, meaning:
     - prohibitions or stop-and-ask fences with no reason attached ("Never …", "Stop and ask before …")
     - promises to stay read-only, temporary-directory rules, lines forbidding commits or installs
-    - `tools:` allow-lists in agent frontmatter
+    - `tools:` allow-lists in agent frontmatter, and `allowed-tools` in a skill's
     - identity lines ("You are a …")
     - git procedure (one branch per agent, commits made automatically, `isolation: worktree`)
 

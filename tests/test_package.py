@@ -306,6 +306,17 @@ class PackageTest(unittest.TestCase):
             errors = pkg.validate_skill(skill, self.files)
             self.assertTrue(any("exceeds 500 lines" in e for e in errors), errors)
 
+    def test_a_skill_with_a_tool_list_is_rejected(self):
+        import shutil
+        source = ROOT / "skills" / "quiz"
+        text = (source / "SKILL.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            skill = Path(temp) / "quiz"
+            shutil.copytree(source, skill)
+            (skill / "SKILL.md").write_bytes(text.replace("name: quiz\n", "name: quiz\nallowed-tools: Read Grep\n", 1).encode("utf-8"))
+            errors = pkg.validate_skill(skill, self.files)
+            self.assertTrue(any("allowed-tools" in e for e in errors), errors)
+
     def test_bad_frontmatter_is_rejected(self):
         for text in (
             "name: plan\n",
