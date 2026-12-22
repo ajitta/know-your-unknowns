@@ -239,6 +239,22 @@ class MultiturnGradingTest(unittest.TestCase):
         self.assertFalse(result["graded"])
         self.assertIn("not graded", result["graders"][0]["explanation"])
 
+    def test_a_reply_that_never_started_is_a_failure_even_with_text(self):
+        # "Not logged in" arrives as the result's text; the text is not the test.
+        base = {"exit_code": 1, "is_error": True, "text": "Not logged in", "text_blocks": [],
+                "tool_calls": []}
+        self.assertTrue(mt.reply_failed(base))
+        self.assertTrue(mt.reply_failed(dict(base, exit_code=0)))
+        self.assertFalse(mt.reply_failed(dict(base, exit_code=0, is_error=False)))
+        self.assertFalse(mt.reply_failed(dict(base, text_blocks=["a real reply"])))
+        self.assertFalse(mt.reply_failed(dict(base, tool_calls=[{"name": "Read"}])))
+        self.assertTrue(mt.reply_failed(dict(base, is_error=False)))
+        self.assertFalse(mt.reply_failed(dict(base, exit_code=0, is_error=False, text="")))
+        # as before this test: tool calls and no text at all is a reply that died
+        self.assertTrue(mt.reply_failed(dict(base, text="", tool_calls=[{"name": "Read"}])))
+        self.assertFalse(mt.reply_failed(dict(base, text="done", text_blocks=["done"],
+                                              tool_calls=[{"name": "Read"}])))
+
     def test_stop_and_verdict_parsing(self):
         self.assertTrue(mt.parse_stop("STOP"))
         self.assertTrue(mt.parse_stop("  STOP\n"))

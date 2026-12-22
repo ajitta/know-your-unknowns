@@ -22,7 +22,7 @@ What that buys you, concretely:
 
 It packages the methodology of Thariq Shihipar (Anthropic, Claude Code team). Two sources are the origin: the talk **"Field Guide to Fable"** (AI Engineer World's Fair 2026 keynote) and the example collection **"Know your unknowns"** (11 interactive examples) — https://thariqs.github.io/html-effectiveness/unknowns/. The ten functions cover all 11 original examples (prototypes covers two of them; `unknowns` is the caller, with no original counterpart). For fact-checking details, see [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md).
 
-Since 1.0.0 each skill text is written as a function: what it is for, what it works from, the steps where order matters, what it returns, and the grounds the model needs to judge the way itself. The texts as they stand were rewritten on 2026-12-08 against Anthropic's skill authoring best practices and since then, on claude-opus-5-5, the routing cases of the six changed descriptions were run and buy-in and quiz were run in pairs with the 1.0.3 texts; the other bodies have had no run read against a line. The texts are written for claude-fable-5-2 at high effort.
+Since 1.0.0 each skill text is written as a function: what it is for, what it works from, the steps where order matters, what it returns, and the grounds the model needs to judge the way itself. The texts were rewritten on 2026-12-08 against Anthropic's skill authoring best practices (1.1.0) and said again in new sentences on 2026-12-09 (1.1.1); 1.1.2 changed when buy-in and `unknowns` hand the check to the independent-reviewer. Runs of the released texts since the rewrite, all on claude-opus-5-5: for 1.1.0, the routing cases of the changed descriptions, and buy-in and quiz in pairs with the 1.0.3 texts; for 1.1.1, after its release, each of the thirteen texts once on a task with lines written for it, tweakable-plan, the scout, buy-in and quiz in pairs with 1.1.0, and the 22 `trigger-*` cases of the eval suite on a copy; for 1.1.2, buy-in in pairs with 1.1.1. One run of a text can show a plain break and measures nothing more; `CHANGELOG.md` has each run's figures and limits. The texts are written for claude-fable-5-2 at high effort.
 
 ---
 
@@ -91,7 +91,7 @@ Covering the original 11 examples — prototypes covers two, `unknowns` calls th
 
 The plugin is `unknowns`. Say "unknowns" in the request, or use the slash form: Claude Code uses `/unknowns:<skill>`, Codex `$unknowns:<skill>`. Everyday requests without either get an ordinary answer, not a skill.
 
-**Checked by the owner on 0.12.2 (2026-10-28):** the claude.ai install through Add marketplace, which also reaches the Claude mobile app, and the ChatGPT zip upload with a skill called from ChatGPT mobile. **Checked by the owner on 0.14.0 (2026-11-26):** the claude.ai Add marketplace install, the Codex CLI marketplace install and the ChatGPT desktop marketplace install, each with the plugin installed and its main skill starting; Claude desktop; and the ChatGPT zip upload of 0.14.0. **Checked by the owner on 1.0.0 (2026-12-02):** the install in Claude Code, on claude.ai and in the Claude desktop app. **Not yet checked by the owner:** the claude.ai zip upload (not needed when the marketplace route is used); on 1.0.0, the Codex CLI and ChatGPT desktop marketplace installs, the ChatGPT zip upload, ChatGPT mobile and the Claude mobile app; any route on 1.0.1, 1.0.2 or 1.0.3. Recorded automated runs, not owner checks: the Codex CLI with this plugin on 0.10.0, 0.12.1, 0.12.3 and 0.13.0–0.13.4, and an install into an empty Claude Code config from both marketplaces (this repository and `ajitta/claude-plugins`) on every release from 0.13.2 to 1.0.3 (1.0.2 was merged without a release of its own); see `CHANGELOG.md`.
+**Checked by the owner on 0.12.2 (2026-10-28):** the claude.ai install through Add marketplace, which also reaches the Claude mobile app, and the ChatGPT zip upload with a skill called from ChatGPT mobile. **Checked by the owner on 0.14.0 (2026-11-26):** the claude.ai Add marketplace install, the Codex CLI marketplace install and the ChatGPT desktop marketplace install, each with the plugin installed and its main skill starting; Claude desktop; and the ChatGPT zip upload of 0.14.0. **Checked by the owner on 1.0.0 (2026-12-02):** the install in Claude Code, on claude.ai and in the Claude desktop app. **Not yet checked by the owner:** the claude.ai zip upload (not needed when the marketplace route is used); on 1.0.0, the Codex CLI and ChatGPT desktop marketplace installs, the ChatGPT zip upload, ChatGPT mobile and the Claude mobile app; any route on 1.0.1 or any later version. Recorded automated runs, not owner checks: the Codex CLI with this plugin on 0.10.0, 0.12.1, 0.12.3 and 0.13.0–0.13.4, and an install into an empty Claude Code config from both marketplaces (this repository and `ajitta/claude-plugins`) on every release from 0.13.2 to 1.0.3 (1.0.2 was merged without a release of its own) and on 1.1.2 (no such run is recorded for 1.1.0 or 1.1.1); see `CHANGELOG.md`.
 
 **Model:** the texts of 1.0.0 are written for claude-fable-5-2 at high effort, and what was run for the release was run on it in Claude Code. Since 2026-12-08 the runs that judge a change may be made on claude-opus-5-5 at high effort, and the record names the model. Other models and effort levels can load the plugin; nothing is promised for them, and no check on GPT 6.2 Sol is made for a release any more.
 
@@ -169,13 +169,7 @@ The committed generated output is ready to load. After editing source files, reg
 
 Copy complete folders from `plugins/unknowns/skills/<name>/`, including their `agents/openai.yaml`. Each skill folder is self-contained. Copy `unknowns` with any function you copy: five functions (brainstorm, interview, quiz, reference, teach-me) start only when `unknowns` runs them or on a slash command, and nothing is promised for a function installed without it.
 
-For a Claude Code `.claude/skills/` copy with bare agent names, run:
-
-```bash
-python3 scripts/build-skill-zips.py --target local
-```
-
-Copy the desired folders from `dist/local/`; optional agent prompts come from `claude-code/agents/*.md` into `.claude/agents/`. Invocations become `/unknowns` or `/quiz`.
+The same folders serve a Claude Code `.claude/skills/` copy: the texts name the two agents without the plugin's prefix. Optional agent prompts come from `claude-code/agents/*.md` into `.claude/agents/`. Invocations become `/unknowns` or `/quiz`.
 
 For hosts accepting one skill at a time through Customize › Skills:
 
@@ -498,7 +492,7 @@ As Markdown in the conversation. Reply in your own words or by the labels the re
 ```
 skills/<name>/                 source: SKILL.md, agents/openai.yaml
 claude-code/agents/             source: Claude Code agent prompts
-plugin-manifest.json           source manifest, currently 1.1.1
+plugin-manifest.json           source manifest, currently 1.1.2
 packaging/                     shipped README, listing icon, OpenAI interface and SVGs
 .claude-plugin/marketplace.json marketplace -> ./plugins/unknowns
 plugins/unknowns/               generated Claude plugin; the installed payload
@@ -527,13 +521,13 @@ python3 evals/run-manual.py --verify
 python3 evals/run-multiturn.py --verify
 ```
 
-A non-empty `## [Unreleased]` entry in CHANGELOG.md permits changed shipped content to be rebuilt at the same version and updates `plugin-release.json`. Without that entry, changed content requires a version bump. `--check` always rejects stale generated files, archives, or the digest record; rebuild first.
+A non-empty `## [Unreleased]` entry in CHANGELOG.md permits changed shipped content to be rebuilt at the same version and updates `plugin-release.json`. Without that entry, changed content requires a version bump, and on a pull request CI's `version-bump` job asks for one either way. `--check` always rejects stale generated files, archives, or the digest record; rebuild first.
 
-Release: bump `plugin-manifest.json`, move the Unreleased entry under the new version, rebuild, and merge with green CI. An annotated `unknowns--vX.Y.Z` tag then triggers the release workflow, which validates and attaches both committed zips; no release is created by a local build.
+Release: bump `plugin-manifest.json` and the version in the layout above, move the Unreleased entry under the new version, rebuild, and merge with green CI. An annotated `unknowns--vX.Y.Z` tag then triggers the release workflow, which validates and attaches both committed zips; no release is created by a local build.
 
 Text uses UTF-8 and LF. Release archives use ZIP_STORED with fixed timestamps and modes for byte reproducibility. The packager is standard-library-only and supports Python 3.7+; the optional individual-skill helper uses Python 3.9+.
 
-The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Routing results in `docs/trigger-matrix.md` and in `CHANGELOG.md` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03, 2026-12-08 and 2026-12-09 to match the current texts, and have not been run since; `evals/README.md` says how to read it now.
+The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Routing results in `docs/trigger-matrix.md` and in `CHANGELOG.md` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-11, 2026-12-18 and 2026-12-22 to match the current texts. The suite as a whole has not been run since; on 2026-12-21 the 22 `trigger-*` cases were run on a copy of 1.1.1, once with the plugin and once without, which gives no verdict on a grader; `evals/README.md` says how to read it now.
 
 ---
 

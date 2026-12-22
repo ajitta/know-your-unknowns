@@ -641,6 +641,19 @@ def parse_stream(stdout):
     return texts, tool_calls, skills, info
 
 
+def reply_failed(reply):
+    """A reply the CLI reports as an error and that holds nothing of the assistant's to grade.
+
+    That is a reply with no text at all, or one whose only text is the result event's
+    ("Not logged in") with no assistant text and no tool call behind it. A reply with
+    assistant text is graded even when the CLI then reports an error; run-manual.py
+    is stricter there and fails any errored run that made no tool call.
+    """
+    if not (reply["exit_code"] != 0 or reply["is_error"]):
+        return False
+    return not reply["text"].strip() or (not reply["text_blocks"] and not reply["tool_calls"])
+
+
 def assistant_turn(case, claude_bin, plugin_dir, sandbox, message, session_id, timeout,
                    config_dir=None):
     before = snapshot(sandbox)
@@ -750,7 +763,7 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
             if LIMIT_RE.search(reply["text"] or "") or LIMIT_RE.search(reply["stderr"] or ""):
                 stop_reason, error = "error", "usage limit text in reply %d" % (user_count + 1)
                 break
-            if not reply["text"].strip() and (reply["exit_code"] != 0 or reply["is_error"]):
+            if reply_failed(reply):
                 stop_reason = "error"
                 error = "assistant reply %d failed (exit %s): %s" % (
                     user_count + 1, reply["exit_code"], reply["stderr"].strip()[-200:])

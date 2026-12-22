@@ -5,6 +5,8 @@ import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +23,92 @@ def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+
+
+class RepositorySuiteTest(unittest.TestCase):
+    def test_repository_cases_verify(self):
+        # The structural check of the single-turn suite; no model is called.
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = rm.verify(str(ROOT / "plugins" / "unknowns"))
+        self.assertEqual(code, 0, out.getvalue()[-2000:])
+        self.assertEqual(len(rm.discover(None, None)), 133)
+
+    def test_a_run_that_failed_is_marked_not_graded(self):
+        case = rm.load_case(str(ROOT / "evals" / "trigger-en-quiz"))
+        scored = rm.score_run(case, {"failed": True, "exit_code": 1, "stderr": "boom"})
+        self.assertIsNone(scored["mechanical_score"])
+        self.assertTrue(scored["graders"])
+        for grader in scored["graders"]:
+            self.assertIsNone(grader["passed"])
+            self.assertTrue(grader["not_graded"], grader["name"])
+
+
+FAKE_CLI = """#!/bin/sh
+# Stands in for the CLI: a Korean reply as UTF-8, then failure from run $FAIL_FROM on.
+n=$(cat "$COUNT_FILE" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$COUNT_FILE"
+if [ "$n" -ge "$FAIL_FROM" ]; then echo "boom" >&2; exit 1; fi
+cat "$REPLY_FILE"
+"""
+REPLY = "\ud55c\uad6d\uc5b4 \ub2f5 \u2014 ok"
+
+
+@unittest.skipUnless(CAN_RUN_BASH, "the fake CLI is a shell script")
+class BatchSurvivesTest(unittest.TestCase):
+    """A whole batch through main(), with a fake CLI: no model is called."""
+    CASE = "behavior-blindspot-ends-with-improved-prompt"
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="batch-test-")
+        self.fake = os.path.join(self.tmp, "claude")
+        write(self.fake, FAKE_CLI)
+        os.chmod(self.fake, 0o755)
+        events = [{"type": "assistant", "message": {"content": [{"type": "text", "text": REPLY}]}},
+                  {"type": "result", "result": REPLY, "total_cost_usd": 0}]
+        with open(os.path.join(self.tmp, "reply.jsonl"), "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("".join(json.dumps(event, ensure_ascii=False) + "\n" for event in events))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def batch(self, fail_from, runs):
+        # A console and a locale that are not UTF-8: the prompt of CASE is ASCII, so the
+        # only non-ASCII text is the reply read from the CLI and the dash this script prints.
+        out = os.path.join(self.tmp, "out-%d" % fail_from)
+        env = dict(os.environ, PYTHONIOENCODING="ascii", LC_ALL="C", PYTHONCOERCECLOCALE="0",
+                   COUNT_FILE=os.path.join(self.tmp, "count-%d" % fail_from),
+                   REPLY_FILE=os.path.join(self.tmp, "reply.jsonl"), FAIL_FROM=str(fail_from))
+        env.pop("PYTHONUTF8", None)
+        done = subprocess.run([sys.executable, "-X", "utf8=0", str(ROOT / "evals" / "run-manual.py"),
+                               "--case", self.CASE, "--runs", str(runs), "--own-config",
+                               "--claude", self.fake, "--out", out],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        return done, out
+
+    def test_a_failed_run_does_not_cost_the_runs_before_it(self):
+        prompt = (ROOT / "evals" / self.CASE / "prompt.md").read_bytes()
+        prompt.decode("ascii")
+        done, out = self.batch(fail_from=2, runs=2)
+        self.assertEqual(done.returncode, 0, done.stderr.decode("utf-8", "replace")[-800:])
+        with open(os.path.join(out, "manual-result.json"), encoding="utf-8") as handle:
+            runs = json.load(handle)["cases"][0]["runs"]
+        self.assertEqual(len(runs), 2)
+        self.assertEqual(runs[0]["last_message"], REPLY)
+        self.assertFalse(runs[0].get("failed"))
+        self.assertTrue(runs[1]["failed"])
+        self.assertIn(b"SKIP", done.stdout)
+        self.assertFalse(os.path.exists(os.path.join(out, "manual-result.json.part")))
+
+    def test_rubrics_of_runs_that_failed_are_not_listed_for_a_person(self):
+        done, out = self.batch(fail_from=1, runs=1)
+        self.assertEqual(done.returncode, 0, done.stderr.decode("utf-8", "replace")[-800:])
+        with open(os.path.join(out, "summary.md"), encoding="utf-8") as handle:
+            summary = handle.read()
+        self.assertIn("## Rubrics still to score by hand", summary)
+        self.assertNotIn("### ", summary)
+        done, out = self.batch(fail_from=9, runs=1)
+        with open(os.path.join(out, "summary.md"), encoding="utf-8") as handle:
+            self.assertIn("### " + self.CASE, handle.read())
 
 
 class ScaffoldTest(unittest.TestCase):

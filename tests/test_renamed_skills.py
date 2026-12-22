@@ -13,13 +13,12 @@ Asserted:
   * the trigger words users actually say survive in the descriptions:
     "deviation log" in deviation-log, "tweakable plan" in tweakable-plan
 
-Exempt: CHANGELOG.md and IMPLEMENTATION_NOTES.md (dated records), and docs/ except
-the files that describe the current plugin (CURRENT_DOCS), because the dated reports
-there describe the versions they measured. This file is exempt too.
+Exempt: CHANGELOG.md and IMPLEMENTATION_NOTES.md (dated records), and this file.
+docs/ holds only files that describe the current plugin (CURRENT_DOCS); a test keeps
+the two sets equal, so a new docs file is read or the set is changed with it.
 
 Run with: python3 -m unittest tests.test_renamed_skills -v
 """
-import os
 import re
 import subprocess
 import unittest
@@ -71,6 +70,12 @@ class RenamedSkillsTest(unittest.TestCase):
             for old, new in RENAMES.items():
                 self.assertIn(new, names, base)
                 self.assertNotIn(old, names, base)
+
+    def test_every_docs_file_is_checked(self):
+        # docs/ once held dated reports that were exempt; they left the tree, and the
+        # exemption must not let a new docs file through unread. docs/README.md lists the same set.
+        docs = {rel for rel in tracked_files() if rel.startswith("docs/")}
+        self.assertEqual(docs, CURRENT_DOCS)
 
     def test_no_current_file_addresses_an_old_name(self):
         hits = []

@@ -8,7 +8,7 @@ paths:
 
 The first reader of a skill or agent text is a model; maintainers come second. The target is claude-fable-5-2 at effort high.
 
-Anthropic's [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) sets the standard. If one of these rules contradicts that page, the page wins and the rule here is rewritten (owner's ruling, 2026-12-08). For a practice-by-practice comparison of the page with this repository, see `docs/skill-authoring-guide.md`.
+Anthropic's [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) sets the standard. If one of these rules contradicts that page, the page wins and the rule here is rewritten (owner's ruling, 2026-12-08). The exceptions are the model a judging run uses, which the owner ruled, and the practices this repository does not adopt; `docs/skill-authoring-guide.md` gives both, under "Supported models and effort" and "Practices not adopted". For a practice-by-practice comparison of the page with this repository, see `docs/skill-authoring-guide.md`.
 
 How the rules divide:
 
@@ -18,7 +18,7 @@ How the rules divide:
 | 1 to 6 | What a text is |
 | 7 to 12 | How a text reads |
 | 13 to 16 | How a change to a text is judged |
-| 17 | What stays out of a text |
+| 17 | What every sentence of a text is for, and what stays out |
 | 18 | What a description holds |
 
 A passage that reads badly is restructured. Trimming it by deleting words that carry a condition does not count as a fix.
@@ -59,18 +59,18 @@ Rule numbers are permanent, and so is each rule's subject. Older wording lives i
    A text may add a section for each thing that several steps draw on: the hand-off to an agent (`## Using the scout`, `## The check`), or the reviewer's `## Checking a claim by its type`. `unknowns` has no `## Steps` or `## What it returns`; its own sections stand in their place: `## How it is called`, `## Running one function after another`, `## Steps for a task carried through`, `## Labels`, `## Agents` and `## The ten functions`.
 
    Reason: the page asks for three things: a summary of what the skill does, plain steps for work with several stages, and latitude that fits the task. These tasks call for wide latitude, since many approaches can work and the right one turns on the case. The text therefore leaves the method inside each step to the model and gives it grounds to choose by: why a technique works, what goes wrong without it, what the result has to enable. A model that knows the reason can cope with cases the author never imagined.
-2. **Order that matters is written as numbered steps.** A step states the work and the condition that has to be met before the next step starts ("The user's account comes first", "Grade nothing until every question you plan to ask has been asked and has either an answer or a skip"). If the reason behind a step would change the way it is done, the step states that reason.
+2. **Order that matters is written as numbered steps.** A step states the work and, where the next step waits on one, the condition that has to be met before it starts ("The user's account comes first", "Grade nothing until every question you plan to ask has been asked and has either an answer or a skip"). If the reason behind a step would change the way it is done, the step states that reason.
    - Steps mark stages; they are not scripts. The number of questions, the choice of sources, the count of versions are all left to the model, with grounds given under `## What bears on your judgment`.
    - A figure that rests on nothing stays out. Counting is the model's decision.
    - A step refers to `## What it returns` for the contents of a deliverable instead of restating them.
-3. **A condition on what is returned stands at the sentence that makes the thing.** The pattern is "their request rewritten as a prompt that carries these", never a prompt made in one sentence and constrained three paragraphs further down. Conditions that drift away from their object tend not to be met. The same applies to fallbacks, for when no agent can start, no file can be written or no user replies: state the fallback in its own sentence beside the thing it concerns ("If no agent can be started, do the reading yourself"), with no separate branch for each host.
-4. **Each of the ten functions stands alone.** No function names another, and a function acts the same way whoever calls it. When some other function has already run, it speaks of what "an earlier skill returned" (tweakable-plan: "an earlier skill's return") and takes that material along with its labels. Only `unknowns` decides an order among functions. Its function table has a row for every function, giving the gap that function closes, what it receives and the main part of what it returns, and any change to what a function takes in or gives back is checked against its row. Functions may name the two agents and "the unknowns skill"; the agents' descriptions, in turn, name the skills that call them.
+3. **A condition on what is returned stands at the sentence that makes the thing.** The pattern is blindspot's "The request rewritten as a prompt that carries everything above and is ready to send unchanged", never a prompt made in one sentence and constrained three paragraphs further down. Conditions that drift away from their object tend not to be met. The same applies to fallbacks, for when no agent can start, no file can be written or no user replies: state the fallback in its own sentence beside the thing it concerns ("If no agent can be started, do the reading yourself"), with no separate branch for each host.
+4. **Each of the ten functions stands alone.** No function names another, and a function acts the same way whoever calls it. When some other function has already run, it speaks of what "an earlier skill returned" (tweakable-plan and interview: "an earlier skill's return") and takes that material along with its labels. Only `unknowns` decides an order among functions. Its function table has a row for every function, giving the gap that function closes, what it receives and the main part of what it returns, and any change to what a function takes in or gives back is checked against its row. Functions may name the two agents and "the unknowns skill"; the agents' descriptions, in turn, name the skills that call them.
 5. **A request with no gap of the function's kind is simply done.** In each function the second paragraph says so, in that function's vocabulary: carry out the request, note in a single line that no gap of the function's kind was found, and disregard the remainder of the text. tweakable-plan works differently, by the owner's ruling of 2026-11-28: if the work contains no decision worth a review document, it hands back a short plan together with a line explaining that.
 
    Reason: before this sentence existed, a function called by name delivered its entire return even when the request had no gap. Altering the sentence alters behaviour (rule 14).
 6. **A text adds only what the model does not already have, and its examples are concrete.**
    - Test every sentence: is it something the model needs, and does it earn the tokens it costs? Keep a ground when it changes what the model does; drop a general truth that changes nothing.
-   - Examples are short and specific, set in parentheses ("sorting a line", "the data model, the migration approach"), and where a text has several they come from different fields (rule 0).
+   - Examples are short and specific ("sorting a line", "the data model, the migration approach"), and where a text has several they come from different fields (rule 0).
    - If a deliverable lives in a file, the text may supply a default layout in a code block (as deviation-log does for an entry). It then says that the layout is only a default and names the part of it that must hold.
    - An example must never coincide with the request, subject or material of any case used to judge the text, since a pass would then reflect the example instead of the condition. Two examples are kept by ruling, and the cases avoid them: the chain in `unknowns` ("unknowns: a blind spot pass, then interview me on what it leaves open") and "sorting a line" in blindspot and quiz.
 
@@ -94,12 +94,14 @@ Rule numbers are permanent, and so is each rule's subject. Older wording lives i
    | In buy-in's document, whatever is unfinished, unknown or unverified | *open items* (never "limits", which belongs to the row above) |
 
    Where more than one text carries the same sentence, the copies match exactly, so that one search turns up every copy and an edit to one is an edit to all. Currently shared:
-   - "Don't run this method on a request that has no such gap; the method would only get in the request's way." and the close of that paragraph, "and ignore the rest of this text."
+   - "Don't run this method on a request that has no such gap; the method would only get in the request's way." and, later in that paragraph, "and ignore the rest of this text."
    - "Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known."
    - "A finding is only as good as its basis.", between blindspot and the two agents
    - the label lines for how a fact is known, wherever a text lists them ("**Read:** you opened the source; say where." and the five that follow it). Each text lists only the labels its own work can produce: independent-reviewer uses "Inferred from what was read" because it works from sources rather than statements, and teach-me uses two labels, placing "not checked" under general knowledge for anything an outside body controls. Three lines differ where the agent's work asks more: unknowns-scout's **Read** line asks for the file, line, section or record, and its **Ran** line adds "Never label something as run unless you ran it."; independent-reviewer's **Not checked** line asks why as well as where to look.
-   - "The agent sees none of this conversation. Give it", wherever a text hands work to an agent
+   - "The agent sees none of this conversation. Give it", wherever a function hands work to an agent (blindspot, brainstorm, buy-in)
    - "The user sees the scout's report only through you.", in blindspot and brainstorm
+   - "each named source read, or reported as not read." and "anything you drop, name and explain.", in blindspot and brainstorm
+   - "**Write the report** laid out under "What you return".", in the two agents
 10. **Bold marks a term the reader must find again**, or names a step, a ground or a deliverable at the start of its item. It never covers a whole sentence of running prose. Four bold phrases in one line leave no emphasis at all.
 11. **Parallel items each get their own row or their own labelled bullet, and no bullet is paragraph-sized.** If each of several items is treated in its own way, give every one a table row, or a bullet opening with its bold label. Table cells carry nothing the prose did not. A bullet that is collecting several parenthesised conditions should become a short list or a table.
 12. **Moving a sentence can change its meaning.**
@@ -121,6 +123,8 @@ All thirteen texts have been restated whole twice, each time on the owner's word
     - strings that must not appear in any shipped file (a pane name, `AskUserQuestion`, `.html`, `$ARGUMENTS`);
     - `/references/` in a body, which reflects the current fact that no skill has a reference file and not a principle (a skill that gets one updates those tests in the same change, `docs/skill-authoring-guide.md`);
     - every backticked path in a body pointing at a file that exists.
+
+    The last two hold for skill bodies and not for agent bodies. The list gives the checks an edit most often meets and is not the whole of them: `tests/test_portability.py`, `tests/test_skill_descriptions.py`, `tests/test_trigger_containment.py`, `tests/test_renamed_skills.py`, `tests/test_agent_descriptions.py`, `tests/test_package.py` and `validate_skill` in `tools/package.py` hold the rest (a description equal to its entry in `scripts/skill-descriptions.json` and keeping the phrases the READMEs advertise, the frontmatter keys and their forms, a skill body of 500 lines at most, strings of features removed since, no Korean and no year in a shipped text).
 
     When an approved change deletes something a test quotes, rewrite the test around what still matters rather than keeping the sentence alive for it. Before renaming a heading or renumbering anything, also search `docs/` and `README*.md` for references to it.
 14. **Which check a change needs depends on what it can alter: reading the diff, a review of its conditions, or a run.** The table settles it; if unsure, pick the row that requires a run.
@@ -160,16 +164,16 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 
 ## What the text is for
 
-17. **Every sentence says what is done, what is returned, or a fact the model needs to judge how.** The plugin is there to surface and resolve what is unknown in rule 0's three cells. Concretely, its texts examine how the plan differs from the ground it lands on, supply vocabulary the user lacks, lay out alternatives for the user to react to, ask about what the AI is in no position to know or weigh, set the AI's own gaps beside the user's, label what has been confirmed apart from what is assumed, keep a record of where the work departed from its plan, test whether the user can account for the result, and confirm with the user whether the result reached the outcome.
+17. **Every sentence says what the text is for, what it works from, what is done, what is returned, or a fact the model needs to judge how.** The plugin is there to surface and resolve what is unknown in rule 0's three cells. Concretely, its texts examine how the plan differs from the ground it lands on, supply vocabulary the user lacks, lay out alternatives for the user to react to, ask about what the AI is in no position to know or weigh, set the AI's own gaps beside the user's, label what has been confirmed apart from what is assumed, keep a record of where the work departed from its plan, test whether the user can account for the result, and confirm with the user whether the result reached the outcome.
 
     Leave out guard prose, meaning:
     - prohibitions or stop-and-ask fences with no reason attached ("Never …", "Stop and ask before …")
     - promises to stay read-only, temporary-directory rules, lines forbidding commits or installs
-    - `tools:` allow-lists in agent frontmatter
+    - `tools:` allow-lists in agent frontmatter, and `allowed-tools` in a skill's
     - identity lines ("You are a …")
     - git procedure (one branch per agent, commits made automatically, `isolation: worktree`)
 
-    What survives is a limit on the return that states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each followed by why. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
+    What survives is a limit on the return that states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each with its reason in the same sentence or the paragraph before it. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
 
     Reason: no sentence can enforce anything. A user who needs enforcement sets it up in their own harness (permission modes, hooks, sandboxes), which does what words cannot; meanwhile every guard sentence costs attention on each run, taken from the sentences that do the work.
 
@@ -190,5 +194,7 @@ All thirteen texts have been restated whole twice, each time on the owner's word
     Reason: all descriptions load in every conversation, whether their skills run or not. Editing a description is a routing change, so rule 14's third row applies. (The limit: owner, 2026-11-12; the gates: 2026-12-02; the third person follows from the page prevailing, 2026-12-08. Routing figures: `CHANGELOG.md` 1.0.0 and 1.1.0.)
 
     Names and quoted labels keep their exact wording ("Teach me my unknowns", "tweakable plan").
+
+    A request that says a label in other words may start that label's function without the word "unknowns", and that start is not a routing miss (owner, 2026-11-26 and 2026-12-02; the `label-variant-*` cases, whose routing is shown and not scored). Everyday phrases that name what a function does are still not triggers.
 
     An agent's description has no 200-character limit. It says what the agent does and what it should be handed, and ends by saying when to spawn it ("only when the user names this agent or an unknowns skill (…) calls for it") and where other workflows' agents take over ("use the agent that workflow names"); `tests/test_agent_descriptions.py` fixes both.

@@ -14,6 +14,7 @@ import io
 import json
 import posixpath
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -214,6 +215,9 @@ def validate_skill(skill, files):
         errors.append("name must match the skill folder and use lowercase letters, digits and hyphens")
     if set(fields) - ALLOWED_KEYS:
         errors.append("unsupported frontmatter keys: " + repr(sorted(set(fields) - ALLOWED_KEYS)))
+    if "allowed-tools" in fields:
+        # The Agent Skills spec allows the key; this project's texts carry no tool list.
+        errors.append("allowed-tools is a tool list, and no skill or agent text here carries one")
     if not 1 <= len(fields.get("description", "")) <= 1024:
         errors.append("description must have 1..1024 characters")
     if re.search(r"anthropic|claude", name):
@@ -458,6 +462,57 @@ def check_release(files: dict[str, bytes]) -> list[str]:
     return []
 
 
+def _version_key(version: str):
+    """Order of X.Y.Z and X.Y.Z-suffix: a suffix comes before its release, as in semver."""
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?", version or "")
+    if not match:
+        return None
+    suffix = match.group(4)
+    if suffix is None:
+        rank = (1,)
+    else:
+        # numeric identifiers sort as numbers and before alphanumeric ones
+        rank = (0,) + tuple((0, int(part), "") if part.isdigit() else (1, 0, part)
+                            for part in suffix.split("."))
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3)), rank)
+
+
+def release_at(ref: str) -> dict:
+    """plugin-release.json as committed at a git ref."""
+    shown = subprocess.run(["git", "show", ref + ":plugin-release.json"], cwd=str(ROOT),
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if shown.returncode != 0:
+        raise ValueError("cannot read plugin-release.json at " + ref + ": "
+                         + shown.stderr.decode("utf-8", "replace").strip())
+    try:
+        recorded = json.loads(shown.stdout.decode("utf-8"))
+    except ValueError as error:
+        raise ValueError("plugin-release.json at " + ref + " is not JSON: " + str(error))
+    if not isinstance(recorded, dict):
+        raise ValueError("plugin-release.json at " + ref + " is not a JSON object")
+    return recorded
+
+
+def check_against(ref: str, files: dict[str, bytes]) -> list[str]:
+    """Shipped content that differs from the ref's carries a later version than the ref's.
+
+    check_release compares only with the plugin-release.json of the same tree, which a
+    rebuild under [Unreleased] notes rewrites at the same version. An install updates only
+    on a version change, so content merged at the version already on main never reaches it.
+    """
+    version, digest, _recorded = _release_state(files)
+    base = release_at(ref)
+    if base.get("digest") == digest:
+        return []
+    ours, theirs = _version_key(version), _version_key(base.get("version"))
+    if ours is None or theirs is None:
+        return [f"cannot compare version {version!r} with {base.get('version')!r} at {ref}"]
+    if ours > theirs:
+        return []
+    return [f"shipped files differ from {ref}, which is at {base.get('version')}, and this tree is at "
+            f"{version}: bump version in plugin-manifest.json before this is merged, then run tools/package.py"]
+
+
 def record_release(files: dict[str, bytes]) -> list[str]:
     version, digest, recorded = _release_state(files)
     if recorded.get("version") == version and recorded.get("digest") != digest and not has_unreleased_notes():
@@ -501,13 +556,22 @@ def write_outputs(files: dict[str, bytes]) -> None:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check committed output without writing")
+    parser.add_argument("--against", metavar="REF",
+                        help="with --check: fail when shipped content differs from the git ref's "
+                             "and the version is not later than the ref's")
     args = parser.parse_args(argv)
+    if args.against is not None and not args.check:
+        parser.error("--against needs --check")
+    if args.against is not None and not args.against.strip():
+        parser.error("--against needs a git ref")
     try:
         skills = skill_dirs()
         files = plugin_files(skills)
         errors = collect_errors(skills, files)
         if not errors:
             errors = check_release(files) + check_generated(files) if args.check else record_release(files)
+        if not errors and args.against is not None:
+            errors = check_against(args.against, files)
         for error in errors:
             print("ERROR", error.encode("ascii", "backslashreplace").decode("ascii"))
         if errors:

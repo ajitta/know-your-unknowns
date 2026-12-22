@@ -68,16 +68,18 @@ class PackageTest(unittest.TestCase):
                         self.assertEqual(set(fields) - pkg.ALLOWED_KEYS, set(), (name, member))
 
     def test_generated_skills_copy_their_source_folders(self):
-        # No shared references are vendored: each generated skill is its source folder.
+        # Read from plugins/unknowns/ on disk. No shared references are vendored, and
+        # claude-code/skill-frontmatter.json adds a key to no skill, so each generated
+        # skill folder is its source folder; a skill that gains a key changes this test.
+        self.assertEqual(pkg.claude_code_frontmatter(), {})
         for skill in self.skills:
-            own = pkg.source_files(skill)
-            prefix = "skills/" + skill.name + "/"
-            self.assertEqual(own, {k[len(prefix):]: v for k, v in self.files.items() if k.startswith(prefix)})
+            generated = ROOT / "plugins" / "unknowns" / "skills" / skill.name
+            self.assertEqual(pkg.source_files(skill), pkg.source_files(generated), skill.name)
 
     def test_source_and_generated_skill_bodies_are_identical(self):
         for skill in self.skills:
-            self.assertEqual((skill / "SKILL.md").read_bytes(),
-                             self.files["skills/" + skill.name + "/SKILL.md"])
+            generated = ROOT / "plugins" / "unknowns" / "skills" / skill.name / "SKILL.md"
+            self.assertEqual((skill / "SKILL.md").read_bytes(), generated.read_bytes(), skill.name)
 
     def test_no_repository_files_shipped(self):
         allowed = {".claude-plugin", "README.md", "LICENSE", "NOTICE", "skills", "agents"}
@@ -138,10 +140,15 @@ class PackageTest(unittest.TestCase):
                 errors = pkg.validate_openai_interface(changed, assets, skill_names=names)
                 self.assertTrue(any("$unknowns:<skill>" in e for e in errors), errors)
 
-    def test_generated_files_use_lf(self):
-        for name, data in self.files.items():
-            if name != pkg.CLAUDE_ICON_PATH:
-                self.assertNotIn(b"\r", data, name)
+    def test_shipped_text_uses_lf_on_disk(self):
+        # Read from disk: the packager strips CR from what it packs, so the bytes it
+        # returns cannot show a source or a generated file that holds one.
+        roots = [ROOT / "skills", ROOT / "claude-code", ROOT / "packaging", ROOT / "plugins" / "unknowns"]
+        paths = [p for root in roots for p in root.rglob("*") if p.is_file() and p.suffix != ".png"]
+        paths.append(ROOT / "plugin-manifest.json")
+        self.assertGreater(len(paths), 50)
+        for path in paths:
+            self.assertNotIn(b"\r", path.read_bytes(), path.relative_to(ROOT).as_posix())
 
     def test_zips_reproducible_and_versioned(self):
         version = json.loads(pkg.MANIFEST.read_text(encoding="utf-8"))["version"]
@@ -300,6 +307,66 @@ class PackageTest(unittest.TestCase):
             (skill / "SKILL.md").write_bytes((text + "line\n" * 500).encode("utf-8"))
             errors = pkg.validate_skill(skill, self.files)
             self.assertTrue(any("exceeds 500 lines" in e for e in errors), errors)
+
+    def test_a_skill_with_a_tool_list_is_rejected(self):
+        import shutil
+        source = ROOT / "skills" / "quiz"
+        text = (source / "SKILL.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            skill = Path(temp) / "quiz"
+            shutil.copytree(source, skill)
+            (skill / "SKILL.md").write_bytes(text.replace("name: quiz\n", "name: quiz\nallowed-tools: Read Grep\n", 1).encode("utf-8"))
+            errors = pkg.validate_skill(skill, self.files)
+            self.assertTrue(any("allowed-tools" in e for e in errors), errors)
+
+    def test_changed_content_needs_a_later_version_than_the_base(self):
+        version = json.loads((ROOT / "plugin-manifest.json").read_text(encoding="utf-8"))["version"]
+        digest = pkg.content_digest(self.files)
+        major, minor, patch = pkg._version_key(version)[:3]
+        later = "%d.%d.%d" % (major, minor, patch + 1)
+        cases = (
+            ("same content, same version", {"version": version, "digest": digest}, False),
+            ("changed content, same version", {"version": version, "digest": "0" * 64}, True),
+            ("changed content, base is earlier", {"version": "0.0.1", "digest": "0" * 64}, False),
+            ("changed content, base is later", {"version": later, "digest": "0" * 64}, True),
+            ("changed content, base version unreadable", {"version": "banana", "digest": "0" * 64}, True),
+        )
+        for label, base, fails in cases:
+            with self.subTest(label), mock.patch.object(pkg, "release_at", return_value=base):
+                errors = pkg.check_against("origin/main", self.files)
+                self.assertEqual(bool(errors), fails, errors)
+                if fails:
+                    self.assertIn("cannot compare" if base["version"] == "banana" else "bump version", errors[0])
+
+    def test_versions_order_as_semver_orders_them(self):
+        ordered = ["1.1.2", "1.2.0-rc.1", "1.2.0-rc.2", "1.2.0-rc.10", "1.2.0-rc.beta", "1.2.0", "1.2.1", "1.10.0"]
+        keys = [pkg._version_key(v) for v in ordered]
+        self.assertEqual(keys, sorted(keys))
+        self.assertEqual(len(set(keys)), len(keys))
+        self.assertIsNone(pkg._version_key("1.2"))
+        self.assertIsNone(pkg._version_key("banana"))
+
+    def test_against_needs_check_and_a_readable_ref(self):
+        script = str(ROOT / "tools/package.py")
+        alone = subprocess.run([sys.executable, script, "--against", "HEAD"], capture_output=True)
+        self.assertEqual(alone.returncode, 2)
+        import shutil
+        if shutil.which("git") is None or subprocess.run(
+                ["git", "rev-parse", "--git-dir"], cwd=str(ROOT), capture_output=True).returncode != 0:
+            self.skipTest("not a git checkout")
+        empty = subprocess.run([sys.executable, script, "--check", "--against", ""], capture_output=True)
+        self.assertEqual(empty.returncode, 2)
+        missing = subprocess.run([sys.executable, script, "--check", "--against", "no-such-ref"], capture_output=True)
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn(b"cannot read plugin-release.json", missing.stdout)
+
+    def test_changelog_newest_version_is_the_manifest_version(self):
+        # The release order moves [Unreleased] under the new version; a bump without its
+        # section, or a section without its bump, stops here.
+        version = json.loads((ROOT / "plugin-manifest.json").read_text(encoding="utf-8"))["version"]
+        headings = re.findall(r"^## \[?(\d+\.\d+\.\d+[0-9A-Za-z.-]*)\]?", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+        self.assertTrue(headings)
+        self.assertEqual(headings[0], version)
 
     def test_bad_frontmatter_is_rejected(self):
         for text in (

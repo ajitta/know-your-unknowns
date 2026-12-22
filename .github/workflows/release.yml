@@ -15,13 +15,13 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
       - name: Install Claude Code CLI
@@ -48,6 +48,28 @@ jobs:
             got="$(unzip -p "releases/$1" "$2" | python -c 'import json,sys; print(json.load(sys.stdin)["version"])')"
             [ "$got" = "$version" ] || { echo "::error::releases/$1 carries $got, expected $version"; exit 1; }
           done
+      - name: The tag is annotated, its commit is on main, and the changelog is closed
+        # AGENTS.md, Release: the tag follows the merge of the versioned change. A version
+        # with a suffix is a prerelease and may be tagged off main. The unit tests above
+        # hold the changelog's newest version section to the manifest version.
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          git fetch --force origin "refs/tags/${tag}:refs/tags/${tag}"
+          test "$(git cat-file -t "${tag}")" = tag || { echo "::error::$tag is not an annotated tag on origin"; exit 1; }
+          case "${tag#unknowns--v}" in
+            *-*) echo "prerelease: not required to be on main" ;;
+            *)
+              git fetch origin "+refs/heads/main:refs/remotes/origin/main"
+              git merge-base --is-ancestor "${tag}^{commit}" origin/main || { echo "::error::$tag does not point at a commit on main"; exit 1; }
+              ;;
+          esac
+          notes=0
+          python -c 'import importlib.util as u, sys; s = u.spec_from_file_location("package", "tools/package.py"); m = u.module_from_spec(s); s.loader.exec_module(m); sys.exit(3 if m.has_unreleased_notes() else 0)' || notes=$?
+          case "$notes" in
+            0) ;;
+            3) echo "::error::CHANGELOG.md still holds [Unreleased] notes: move them under the version before tagging"; exit 1 ;;
+            *) echo "::error::could not read CHANGELOG.md for [Unreleased] notes (exit $notes)"; exit 1 ;;
+          esac
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}

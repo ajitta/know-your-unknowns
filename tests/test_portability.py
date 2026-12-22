@@ -42,14 +42,34 @@ class PortabilityTest(unittest.TestCase):
             files = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
             self.assertEqual(files, {"SKILL.md", "agents/openai.yaml"}, folder.name)
 
-    def test_missing_tool_line_is_one_shared_sentence(self):
+    def test_old_missing_tool_sentences_stay_out(self):
         # The texts before 1.0.0 shared one missing-tool sentence; since 1.0.0 each text says in
         # its own words what holds without a tool, so the old sentence and its variants stay out.
         for path in (PLUGIN / "skills").glob("*/SKILL.md"):
             text = path.read_text(encoding="utf-8")
-            self.assertLessEqual(text.count(MISSING_TOOL), 1, path)
+            self.assertNotIn(MISSING_TOOL, text, path)
             self.assertNotIn("No file system", text, path)
             self.assertNotIn("No question tool", text, path)
+
+    def test_shipped_sources_hold_no_korean(self):
+        # AGENTS.md, Languages: what ships is English. Descriptions have a test of their own;
+        # this one reads every shipped source, bodies and agents included.
+        hangul = re.compile("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
+        roots = [ROOT / "skills", ROOT / "claude-code", ROOT / "packaging"]
+        paths = [p for root in roots for p in root.rglob("*") if p.is_file() and p.suffix != ".png"]
+        paths.append(ROOT / "plugin-manifest.json")
+        self.assertGreater(len(paths), 25)
+        for path in paths:
+            self.assertIsNone(hangul.search(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix())
+
+    def test_shipped_texts_carry_no_date(self):
+        # docs/skill-authoring-guide.md, "No time-sensitive information": no skill or
+        # agent text carries a date. A year is the part every written date has.
+        year = re.compile(r"\b(?:19|20)\d\d\b")
+        texts = list((PLUGIN / "skills").glob("*/SKILL.md")) + list((PLUGIN / "agents").glob("*.md"))
+        self.assertEqual(len(texts), 13)
+        for path in texts:
+            self.assertIsNone(year.search(path.read_text(encoding="utf-8")), path)
 
     def test_agents_inherit_every_tool(self):
         for path in (PLUGIN / "agents").glob("*.md"):

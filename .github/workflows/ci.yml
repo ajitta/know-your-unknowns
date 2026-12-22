@@ -23,8 +23,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.x"
       - name: Check committed packages
@@ -40,14 +40,31 @@ jobs:
       - name: Build individual local skills
         run: python scripts/build-skill-zips.py --target local
 
+  version-bump:
+    # A pull request whose shipped content differs from its base carries a later
+    # version: installs update only on a version change (AGENTS.md, Versions).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Fetch the base branch
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+      - name: Changed shipped content carries a later version than the base
+        run: python tools/package.py --check --against "origin/$BASE_REF"
+
   plugin-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.x"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           # The npm package requires Node.js 22 or later.
           node-version: "22"
