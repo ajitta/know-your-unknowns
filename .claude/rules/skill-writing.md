@@ -94,12 +94,14 @@ Rule numbers are permanent, and so is each rule's subject. Older wording lives i
    | In buy-in's document, whatever is unfinished, unknown or unverified | *open items* (never "limits", which belongs to the row above) |
 
    Where more than one text carries the same sentence, the copies match exactly, so that one search turns up every copy and an edit to one is an edit to all. Currently shared:
-   - "Don't run this method on a request that has no such gap; the method would only get in the request's way." and the close of that paragraph, "and ignore the rest of this text."
+   - "Don't run this method on a request that has no such gap; the method would only get in the request's way." and, later in that paragraph, "and ignore the rest of this text."
    - "Anything an earlier skill returned in this conversation, labels included: whose each item is and how each fact is known."
    - "A finding is only as good as its basis.", between blindspot and the two agents
    - the label lines for how a fact is known, wherever a text lists them ("**Read:** you opened the source; say where." and the five that follow it). Each text lists only the labels its own work can produce: independent-reviewer uses "Inferred from what was read" because it works from sources rather than statements, and teach-me uses two labels, placing "not checked" under general knowledge for anything an outside body controls. Three lines differ where the agent's work asks more: unknowns-scout's **Read** line asks for the file, line, section or record, and its **Ran** line adds "Never label something as run unless you ran it."; independent-reviewer's **Not checked** line asks why as well as where to look.
-   - "The agent sees none of this conversation. Give it", wherever a text hands work to an agent
+   - "The agent sees none of this conversation. Give it", wherever a function hands work to an agent (blindspot, brainstorm, buy-in)
    - "The user sees the scout's report only through you.", in blindspot and brainstorm
+   - "each named source read, or reported as not read." and "anything you drop, name and explain.", in blindspot and brainstorm
+   - "**Write the report** laid out under "What you return".", in the two agents
 10. **Bold marks a term the reader must find again**, or names a step, a ground or a deliverable at the start of its item. It never covers a whole sentence of running prose. Four bold phrases in one line leave no emphasis at all.
 11. **Parallel items each get their own row or their own labelled bullet, and no bullet is paragraph-sized.** If each of several items is treated in its own way, give every one a table row, or a bullet opening with its bold label. Table cells carry nothing the prose did not. A bullet that is collecting several parenthesised conditions should become a short list or a table.
 12. **Moving a sentence can change its meaning.**
