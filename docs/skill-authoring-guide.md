@@ -87,7 +87,7 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 
 | Practice | Status | Note |
 |---|---|---|
-| Clear sequential steps | adopted | Rule 2 puts order that matters into numbered steps under `## Steps`; each step names a stage and the condition for going on, never a count. |
+| Clear sequential steps | adopted | Rule 2 puts order that matters into numbered steps under `## Steps`; each step names a stage and, where there is one, the condition for going on, never a count. |
 | A checklist the model copies into its reply and ticks off | not used | The page suggests this for workflows that are especially complex. The longest sequence here, `unknowns` carrying a task through, spans many replies, and a ticked list in each of them would compete with the result. |
 | Go back to an earlier step when a check fails | covered where the check brings outside evidence | The independent-reviewer agent, and the labels blindspot and the scout attach to how each fact is known. A loop in which the model only rereads what it wrote brings no new evidence, so none is added. |
 | Plan, validate, execute with a script | n/a | There are no scripts. |
