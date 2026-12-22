@@ -130,7 +130,7 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 
 ## Checklist for a skill change
 
-1. Read `.claude/rules/skill-writing.md`, and grep `tests/` for any phrase the edit touches (rule 13).
+1. Read `.claude/rules/skill-writing.md`, and grep `tests/` and `evals/` for any phrase the edit touches (rule 13): eval graders quote body sentences word for word.
 2. The body stays below 500 lines, needs no other file, and keeps the parts of rule 1. A new step needs an order that matters; a new ground needs to change what the model would do (rules 2 and 6).
 3. If the description changes, keep its gate word for word unless the gate is the thing being changed, stay within 200 characters with no XML tags (rule 18), and make the same change in `scripts/skill-descriptions.json`.
 4. Place each new condition, with its reason, at the sentence that makes what it conditions (rule 3).
