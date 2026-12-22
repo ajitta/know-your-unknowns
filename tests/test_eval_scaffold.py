@@ -23,6 +23,25 @@ def write(path, text):
         handle.write(text)
 
 
+class RepositorySuiteTest(unittest.TestCase):
+    def test_repository_cases_verify(self):
+        # The structural check of the single-turn suite; no model is called.
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = rm.verify(str(ROOT / "plugins" / "unknowns"))
+        self.assertEqual(code, 0, out.getvalue()[-2000:])
+        self.assertEqual(len(rm.discover(None, None)), 133)
+
+    def test_a_run_that_failed_is_not_listed_for_a_judge(self):
+        case = rm.load_case(str(ROOT / "evals" / "trigger-en-quiz"))
+        scored = rm.score_run(case, {"failed": True, "exit_code": 1, "stderr": "boom"})
+        self.assertIsNone(scored["mechanical_score"])
+        self.assertTrue(scored["graders"])
+        for grader in scored["graders"]:
+            self.assertIsNone(grader["passed"])
+            self.assertTrue(grader["not_graded"], grader["name"])
+
+
 class ScaffoldTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="scaffold-test-")

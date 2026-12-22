@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run this eval suite by the manual headless method.
 
-`claude plugin eval` is the first-class runner for the cases in this directory, but
-it is gated behind early access on some accounts. This script runs the *same* case
+`claude plugin eval` takes its cases only from below the plugin, and this directory
+is kept outside it (evals/README.md, path A). This script runs the *same* case
 files through plain `claude -p`, the method docs/trigger-eval-v0.3.0.md (commit 400af13) used by hand,
 so the suite is reproducible today and produces a comparable record.
 
@@ -69,8 +69,15 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Grader types this script can decide without a judge model.
-MECHANICAL = {"tool_used", "regex", "file_exists"}
+# A console that cannot encode a character (an old Windows code page) must not end
+# a batch: results are written when the batch ends.
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if _reconfigure is not None:
+        try:
+            _reconfigure(errors="replace")
+        except ValueError:
+            pass
 
 # Everything `claude -p` might reach for that these cases do not grant. Passed to
 # --disallowedTools so a case's allowed_tools list means the same thing it means
@@ -207,7 +214,7 @@ def load_case(case_dir):
     }
 
 
-def discover(case_glob, tag, every=False):
+def discover(case_glob, tag):
     cases = []
     for entry in sorted(os.listdir(HERE)):
         case_dir = os.path.join(HERE, entry)
@@ -552,8 +559,10 @@ def run_once(case, with_plugin, root, claude_bin, crowd_root=None, budget_fracti
         started = time.time()
         timed_out = False
         try:
-            proc = subprocess.run(cmd, cwd=sandbox, capture_output=True, text=True,
-                                  timeout=case["timeout_seconds"], env=env)
+            # The CLI writes UTF-8 whatever the locale is; text=True alone would decode
+            # it with the locale's encoding and fail on a Korean reply.
+            proc = subprocess.run(cmd, cwd=sandbox, capture_output=True, encoding="utf-8",
+                                  errors="replace", timeout=case["timeout_seconds"], env=env)
             stdout, stderr, code = proc.stdout, proc.stderr, proc.returncode
         except subprocess.TimeoutExpired:
             stdout, stderr, code = "", "timed out after %ds" % case["timeout_seconds"], -1
@@ -713,6 +722,7 @@ def score_run(case, run):
         return {"graders": [{"name": g["name"], "type": g["type"],
                              "weight": float(g.get("weight", 1)),
                              "display_only": is_display_only(g), "passed": None,
+                             "not_graded": True,
                              "criteria": g.get("criteria", ""),
                              "explanation": why + " — not graded"}
                             for g in case["graders"]],
@@ -782,7 +792,7 @@ def verify(root):
     """Structural self-check. Costs nothing: no model is called."""
     problems = []
     descriptions = skill_descriptions(root)
-    cases = discover(None, None, every=True)
+    cases = discover(None, None)
     if not cases:
         problems.append("no cases found")
 
@@ -969,6 +979,8 @@ def main():
     root = os.path.abspath(args.plugin_dir or plugin_root())
     if shutil.which(args.claude) is None and not os.path.exists(args.claude):
         raise SystemExit("claude binary not found: %s" % args.claude)
+    # resolved, so an npm install on Windows (claude.cmd) is found by subprocess too
+    claude_bin = shutil.which(args.claude) or args.claude
 
     # absolute, so the filler plugin written under it resolves from each run's temporary cwd
     out_dir = os.path.abspath(args.out or os.path.join(
@@ -991,6 +1003,11 @@ def main():
               "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "cases": []}
 
+    def save_report():
+        # after every run, so a batch that stops early keeps what it paid for
+        with open(os.path.join(out_dir, "manual-result.json"), "w", encoding="utf-8") as handle:
+            json.dump(report, handle, ensure_ascii=False, indent=2)
+
     for case in cases:
         if args.timeout:
             case["timeout_seconds"] = args.timeout
@@ -1001,14 +1018,16 @@ def main():
         print("\n=== %s (%d run(s) x %d arm(s))" % (case["name"], runs, len(arms)))
         entry = {"name": case["name"], "description": case["description"],
                  "tags": case["tags"], "runs": []}
+        report["cases"].append(entry)
         for arm in arms:
             for index in range(runs):
-                run = run_once(case, arm == "with", root, args.claude, crowd_root,
+                run = run_once(case, arm == "with", root, claude_bin, crowd_root,
                                args.budget_fraction, args.own_config)
                 scored = score_run(case, run)
                 run.pop("trace", None)
                 run.update(scored)
                 entry["runs"].append(run)
+                save_report()
                 shown = "TIMEOUT" if scored.get("timed_out") else "FAILED" if scored.get("failed") else (
                     "n/a" if scored["mechanical_score"] is None
                     else "%.2f" % scored["mechanical_score"])
@@ -1029,14 +1048,13 @@ def main():
                 if run.get("plugin_errors"):
                     print("      plugin errors: %s" % json.dumps(run["plugin_errors"])[:300])
                 for grader in scored["graders"]:
-                    mark = {True: "PASS", False: "FAIL", None: "JUDGE"}[grader["passed"]]
+                    mark = "SKIP" if grader.get("not_graded") else \
+                        {True: "PASS", False: "FAIL", None: "JUDGE"}[grader["passed"]]
                     note = " (display-only)" if grader["display_only"] else ""
                     print("      %-5s %-34s %s%s"
                           % (mark, grader["name"], grader["explanation"], note))
-        report["cases"].append(entry)
 
-    with open(os.path.join(out_dir, "manual-result.json"), "w", encoding="utf-8") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
+    save_report()
 
     lines = ["# Manual eval run", "",
              "- method: `claude -p` + stream-json (see evals/README.md)",
@@ -1064,7 +1082,8 @@ def main():
                          % (case["name"], run["arm"], shown, run["manual_graders"]))
     lines += ["", "## Rubrics still to score by hand", ""]
     for case in report["cases"]:
-        pending = [g for run in case["runs"] for g in run["graders"] if g["passed"] is None]
+        pending = [g for run in case["runs"] for g in run["graders"]
+                   if g["passed"] is None and not g.get("not_graded")]
         for grader in {g["name"]: g for g in pending}.values():
             lines += ["### %s / %s" % (case["name"], grader["name"]), "",
                       grader.get("criteria", ""), ""]
