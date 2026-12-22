@@ -16,10 +16,11 @@
 **What changed**
 - `.claude/rules/skill-writing.md` (the precedence paragraph) and `docs/skill-authoring-guide.md` ("Practices not adopted") carry the added sentence. `AGENTS.md` points at the guide's list and is unchanged.
 - `docs/handoff.md`: the row is removed, the state says so, and the branch table no longer cites it.
+- `tweakable-plan/derived-done-criteria` (`409caa2`) is pushed to origin, on the owner's "둘 다 진행" to that and to merging this change; until then the commit was on one computer only. The handoff's branch table says so.
 - No shipped file changed; no model was run.
 
 **Left open**
-- The other items under the entry below's "Todo for human" (the GitHub settings; pushing or dropping `tweakable-plan/derived-done-criteria`).
+- The GitHub settings under the entry below's "Todo for human".
 
 ## [2026-12-22] A repository health pass in three rounds; the repository's own criteria audited, fixed and checked with the files
 

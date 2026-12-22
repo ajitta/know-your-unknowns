@@ -94,10 +94,10 @@
 | `validity-kinds-2026-12-06` | 첫째·둘째 라운드 상태 `356c466`·`9cbacb9`(작업 폴더 `JUDGING-D.md`·`STATE.md`가 브랜치 이름으로 인용) | 로컬 |
 | `kinds-apart-2026-12-06` | 실행한 세 변경 `cbbc00c`(같은 기록이 브랜치 이름으로 인용) | 로컬 |
 | `ajitta/audit-habermas-validity-assumptions` | `e5a9f5d`(PR #77) | 로컬 |
-| `tweakable-plan/derived-done-criteria` | `409caa2`(row 21의 바뀐 문구, 병합하지 않음) | 로컬 |
+| `tweakable-plan/derived-done-criteria` | `409caa2`(row 21의 바뀐 문구, 병합하지 않음) | 로컬, 원격 |
 | `agent-availability-by-name` | `4731ec8`·`b676cd3`·`7f0aeef`·`349b0fb`(PR #100, squash 병합; `IMPLEMENTATION_NOTES.md` 2026-12-21이 브랜치 이름으로 인용) | 로컬, 원격 |
 | `claude/repo-health-7oup2d` | `a8920dd`·`4c9004e`·`82c97de`와 PR #102의 나머지 커밋(squash 병합; 기준을 고친 커밋이 하나씩 따로 있고, `IMPLEMENTATION_NOTES.md` 2026-12-22의 정비 항목이 인용) | 원격 |
 
-원격의 main 밖 브랜치는 이 표에서 '원격'인 일곱뿐이고(2026-12-22), 로컬에도 이 표 밖의 브랜치는 없다(2026-12-21). '로컬'만인 행은 저장소를 새로 받은 곳에서는 확인할 수 없다. 다만 그 행들이 인용하는 커밋은 `409caa2` 하나를 빼고 origin의 `refs/pull/<번호>/head`(31, 42, 44, 57, 70, 71, 77)에서 닿는다(2026-12-22 확인). `409caa2`는 origin의 어느 ref에도 없어 그 브랜치가 있는 컴퓨터에만 있다. 경위는 `IMPLEMENTATION_NOTES.md` 2026-12-11과 2026-12-18 항목에 있다.
+원격의 main 밖 브랜치는 이 표에서 '원격'인 여덟뿐이고(2026-12-22), 로컬에도 이 표 밖의 브랜치는 없다(2026-12-21). '로컬'만인 행은 저장소를 새로 받은 곳에서는 확인할 수 없다. 다만 그 행들이 인용하는 커밋은 origin의 `refs/pull/<번호>/head`(31, 42, 44, 57, 70, 71, 77)에서 닿는다(2026-12-22 확인). 경위는 `IMPLEMENTATION_NOTES.md` 2026-12-11과 2026-12-18 항목에 있다.
 
 이전 판: 2026-12-18에 줄이기 전의 이 문서 전문은 커밋 `7ad3fef`에 있다. 0.13.1 이전의 인계 문단은 `d9daf07`, 1.0.0 이전 텍스트의 남은 일과 Sol 확인 절차는 `1d81981`, 0.13.2–0.17.0의 릴리스별 인계는 `e2d6f1d`, 1.0.0–1.0.3의 상태와 남은 일 전문은 `400af13`의 `docs/handoff.md`에 있다.
