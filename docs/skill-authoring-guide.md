@@ -2,7 +2,7 @@
 
 This file answers one question for whoever changes a skill or agent text here: which of Anthropic's official authoring practices this repository follows, which rule or check enforces each, and which it declines, with the reason. The official pages are [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (read in its `.md` rendering, since HTML extractors drop its callouts) and the [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). They were last read against this repository on 2026-12-08.
 
-The best-practices page outranks `.claude/rules/skill-writing.md`. If the two disagree, follow the page and change the rules file (owner's ruling 2026-12-08). Rule numbers below are those of that file.
+The best-practices page outranks `.claude/rules/skill-writing.md`. If the two disagree, follow the page and change the rules file (owner's ruling 2026-12-08), except for the departures the owner has ruled: the model a judging run uses ("Supported models and effort") and the list under "Practices not adopted". Rule numbers below are those of that file.
 
 ## Contents
 
