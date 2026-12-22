@@ -641,6 +641,16 @@ def parse_stream(stdout):
     return texts, tool_calls, skills, info
 
 
+def reply_failed(reply):
+    """A reply that never started: the CLI reports an error and the assistant did nothing.
+
+    The error may still arrive as text in the result event ("Not logged in"), so the
+    text is not the test; run-manual.py reads a failed run the same way.
+    """
+    return bool((reply["exit_code"] != 0 or reply["is_error"])
+                and not reply["text_blocks"] and not reply["tool_calls"])
+
+
 def assistant_turn(case, claude_bin, plugin_dir, sandbox, message, session_id, timeout,
                    config_dir=None):
     before = snapshot(sandbox)
@@ -750,7 +760,7 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
             if LIMIT_RE.search(reply["text"] or "") or LIMIT_RE.search(reply["stderr"] or ""):
                 stop_reason, error = "error", "usage limit text in reply %d" % (user_count + 1)
                 break
-            if not reply["text"].strip() and (reply["exit_code"] != 0 or reply["is_error"]):
+            if reply_failed(reply):
                 stop_reason = "error"
                 error = "assistant reply %d failed (exit %s): %s" % (
                     user_count + 1, reply["exit_code"], reply["stderr"].strip()[-200:])

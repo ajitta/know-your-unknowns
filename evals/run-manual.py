@@ -70,7 +70,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # A console that cannot encode a character (an old Windows code page) must not end
-# a batch: results are written when the batch ends.
+# a batch with an exception.
 for _stream in (sys.stdout, sys.stderr):
     _reconfigure = getattr(_stream, "reconfigure", None)
     if _reconfigure is not None:
@@ -97,7 +97,7 @@ def read(path):
 
 def split_frontmatter(text, where):
     """Return (frontmatter dict, body). Mirrors the CLI's prose-.md reader."""
-    text = text.lstrip("﻿")
+    text = text.lstrip("\ufeff")
     if not text.startswith("---"):
         return {}, text
     match = re.match(r"^---[ \t]*\n(.*?)\n---[ \t]*\n?", text, re.DOTALL)
@@ -912,9 +912,10 @@ def verify(root):
                        for g in case["graders"]):
                 problems.append("%s: no trigger indicator for unknowns:%s" % (name, skill))
 
-        if name.startswith("neg-"):
+        if name.startswith("neg-") or "negative" in case["tags"]:
+            # a guard on any tool (a skill or an agent), under any case name
             guards = [g for g in case["graders"] if g["type"] == "tool_used"
-                      and g.get("tool") == "Skill" and "arm" in g]
+                      and ("arm" in g or g.get("max") == 0)]
             for guard in guards:
                 if guard.get("min") != 0 or guard.get("max") != 0 or guard.get("arm") != "both":
                     problems.append("%s/%s: a must-NOT-fire guard needs min: 0, max: 0, "
@@ -1005,8 +1006,11 @@ def main():
 
     def save_report():
         # after every run, so a batch that stops early keeps what it paid for
-        with open(os.path.join(out_dir, "manual-result.json"), "w", encoding="utf-8") as handle:
+        # written beside the file and moved over it, so a stop mid-write keeps the last one
+        target = os.path.join(out_dir, "manual-result.json")
+        with open(target + ".part", "w", encoding="utf-8") as handle:
             json.dump(report, handle, ensure_ascii=False, indent=2)
+        os.replace(target + ".part", target)
 
     for case in cases:
         if args.timeout:
@@ -1085,7 +1089,8 @@ def main():
         pending = [g for run in case["runs"] for g in run["graders"]
                    if g["passed"] is None and not g.get("not_graded")]
         for grader in {g["name"]: g for g in pending}.values():
-            lines += ["### %s / %s" % (case["name"], grader["name"]), "",
+            mark = " [weight 0: reported, not scored]" if grader.get("weight") == 0 else ""
+            lines += ["### %s / %s%s" % (case["name"], grader["name"], mark), "",
                       grader.get("criteria", ""), ""]
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
