@@ -57,7 +57,7 @@ Each practice has a status: **covered** (a rule or check here already does it), 
 | References one level deep from `SKILL.md` | covered by design | There are no reference files. One that is added is linked from `SKILL.md` only, and `tests/test_portability.py` and `tests/test_skill_descriptions.py`, which hold the current file set, change with it. |
 | Table of contents in reference files over 100 lines | n/a | Applies once a reference file exists. This guide has one. |
 | Forward slashes in paths | covered | No backslash path appears in a skill or agent. |
-| Fully qualified tool names (`Server:tool`) | covered | A text refers to an agent by its bare name (`unknowns-scout`, `independent-reviewer`), and Claude Code shows it with the plugin prefix (`unknowns:unknowns-scout`, `unknowns:independent-reviewer`). |
+| Fully qualified tool names (`Server:tool`) | does not apply | The practice is for MCP tools, and no text names one. A text refers to an agent by its bare name (`unknowns-scout`, `independent-reviewer`), and Claude Code shows it with the plugin prefix (`unknowns:unknowns-scout`, `unknowns:independent-reviewer`). |
 | Utility scripts, "solve, don't defer", package dependencies | n/a | Nothing executable ships. A text covers the cases where no agent can start or no file can be written with a sentence of its own about what then holds (rule 3). |
 
 ### Reference-file audit
@@ -115,17 +115,17 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 | Practice | Status | Note |
 |---|---|---|
 | At least three evaluations per skill | covered, with a limit | Every skill has single-turn cases in `evals/`, and nine have multi-turn cases too. All were written against the pre-1.0 texts, and the suite has not been run as a whole since. Which graders still judge a result: `evals/README.md`. The tasks and keys used to judge 1.0.0 are kept outside the repository (`docs/handoff.md`). |
-| A baseline without the skill | covered | `--arm` in `evals/run-manual.py`. It compares with and without the plugin, not one plugin version with another; the owner does not run version comparisons. |
+| A baseline without the skill | covered | `--arm` in `evals/run-manual.py`. It compares with and without the plugin, not one plugin version with another; the owner does not run comparisons between releases. A paired run for one change (rule 14) is a different thing: it sets the text before that change beside the text after it. |
 | Claude A writes, Claude B uses, watch and refine | covered | What goes wrong is taken from runs of the text, read by someone other than its author (rule 14). |
-| Test with real usage | covered | The owner's checks on real surfaces are recorded in the handoff. |
+| Test with real usage | covered, with a limit | The owner's install checks on real surfaces are recorded in the handoff, the last of them on 1.0.0; they record that the plugin installs and its main skill starts, not use. |
 
 ## Practices not adopted
 
 - **Testing on Haiku and Sonnet.** The model policy above takes its place.
-- **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the grounds (rule 10). When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
+- **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the grounds, as rule 10 says of bold. When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
 - **Guard prose around fragile steps.** Rule 17: a user who needs enforcement builds it into their own harness.
 - **A checklist to copy and tick off.** For the reason under "Workflows and feedback loops".
-- **Gerund names** (`processing-pdfs`). The page only says "consider". The names are how users call the functions (`/unknowns:quiz`), and the rename test pins them; renaming would break users' habits with no routing gain.
+- **Gerund names** (`processing-pdfs`). The page only says "consider". The names are how users call the functions (`/unknowns:quiz`); renaming would break users' habits with no routing gain. (`tests/test_renamed_skills.py` keeps four retired names from returning; it does not pin the current ones.)
 - **Reference files.** None so far, for the reasons of the audit above.
 
 ## Checklist for a skill change
