@@ -29,7 +29,7 @@ python3 scripts/build-skill-zips.py
 - **Purpose.** Rule 0 of the rules file defines why the plugin exists: three cells of what the user and the AI know, taken from the Blind, Hidden and Unknown panes of the Johari window. Shipped text never uses the pane names; it says what the user does not know and the AI does, what the AI does not know, and what neither knows. The cells apply to any field, and success is measured by the outcome, not by the output. Every decision about a skill answers to this rule.
 - **Files and zips.** Line endings are LF; on Windows, write UTF-8 bytes or request LF explicitly. The release zips are byte-reproducible: ZIP_STORED, fixed timestamps and modes, Unix create_system.
 - **CI and portability.** CI runs the package tests plus strict validation of both the plugin and the marketplace. Keep build tools working on Windows, and quote any path that contains a space or a dollar sign. Both agents inherit all tools, and no agent or skill text contains tool lists, read-only promises or other guard prose (.claude/rules/skill-writing.md rule 17).
-- **Console output.** Messages printed to the console are ASCII, and stdout and stderr use errors="replace", so an old Windows console cannot make the packager crash.
+- **Console output.** The packager's console messages are ASCII. Every script run from a console (the packager, `scripts/build-skill-zips.py`, both eval runners) sets errors="replace" on stdout and stderr, so an old Windows console cannot make it crash; `tests/test_console.py` checks each.
 
 ## Release
 
