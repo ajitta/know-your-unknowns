@@ -13,9 +13,9 @@ Asserted:
   * the trigger words users actually say survive in the descriptions:
     "deviation log" in deviation-log, "tweakable plan" in tweakable-plan
 
-Exempt: CHANGELOG.md and IMPLEMENTATION_NOTES.md (dated records), and docs/ except
-the files that describe the current plugin (CURRENT_DOCS), because the dated reports
-there describe the versions they measured. This file is exempt too.
+Exempt: CHANGELOG.md and IMPLEMENTATION_NOTES.md (dated records), and this file.
+docs/ holds only files that describe the current plugin (CURRENT_DOCS); a test keeps
+the two sets equal, so a new docs file is read or the set is changed with it.
 
 Run with: python3 -m unittest tests.test_renamed_skills -v
 """

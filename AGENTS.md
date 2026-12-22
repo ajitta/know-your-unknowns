@@ -2,7 +2,7 @@
 
 What this repository produces is one plugin, Know Your Unknowns. It ships eleven skills, `unknowns` and the ten functions it can run, together with two Claude Code agents. All thirteen texts target claude-fable-5-2 at effort high.
 
-Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a document keeps to one language; the one mixed document is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Korean eval cases (the `*-ko-*` prompts, and graders that quote Korean) are test material and stay Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
+Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a document keeps to one language; the one mixed document is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Korean eval material (prompts, fixtures and graders that hold or quote Korean) is test material and stays Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
 
 Rules that bind are also in docs/handoff.md, in Korean: the conditions written on its open items, what to watch for when a run is read (지켜볼 것), how a run is judged beyond rule 14 and the order of a release (판정과 릴리스), the owner's standing decisions (다른 곳에 없는 소유자 결정), and which branches may be deleted (브랜치 규칙). Its 상태 section says where the work stands; check it against the repository and trust the repository where they differ.
 
@@ -19,7 +19,7 @@ claude plugin validate --strict .
 python3 scripts/build-skill-zips.py
 ```
 
-The two `claude` commands need the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, Node.js 22 or later). On a branch that changes shipped content, also run `python3 tools/package.py --check --against origin/main` (see Versions).
+The two `claude` commands need the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`; CI uses Node.js 22). On a branch that changes shipped content, also run `python3 tools/package.py --check --against origin/main` (see Versions).
 
 ## Layout and editing rules
 
@@ -37,4 +37,4 @@ The two `claude` commands need the Claude Code CLI (`npm install -g @anthropic-a
 
 ## Release
 
-After the versioned change is merged and CI is green, pushing an annotated tag unknowns--vX.Y.Z triggers .github/workflows/release.yml. The workflow verifies the tag (annotated, named for the manifest version, pointing at a commit on main), the generated files, the tests, the version recorded in each zip's manifest and that CHANGELOG.md holds no [Unreleased] notes, and then attaches the two committed zips, using the tag message as release notes. Do not commit to main directly: work on a branch, and push, tag or merge only with the user's authorization.
+After the versioned change is merged and CI is green, pushing an annotated tag unknowns--vX.Y.Z triggers .github/workflows/release.yml. The workflow verifies the tag (annotated, named for the manifest version, and pointing at a commit on main unless the version has a suffix, which makes it a prerelease), the generated files, the tests, the version recorded in each zip's manifest and that CHANGELOG.md holds no [Unreleased] notes, and then attaches the two committed zips, using the tag message as release notes. Do not commit to main directly: work on a branch, and push, tag or merge only with the user's authorization.
