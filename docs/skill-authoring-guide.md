@@ -26,7 +26,7 @@ The page's per-model questions, as they apply here:
 
 | The page asks | Here |
 |---|---|
-| Opus: does the skill avoid over-explaining? | Each sentence either belongs to what the text is for, works from or returns, or is a ground for judgment (rule 17). |
+| Opus: does the skill avoid over-explaining? | Each sentence says what the text is for, what it works from, what is done or what is returned, or is a ground for judgment (rule 17). |
 | Haiku: is there enough guidance? | Steps fix the order; grounds tell the model how to work inside a step (rules 1 and 2). When a run goes wrong, ask which fact or which order the model was missing and change that once, at its cause (rule 15). |
 | Sonnet: is it clear and efficient? | Answered by the two rows above. |
 

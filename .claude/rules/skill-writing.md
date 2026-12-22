@@ -18,7 +18,7 @@ How the rules divide:
 | 1 to 6 | What a text is |
 | 7 to 12 | How a text reads |
 | 13 to 16 | How a change to a text is judged |
-| 17 | What stays out of a text |
+| 17 | What every sentence of a text is for, and what stays out |
 | 18 | What a description holds |
 
 A passage that reads badly is restructured. Trimming it by deleting words that carry a condition does not count as a fix.
@@ -164,7 +164,7 @@ All thirteen texts have been restated whole twice, each time on the owner's word
 
 ## What the text is for
 
-17. **Every sentence says what is done, what is returned, or a fact the model needs to judge how.** The plugin is there to surface and resolve what is unknown in rule 0's three cells. Concretely, its texts examine how the plan differs from the ground it lands on, supply vocabulary the user lacks, lay out alternatives for the user to react to, ask about what the AI is in no position to know or weigh, set the AI's own gaps beside the user's, label what has been confirmed apart from what is assumed, keep a record of where the work departed from its plan, test whether the user can account for the result, and confirm with the user whether the result reached the outcome.
+17. **Every sentence says what the text is for, what it works from, what is done, what is returned, or a fact the model needs to judge how.** The plugin is there to surface and resolve what is unknown in rule 0's three cells. Concretely, its texts examine how the plan differs from the ground it lands on, supply vocabulary the user lacks, lay out alternatives for the user to react to, ask about what the AI is in no position to know or weigh, set the AI's own gaps beside the user's, label what has been confirmed apart from what is assumed, keep a record of where the work departed from its plan, test whether the user can account for the result, and confirm with the user whether the result reached the outcome.
 
     Leave out guard prose, meaning:
     - prohibitions or stop-and-ask fences with no reason attached ("Never …", "Stop and ask before …")
@@ -173,7 +173,7 @@ All thirteen texts have been restated whole twice, each time on the owner's word
     - identity lines ("You are a …")
     - git procedure (one branch per agent, commits made automatically, `isolation: worktree`)
 
-    What survives is a limit on the return that states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each followed by why. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
+    What survives is a limit on the return that states why it exists: "Do none of the work", "What you deliver is the check. Hand the work back untouched", each with its reason in the same sentence or the paragraph before it. Phrase it as what gets returned and what is left to whom, not as a prohibition. Agents inherit every tool; they may write code, tests and scripts, and use git.
 
     Reason: no sentence can enforce anything. A user who needs enforcement sets it up in their own harness (permission modes, hooks, sandboxes), which does what words cannot; meanwhile every guard sentence costs attention on each run, taken from the sentences that do the work.
 
