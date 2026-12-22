@@ -317,6 +317,35 @@ class PackageTest(unittest.TestCase):
             errors = pkg.validate_skill(skill, self.files)
             self.assertTrue(any("allowed-tools" in e for e in errors), errors)
 
+    def test_changed_content_needs_a_later_version_than_the_base(self):
+        version = json.loads((ROOT / "plugin-manifest.json").read_text(encoding="utf-8"))["version"]
+        digest = pkg.content_digest(self.files)
+        major, minor, patch = (int(part) for part in version.split("."))
+        earlier = "%d.%d.%d" % (major, minor, patch - 1) if patch else "%d.%d.%d" % (major, minor - 1, 0) if minor else "%d.0.0" % (major - 1)
+        later = "%d.%d.%d" % (major, minor, patch + 1)
+        cases = (
+            ("same content, same version", {"version": version, "digest": digest}, False),
+            ("changed content, same version", {"version": version, "digest": "0" * 64}, True),
+            ("changed content, base is earlier", {"version": earlier, "digest": "0" * 64}, False),
+            ("changed content, base is later", {"version": later, "digest": "0" * 64}, True),
+        )
+        for label, base, fails in cases:
+            with self.subTest(label), mock.patch.object(pkg, "release_at", return_value=base):
+                errors = pkg.check_against("origin/main", self.files)
+                self.assertEqual(bool(errors), fails, errors)
+                if fails:
+                    self.assertIn("bump version", errors[0])
+
+    def test_against_needs_check_and_a_readable_ref(self):
+        script = str(ROOT / "tools/package.py")
+        alone = subprocess.run([sys.executable, script, "--against", "HEAD"], capture_output=True)
+        self.assertEqual(alone.returncode, 2)
+        if subprocess.run(["git", "rev-parse", "--git-dir"], cwd=str(ROOT), capture_output=True).returncode != 0:
+            self.skipTest("not a git checkout")
+        missing = subprocess.run([sys.executable, script, "--check", "--against", "no-such-ref"], capture_output=True)
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn(b"cannot read plugin-release.json", missing.stdout)
+
     def test_bad_frontmatter_is_rejected(self):
         for text in (
             "name: plan\n",
