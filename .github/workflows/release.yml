@@ -49,17 +49,27 @@ jobs:
             [ "$got" = "$version" ] || { echo "::error::releases/$1 carries $got, expected $version"; exit 1; }
           done
       - name: The tag is annotated, its commit is on main, and the changelog is closed
-        # AGENTS.md, Release: the tag follows the merge of the versioned change. The unit
-        # tests above hold the changelog's newest version section to the manifest version.
+        # AGENTS.md, Release: the tag follows the merge of the versioned change. A version
+        # with a suffix is a prerelease and may be tagged off main. The unit tests above
+        # hold the changelog's newest version section to the manifest version.
         run: |
           tag="${GITHUB_REF_NAME}"
           git fetch --force origin "refs/tags/${tag}:refs/tags/${tag}"
           test "$(git cat-file -t "${tag}")" = tag || { echo "::error::$tag is not an annotated tag on origin"; exit 1; }
-          git fetch origin "+refs/heads/main:refs/remotes/origin/main"
-          git merge-base --is-ancestor "${tag}^{commit}" origin/main || { echo "::error::$tag does not point at a commit on main"; exit 1; }
-          if python -c 'import importlib.util as u, sys; s = u.spec_from_file_location("package", "tools/package.py"); m = u.module_from_spec(s); s.loader.exec_module(m); sys.exit(0 if m.has_unreleased_notes() else 1)'; then
-            echo "::error::CHANGELOG.md still holds [Unreleased] notes: move them under the version before tagging"; exit 1
-          fi
+          case "${tag#unknowns--v}" in
+            *-*) echo "prerelease: not required to be on main" ;;
+            *)
+              git fetch origin "+refs/heads/main:refs/remotes/origin/main"
+              git merge-base --is-ancestor "${tag}^{commit}" origin/main || { echo "::error::$tag does not point at a commit on main"; exit 1; }
+              ;;
+          esac
+          notes=0
+          python -c 'import importlib.util as u, sys; s = u.spec_from_file_location("package", "tools/package.py"); m = u.module_from_spec(s); s.loader.exec_module(m); sys.exit(3 if m.has_unreleased_notes() else 0)' || notes=$?
+          case "$notes" in
+            0) ;;
+            3) echo "::error::CHANGELOG.md still holds [Unreleased] notes: move them under the version before tagging"; exit 1 ;;
+            *) echo "::error::could not read CHANGELOG.md for [Unreleased] notes (exit $notes)"; exit 1 ;;
+          esac
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}

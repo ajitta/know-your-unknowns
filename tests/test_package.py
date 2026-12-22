@@ -335,6 +335,8 @@ class PackageTest(unittest.TestCase):
             with self.subTest(label), mock.patch.object(pkg, "release_at", return_value=base):
                 errors = pkg.check_against("origin/main", self.files)
                 self.assertEqual(bool(errors), fails, errors)
+                if fails:
+                    self.assertIn("cannot compare" if base["version"] == "banana" else "bump version", errors[0])
 
     def test_versions_order_as_semver_orders_them(self):
         ordered = ["1.1.2", "1.2.0-rc.1", "1.2.0-rc.2", "1.2.0-rc.10", "1.2.0-rc.beta", "1.2.0", "1.2.1", "1.10.0"]

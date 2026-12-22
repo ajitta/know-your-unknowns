@@ -484,7 +484,13 @@ def release_at(ref: str) -> dict:
     if shown.returncode != 0:
         raise ValueError("cannot read plugin-release.json at " + ref + ": "
                          + shown.stderr.decode("utf-8", "replace").strip())
-    return json.loads(shown.stdout.decode("utf-8"))
+    try:
+        recorded = json.loads(shown.stdout.decode("utf-8"))
+    except ValueError as error:
+        raise ValueError("plugin-release.json at " + ref + " is not JSON: " + str(error))
+    if not isinstance(recorded, dict):
+        raise ValueError("plugin-release.json at " + ref + " is not a JSON object")
+    return recorded
 
 
 def check_against(ref: str, files: dict[str, bytes]) -> list[str]:
