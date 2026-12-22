@@ -124,6 +124,8 @@ All thirteen texts have been restated whole twice, each time on the owner's word
     - `/references/` in a body, which reflects the current fact that no skill has a reference file and not a principle (a skill that gets one updates those tests in the same change, `docs/skill-authoring-guide.md`);
     - every backticked path in a body pointing at a file that exists.
 
+    The last two hold for skill bodies and not for agent bodies. The list gives the checks an edit most often meets and is not the whole of them: `tests/test_portability.py`, `tests/test_skill_descriptions.py`, `tests/test_renamed_skills.py`, `tests/test_agent_descriptions.py` and `validate_skill` in `tools/package.py` hold the rest (a description equal to its entry in `scripts/skill-descriptions.json`, the frontmatter keys and their forms, a body of 500 lines at most, strings of features removed since).
+
     When an approved change deletes something a test quotes, rewrite the test around what still matters rather than keeping the sentence alive for it. Before renaming a heading or renumbering anything, also search `docs/` and `README*.md` for references to it.
 14. **Which check a change needs depends on what it can alter: reading the diff, a review of its conditions, or a run.** The table settles it; if unsure, pick the row that requires a run.
 
