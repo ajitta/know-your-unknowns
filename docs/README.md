@@ -21,7 +21,7 @@
 | 범위 | 언어 | 까닭 |
 |------|------|------|
 | `docs/handoff.md` | 한국어 | 소유자가 읽고 고치는 인계 문서로, `AGENTS.md`가 정한 예외 |
-| 이미 한국어인 문서와 기록(이 색인, trigger-matrix.md, 2026-10-26 전 `IMPLEMENTATION_NOTES.md` 항목) | 한국어 그대로 | 번역하지 않는다. 안을 고칠 때도 그 파일의 언어로 써서 파일마다 한 언어를 지킨다 |
+| 이미 한국어인 문서와 기록(이 색인, trigger-matrix.md, 2026-10-26 전 `IMPLEMENTATION_NOTES.md` 항목) | 한국어 그대로 | 번역하지 않는다. 안을 고칠 때도 그 파일의 언어로 써서 파일마다 한 언어를 지킨다. 두 언어가 섞인 파일은 날짜별 기록인 `IMPLEMENTATION_NOTES.md` 하나다 |
 
 스킬 description은 영어로만 쓰고, 한국어 요청에 뜨는지는 eval로 잰다([trigger-matrix.md](trigger-matrix.md)의 "한국어 문구"). 답을 어느 언어로 하는지는 배포 텍스트가 정하지 않는다. 지금 스킬 본문에는 산출물 언어를 정하는 문장이 없고, 답의 언어를 채점하는 eval도 없다.
 

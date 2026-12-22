@@ -2,7 +2,7 @@
 
 What this repository produces is one plugin, Know Your Unknowns. It ships eleven skills, `unknowns` and the ten functions it can run, together with two Claude Code agents. All thirteen texts target claude-fable-5-2 at effort high.
 
-Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since each file uses one language only. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
+Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a file keeps to one language; the one mixed file is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
 
 ## Commands
 

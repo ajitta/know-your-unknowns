@@ -51,6 +51,17 @@ class PortabilityTest(unittest.TestCase):
             self.assertNotIn("No file system", text, path)
             self.assertNotIn("No question tool", text, path)
 
+    def test_shipped_sources_hold_no_korean(self):
+        # AGENTS.md, Languages: what ships is English. Descriptions have a test of their own;
+        # this one reads every shipped source, bodies and agents included.
+        hangul = re.compile("[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
+        roots = [ROOT / "skills", ROOT / "claude-code", ROOT / "packaging"]
+        paths = [p for root in roots for p in root.rglob("*") if p.is_file() and p.suffix != ".png"]
+        paths.append(ROOT / "plugin-manifest.json")
+        self.assertGreater(len(paths), 25)
+        for path in paths:
+            self.assertIsNone(hangul.search(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix())
+
     def test_agents_inherit_every_tool(self):
         for path in (PLUGIN / "agents").glob("*.md"):
             fm = re.match(r"^---\n(.*?)\n---\n", path.read_text(encoding="utf-8"), re.S).group(1)
