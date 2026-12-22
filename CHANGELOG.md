@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Checked (developer-only)
+
+- **After the 1.1.0, 1.1.1 and 1.1.2 tags, checked late (2026-12-22; no run with a model).** The release order asks for three checks after each tag, and no entry recorded them for these three. For each: the tag is annotated, the release body is the tag message, and both release assets' sha256 equal the zips committed at the tag (1.1.0 `know-your-unknowns.zip` `bc26646b…`, `know-your-unknowns-openai.zip` `5052345e…`; 1.1.1 `cd623cb7…`, `05f71d46…`; 1.1.2 `e734d9e7…`, `86e7f1eb…`). For 1.1.2, the version both marketplaces now serve: an install into an empty Claude Code config (CLI 2.1.355) from this repository's marketplace and from `ajitta/claude-plugins` gives 1.1.2 with 11 skills and 2 agents, and the installed folder equals `plugins/unknowns/` file for file apart from the CLI's own `.in_use` marker. The catalog entry's description in `ajitta/claude-plugins` equals this repository's marketplace entry. The installs of 1.1.0 and 1.1.1 can no longer be made, since a marketplace serves its current version, so for those two the install step stays unrecorded.
+
 ## [1.1.2] - 2026-12-21
 
 ### Changed
