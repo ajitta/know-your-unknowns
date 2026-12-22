@@ -72,7 +72,7 @@ Look again when a body passes about 300 lines or a single conditional part grows
 
 ### Degrees of freedom
 
-The page sets freedom by how fragile and how variable a task is. The tasks here are open fields in its terms: many ways work and the right one depends on the case. Steps therefore name stages and the condition for moving on, and leave the method within each stage to judgment:
+The page sets freedom by how fragile and how variable a task is. The tasks here are open fields in its terms: many ways work and the right one depends on the case. Steps therefore name stages and, where there is one, the condition for moving on, and leave the method within each stage to judgment:
 
 | Freedom | Covers | Written as |
 |---|---|---|
@@ -125,7 +125,7 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 - **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the grounds, as rule 10 says of bold. When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
 - **Guard prose around fragile steps.** Rule 17: a user who needs enforcement builds it into their own harness.
 - **A checklist to copy and tick off.** For the reason under "Workflows and feedback loops".
-- **Gerund names** (`processing-pdfs`). The page only says "consider". The names are how users call the functions (`/unknowns:quiz`); renaming would break users' habits with no routing gain. (`tests/test_renamed_skills.py` keeps four retired names from returning; it does not pin the current ones.)
+- **Gerund names** (`processing-pdfs`). The page only says "consider". The names are how users call the functions (`/unknowns:quiz`); renaming would break users' habits with no routing gain. (`tests/test_renamed_skills.py` keeps four retired names from returning and holds the three names they became; it does not pin the other eight.)
 - **Reference files.** None so far, for the reasons of the audit above.
 
 ## Checklist for a skill change
@@ -134,6 +134,6 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 2. The body stays below 500 lines, needs no other file, and keeps the parts of rule 1. A new step needs an order that matters; a new ground needs to change what the model would do (rules 2 and 6).
 3. If the description changes, keep its gate word for word unless the gate is the thing being changed, stay within 200 characters with no XML tags (rule 18), and make the same change in `scripts/skill-descriptions.json`.
 4. Place each new condition, with its reason, at the sentence that makes what it conditions (rule 3).
-5. Run `python3 tools/package.py`, `python3 tools/package.py --check`, the unit tests and both `claude plugin validate --strict` commands.
+5. Run the commands in `AGENTS.md` ("Commands"); the unit tests run both eval runners' `--verify`.
 6. Judge the change as rule 14 says: read the word-diff, or, on the owner's approval, run the text before and after the change on its task; for a description, run the routing cases of rule 14 once each.
 7. One reader who is not the change's author reviews it once (rule 16); the release's records say what went unrun.
