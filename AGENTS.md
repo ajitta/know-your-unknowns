@@ -2,9 +2,9 @@
 
 What this repository produces is one plugin, Know Your Unknowns. It ships eleven skills, `unknowns` and the ten functions it can run, together with two Claude Code agents. All thirteen texts target claude-fable-5-2 at effort high.
 
-Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a file keeps to one language; the one mixed file is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
+Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a document keeps to one language; the one mixed document is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Korean eval cases (the `*-ko-*` prompts, and graders that quote Korean) are test material and stay Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
 
-Rules that bind are also in docs/handoff.md, in Korean: how a run is judged beyond rule 14 and the order of a release (판정과 릴리스), the owner's standing decisions (소유자 결정), and which branches may be deleted (브랜치 규칙). Its other sections say where the work stands and are not instructions.
+Rules that bind are also in docs/handoff.md, in Korean: the conditions written on its open items, what to watch for when a run is read (지켜볼 것), how a run is judged beyond rule 14 and the order of a release (판정과 릴리스), the owner's standing decisions (다른 곳에 없는 소유자 결정), and which branches may be deleted (브랜치 규칙). Its 상태 section says where the work stands; check it against the repository and trust the repository where they differ.
 
 ## Commands
 
@@ -19,6 +19,8 @@ claude plugin validate --strict .
 python3 scripts/build-skill-zips.py
 ```
 
+The two `claude` commands need the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, Node.js 22 or later). On a branch that changes shipped content, also run `python3 tools/package.py --check --against origin/main` (see Versions).
+
 ## Layout and editing rules
 
 - **Skills.** Each skill's source is its own folder under skills/, and no file is shared between folders. Each folder holds SKILL.md and agents/openai.yaml, and no skill has a reference file. Giving one a reference file is a decision recorded in docs/skill-authoring-guide.md, taken together with a change to the tests that pin the present set of files. What a skill hands back is Markdown in the conversation; the exceptions are files a skill itself names (the deviation record, the quiz answer key, a runnable prototype, a full-length draft).
@@ -31,7 +33,7 @@ python3 scripts/build-skill-zips.py
 - **Purpose.** Rule 0 of the rules file defines why the plugin exists: three cells of what the user and the AI know, taken from the Blind, Hidden and Unknown panes of the Johari window. Shipped text never uses the pane names; it says what the user does not know and the AI does, what the AI does not know, and what neither knows. The cells apply to any field, and success is measured by the outcome, not by the output. Every decision about a skill answers to this rule.
 - **Files and zips.** Line endings are LF; on Windows, write UTF-8 bytes or request LF explicitly. The release zips are byte-reproducible: ZIP_STORED, fixed timestamps and modes, Unix create_system.
 - **CI and portability.** CI runs the package tests plus strict validation of both the plugin and the marketplace. Keep build tools working on Windows, and quote any path that contains a space or a dollar sign. Both agents inherit all tools, and no agent or skill text contains tool lists, read-only promises or other guard prose (.claude/rules/skill-writing.md rule 17); a test refuses `tools:` in an agent's frontmatter and the packager refuses `allowed-tools` in a skill's, and the prose is checked by reading.
-- **Console output.** The packager's console messages are ASCII. Every script run from a console (the packager, `scripts/build-skill-zips.py`, both eval runners) sets errors="replace" on stdout and stderr, so an old Windows console cannot make it crash. `tests/test_console.py` checks that each sets it and that the packager is ASCII, and `tests/test_eval_scaffold.py` runs a failed batch of the single-turn runner on an ASCII console.
+- **Console output.** The packager's console messages are ASCII. Every script run from a console (the packager, `scripts/build-skill-zips.py`, both eval runners) sets errors="replace" on stdout and stderr, so an old Windows console cannot make it crash. `tests/test_console.py` checks that each sets it and that the packager is ASCII, and `tests/test_eval_scaffold.py` runs a failed batch of the single-turn runner on an ASCII console (on POSIX; the test is skipped on Windows, so the Windows leg of CI does not exercise it).
 
 ## Release
 
