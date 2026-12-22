@@ -138,10 +138,15 @@ class PackageTest(unittest.TestCase):
                 errors = pkg.validate_openai_interface(changed, assets, skill_names=names)
                 self.assertTrue(any("$unknowns:<skill>" in e for e in errors), errors)
 
-    def test_generated_files_use_lf(self):
-        for name, data in self.files.items():
-            if name != pkg.CLAUDE_ICON_PATH:
-                self.assertNotIn(b"\r", data, name)
+    def test_shipped_text_uses_lf_on_disk(self):
+        # Read from disk: the packager strips CR from what it packs, so the bytes it
+        # returns cannot show a source or a generated file that holds one.
+        roots = [ROOT / "skills", ROOT / "claude-code", ROOT / "packaging", ROOT / "plugins" / "unknowns"]
+        paths = [p for root in roots for p in root.rglob("*") if p.is_file() and p.suffix != ".png"]
+        paths.append(ROOT / "plugin-manifest.json")
+        self.assertGreater(len(paths), 50)
+        for path in paths:
+            self.assertNotIn(b"\r", path.read_bytes(), path.relative_to(ROOT).as_posix())
 
     def test_zips_reproducible_and_versioned(self):
         version = json.loads(pkg.MANIFEST.read_text(encoding="utf-8"))["version"]

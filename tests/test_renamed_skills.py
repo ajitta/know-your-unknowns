@@ -19,7 +19,6 @@ there describe the versions they measured. This file is exempt too.
 
 Run with: python3 -m unittest tests.test_renamed_skills -v
 """
-import os
 import re
 import subprocess
 import unittest
