@@ -2,6 +2,26 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-22] main takes changes by pull request with CI passing; the repository's description and topics changed
+
+**Observed**
+- main had no ruleset and no branch protection, so the `version-bump` job reported and did not block. The repository's description ("Claude Code plugin for blind-spot discovery, planning, and implementation review") and two topics described an earlier plugin, for code only and for one host.
+
+**Decision (the owner's, 2026-12-22)**
+- The owner's words: "브랜치 삭제하고 설정도 진행".
+- What was put to the owner and approved by those words: the settings below, the new description word for word, the two topics to remove, a small pull request to correct the sentences the settings make false, and deleting the merged branch of pull request #103, which no record cited. These are the agent's proposals that the owner approved.
+
+**What changed**
+- On GitHub, the ruleset `main` (id 30218761) on the default branch: a pull request is required, with no approval needed so that one person can merge; `tests (ubuntu-latest)`, `tests (windows-latest)`, `version-bump` and `plugin-validate` must pass; force pushes and deletion are refused; the bypass list is empty.
+- The description is now "Find what you or the AI does not know about a task before it costs the work. A plugin of eleven skills for Claude and OpenAI hosts, for any field." The topics `code-review` and `developer-tools` are removed; six remain.
+- `AGENTS.md` (Versions) and `docs/handoff.md` say so, and the handoff's row is removed.
+
+**Checked**
+- The rules in force on main, the description and the topics, read back from GitHub after the change. That a direct push to main is refused was not tried.
+
+**Left open**
+- The ruleset does not require a branch to be up to date with main, so `version-bump` can have passed against an older main; `AGENTS.md` says to rerun it then. That is the agent's choice, not put to the owner.
+
 ## [2026-12-22] The health pass's rule sentences approved; the list of practices not adopted closed to additions without the owner's word
 
 **Observed**
