@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **interview no longer hands over a line of your request as your fixed decision when you never confirmed it (2026-12-25; run in pairs, the owner's reading of the verdict pending).** One sentence is added under "The user's decisions": a decision in the request or spec that the user neither confirmed nor stated as settled is still quoted, with that said beside it, and is marked as fixed only if it bears on irreversible harm. In the prompt it returns, a fixed decision is kept even where the work clashes with it, so the mark on an unconfirmed line gave that line more weight than the user had. Runs and limits: "Checked" below.
+- **interview no longer hands over a line of your request as your fixed decision when you never confirmed it (2026-12-25; run in pairs, kept on the owner's word).** One sentence is added under "The user's decisions": a decision in the request or spec that the user neither confirmed nor stated as settled is still quoted, with that said beside it, and is marked as fixed only if it bears on irreversible harm. In the prompt it returns, a fixed decision is kept even where the work clashes with it, so the mark on an unconfirmed line gave that line more weight than the user had. Runs and limits: "Checked" below.
 - **The OpenAI listing and the shipped README say what is so.** The listing's last sentence tells the reviewer agent apart from having no agent at all; the README gives the one-step install for Claude Code 2.1.275 or later and names claude-opus-5-6 at effort high as the target. The first two were approved on 2026-12-22 and waited for a body change.
 
 ### Changed (developer-only)

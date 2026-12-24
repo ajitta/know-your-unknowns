@@ -6,7 +6,7 @@
 
 **Decision (the owner's, 2026-12-25)**
 - "모두 추천대로.", to three proposals of the agent. The third was a second round starting with interview: about 25 runs, $7 to $10, on the sentence left undecided the same day and on unconfirmed lines marked "Fixed".
-- Not yet given: his reading of the verdict below (rule 14), and the release.
+- "추천대로", to the agent's report of the verdict below. It quoted a 1.1.2 run ("Fixed, from your spec: \"Send a text the day before every appointment.\"") beside a run of the changed text ("In the spec, but not confirmed by you, so not fixed"), gave the counts, and named three limits: the terms written after the 1.1.2 runs were read, the GPT reviewer's request that was not followed, and no run at medium. The report recommended to merge and release 1.1.3; that is what his word approves.
 
 **Runs** (work folder outside the repository; claude-opus-5-6, effort high, isolated config; the terms written before each stage)
 - 37 runs, none void, $10.15: more runs than the proposal named, and slightly over its price. The readers' cost is not in the figure.
