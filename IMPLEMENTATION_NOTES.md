@@ -10,15 +10,15 @@
 
 **What changed**
 - `evals/engine.json` records the model and effort; both runners read it and `tests/test_eval_engine.py` (written first, seen to fail) holds the runners and three documents to it. No shipped file changed, so the version stays 1.1.2.
-- Effort medium, the agent's proposal: it is Opus 5.6's default, so a user who sets nothing gets it. The runs below lean towards high, most clearly for interview; a text that works at medium serves both, and a text judged only at high would hide what most users see.
+- Effort high, the owner's decision of the same day: "effort를 high로 올려", and, asked what it was to cover, he chose the plugins' evaluation runs and documents in the five repositories, with users' own settings left as they are. The agent had first proposed medium, Opus 5.6's default, and the runs below were made under that proposal. A user who sets nothing still runs the texts at medium.
 
 **Runs** (a work folder outside the repository; Claude Code 2.1.355, isolated config, one shared runner)
-- 75 runs, none void, $35.16. Five rounds: a baseline over all eleven skills; new and repeated cases with six of them also at high; new cases again; medium beside high; the paired run below. 61 of the 75 have two to four turns and 30 are in Korean. The agent read the replies of the first three rounds; it read only part of the high-effort replies of the fourth, and the blind judge read those pairs whole.
-- The three multi-turn quiz cases of `evals/multiturn/`, once each at medium, $3.91: every scored grader passed.
+- 75 runs, none void, $18.50. Five rounds: a baseline over all eleven skills; new and repeated cases with six of them also at high; new cases again; medium beside high; the paired run below. 61 of the 75 have two to four turns and 30 are in Korean. The agent read the replies of the first three rounds; it read only part of the high-effort replies of the fourth, and the blind judge read those pairs whole.
+- The three multi-turn quiz cases of `evals/multiturn/`, once each at medium, $1.15: every scored grader passed.
 - What the judge calls cost is not in these figures.
 
 **Medium against high**
-- 16 pairs of the same case, blind judge claude-opus-5-6: high preferred 11, medium 5, no tie. The four interview pairs all went to high; the other twelve split 7 to 5. The high runs cost 12% more ($9.02 against $8.04). Small, and one judge from the same model family.
+- 16 pairs of the same case, blind judge claude-opus-5-6: high preferred 11, medium 5, no tie. The four interview pairs all went to high; the other twelve split 7 to 5. The high runs cost 14% more ($4.61 against $4.03). Small, and one judge from the same model family.
 
 **Seen, tried and not kept: interview**
 - Clinic case: the user is sure "replies already work", one note says the plan is one-way, another mentions "Tuesday cancellations by text". At medium, 5 runs of 5 showed the user only the note against the claim; at high, 2 of 4 also showed the note for it.

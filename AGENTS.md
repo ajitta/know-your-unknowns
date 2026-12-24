@@ -1,6 +1,6 @@
 # Repository guidance
 
-What this repository produces is one plugin, Know Your Unknowns. It ships eleven skills, `unknowns` and the ten functions it can run, together with two Claude Code agents. All thirteen texts target claude-opus-5-6 at effort medium (owner's request of 2026-12-25; the effort is the agent's choice).
+What this repository produces is one plugin, Know Your Unknowns. It ships eleven skills, `unknowns` and the ten functions it can run, together with two Claude Code agents. All thirteen texts target claude-opus-5-6 at effort high (owner's request of 2026-12-25).
 
 Languages: the owner writes in Korean, but anything new you add to the repository, including a new IMPLEMENTATION_NOTES.md entry, is in English. Earlier records are kept as written, and existing translations are kept. The single document the owner maintains in Korean is docs/handoff.md. If you edit inside a document that is already Korean, keep to Korean there, since a document keeps to one language; the one mixed document is IMPLEMENTATION_NOTES.md, whose entries before 2026-10-26 are Korean. Korean eval material (prompts, fixtures and graders that hold or quote Korean) is test material and stays Korean. Shipped sources (skills/, claude-code/, packaging/, plugin-manifest.json) hold no Korean, which a test checks. READMEs exist in two languages, README.md and README.ko.md, and the two must keep the same structure.
 

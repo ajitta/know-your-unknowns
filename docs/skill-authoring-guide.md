@@ -18,7 +18,7 @@ Secondary sources in October 2026 reported the page as newly revised, but a Wayb
 
 ## Supported models and effort
 
-The texts target one model, **claude-opus-5-6 at effort medium**, since the owner's request of 2026-12-25, and routing and bodies are judged on it; the record names the model and effort (rule 14). They were first written for claude-fable-5-2 at effort high and judged on claude-opus-5-5 at effort high until then. Medium is Opus 5.6's default effort, so it is what a user who sets nothing gets. No other model or effort is checked or promised, and the READMEs say so.
+The texts target one model, **claude-opus-5-6 at effort high**, since the owner's request of 2026-12-25, and routing and bodies are judged on it; the record names the model and effort (rule 14). They were first written for claude-fable-5-2 at effort high and judged on claude-opus-5-5 at effort high until then. Opus 5.6's default effort is medium, so a user who sets nothing gets medium, not the target. No other model or effort is checked or promised, and the READMEs say so.
 
 Why this fits the page: its principle is "Test your Skill with all the models you plan to use it with", and the set of planned models is ours to choose. Its checklist line "Tested with Haiku, Sonnet, and Opus" applies that principle to a skill meant for all three, so here the line becomes the one named model. From 2026-12-08 to 2026-12-25 judging runs used a model other than the named one, a departure the owner made; now they are the same.
 
