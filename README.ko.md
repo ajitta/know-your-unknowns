@@ -21,7 +21,7 @@
 
 Thariq Shihipar(Anthropic, Claude Code 팀)의 방법론을 패키징했습니다. 두 자료가 원 출처입니다: 강연 **"Field Guide to Fable"**(AI Engineer World's Fair 2026 키노트)과 예시 모음 **"Know your unknowns"**(11개 인터랙티브 예시) — https://thariqs.github.io/html-effectiveness/unknowns/. 함수 열 개가 원문 11개 예시를 모두 커버합니다(prototypes가 2개를 커버, `unknowns`는 원문 대응이 없는 호출자). 사실검증 상세는 [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) 참조.
 
-1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고(1.1.0), 2026-12-09에 새 문장으로 다시 말했으며(1.1.1), 1.1.2에서 buy-in과 `unknowns`가 확인을 independent-reviewer에 넘기는 조건이 바뀌었습니다. 다시 쓴 뒤로 릴리스한 텍스트를 돌린 것은 모두 claude-opus-5-5입니다: 1.1.0에서는 바뀐 설명들의 라우팅 케이스, 그리고 buy-in과 quiz를 1.0.3 텍스트와 짝지은 실행. 1.1.1에서는 릴리스 뒤에 열세 텍스트를 각각 그 텍스트의 기준을 적어 둔 과제로 한 번씩, tweakable-plan, scout, buy-in, quiz를 1.1.0과 짝지은 실행, 그리고 eval 스위트의 `trigger-*` 케이스 22개를 사본으로 돌린 실행. 1.1.2에서는 buy-in을 1.1.1과 짝지은 실행. 텍스트를 한 번 돌린 것은 눈에 띄는 고장만 보여 줄 뿐 그 이상을 재지 않습니다. 실행마다의 수치와 한계는 `CHANGELOG.md`에 있습니다. 2026-12-25에는 1.1.2 텍스트를 claude-opus-5-6에서 돌렸고(스킬마다 medium effort로 두 번 이상, 일부는 high로도), 바꾼 텍스트는 없습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼고, 그날부터는 claude-opus-5-6, medium effort를 대상으로 합니다.
+1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고(1.1.0), 2026-12-09에 새 문장으로 다시 말했으며(1.1.1), 1.1.2에서 buy-in과 `unknowns`가 확인을 independent-reviewer에 넘기는 조건이 바뀌었습니다. 다시 쓴 뒤로 릴리스한 텍스트를 돌린 것은 모두 claude-opus-5-5입니다: 1.1.0에서는 바뀐 설명들의 라우팅 케이스, 그리고 buy-in과 quiz를 1.0.3 텍스트와 짝지은 실행. 1.1.1에서는 릴리스 뒤에 열세 텍스트를 각각 그 텍스트의 기준을 적어 둔 과제로 한 번씩, tweakable-plan, scout, buy-in, quiz를 1.1.0과 짝지은 실행, 그리고 eval 스위트의 `trigger-*` 케이스 22개를 사본으로 돌린 실행. 1.1.2에서는 buy-in을 1.1.1과 짝지은 실행. 텍스트를 한 번 돌린 것은 눈에 띄는 고장만 보여 줄 뿐 그 이상을 재지 않습니다. 실행마다의 수치와 한계는 `CHANGELOG.md`에 있습니다. 2026-12-25에는 1.1.2 텍스트를 claude-opus-5-6에서 돌렸고(스킬마다 medium effort로 두 번 이상, 일부는 high로도), 1.1.3은 interview의 한 문장을 high에서 1.1.2와 짝지어 판단해 바꾼 판입니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼고, 그날부터는 claude-opus-5-6, high effort를 대상으로 합니다.
 
 ---
 
@@ -495,7 +495,7 @@ brainstorm은 오늘 오후의 수정부터 분기 단위 베팅까지 후보를
 ```
 skills/<name>/                 소스: SKILL.md, agents/openai.yaml
 claude-code/agents/             소스: Claude Code 에이전트 프롬프트
-plugin-manifest.json           소스 매니페스트, 현재 1.1.2
+plugin-manifest.json           소스 매니페스트, 현재 1.1.3
 packaging/                     배포 README, 목록 아이콘, OpenAI 인터페이스와 SVG
 .claude-plugin/marketplace.json 마켓플레이스 -> ./plugins/unknowns
 plugins/unknowns/               생성된 Claude 플러그인; 설치되는 페이로드
