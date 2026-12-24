@@ -23,7 +23,7 @@ The cases were first written against the texts of 0.17.0 and earlier, which told
 - **The cases are task material.** The case descriptions speak of the current texts; grader file names that a dated record cites, and those of weight-0 graders, still name steps of the pre-1.0 texts. What a grader judges is in its body.
 - **A grader that judges a step only an earlier text gave has `weight: 0`.** When such a step, order, count or fixed wording is missing, that is no fault of the current texts, so the grader is judged and reported but adds nothing to the score. It stays as a record of where behaviour differs from the earlier texts. `run-manual.py` leaves weight-0 graders out of the score; `run-multiturn.py` lists them marked `[weight 0: reported, not scored]`.
 - **Graders quote the current texts.** On 2026-12-08 every scored grader that quoted a sentence no current text held was changed to quote the current sentence. Graders at weight 0 that point at old step numbers ("step 2b", "step 4b") were left as they are; on 2026-12-22 the three of `behavior-blindspot-scout-many-contracts` that judge the packet, the report and the reply were brought to the current texts, and the others still stand.
-- **Both runners default to `--effort high` and `--model claude-opus-5-5`** (from 2026-12-18; a case's own `model:` wins). `run-multiturn.py` also defaults `--user-model` and `--judge-model` to claude-opus-5-5. Pass `default` to any of these to leave the CLI's own default. The model under test is read from the run's stream and recorded, and the multi-turn records name the simulated user's model (`transcript.json`) and, on each judged grader, the judge's (`result.json`; a verdict reused from an older run keeps what it had, which is nothing for runs before 2026-12-18). With `default` the record holds `null`. Records from 0.12.3 through 0.17.0 used medium effort and older ones the CLI default, so figures across those boundaries are not comparable; runs before 2026-12-18 set the model through `ANTHROPIC_MODEL` or left the CLI default.
+- **Both runners take their default `--model` and `--effort` from `evals/engine.json`** (claude-opus-5-6 and medium from 2026-12-25; a case's own `model:` wins). `run-multiturn.py` also takes `--user-model` and `--judge-model` from its model. To move to another model, change that file; `tests/test_eval_engine.py` then names each document that still states the old one. From 2026-12-18 to 2026-12-25 the defaults were claude-opus-5-5 and high, so figures across that date are not comparable. Pass `default` to any of these to leave the CLI's own default. The model under test is read from the run's stream and recorded, and the multi-turn records name the simulated user's model (`transcript.json`) and, on each judged grader, the judge's (`result.json`; a verdict reused from an older run keeps what it had, which is nothing for runs before 2026-12-18). With `default` the record holds `null`. Records from 0.12.3 through 0.17.0 used medium effort and older ones the CLI default, so figures across those boundaries are not comparable; runs before 2026-12-18 set the model through `ANTHROPIC_MODEL` or left the CLI default.
 - **How descriptions route.** Only the description of `unknowns` quotes the word "unknowns". A function without a label ends its description with "Use only when the unknowns skill runs it."; the five with a label end with `Use only on "<label>" or when the unknowns skill runs it.` A `trigger-en-<function>` case entered by the word should therefore load `unknowns` as well as the function, and `--verify` looks for the word in that skill's description. Its `fires-unknowns-<function>` grader checks only that the function loaded, so read from the run's record (the Skill calls) whether `unknowns` loaded too.
 
 ### The sort of the graders
@@ -77,7 +77,7 @@ cp -r plugins/unknowns "$W/unknowns"
 mkdir -p "$W/unknowns/evals"
 for d in evals/*/; do n=$(basename "$d"); [ "$n" = results ] || [ "$n" = multiturn ] && continue; cp -r "$d" "$W/unknowns/evals/$n"; done
 ENABLE_CLAUDEAI_MCP_SERVERS=false claude plugin eval "$W/unknowns" --case 'trigger-*' --runs 1 -j 4 \
-  --model claude-opus-5-5 --judge-model claude-opus-5-5 --no-publish --trust-plugin \
+  --model claude-opus-5-6 --judge-model claude-opus-5-6 --no-publish --trust-plugin \
   --max-cost-usd 30 --threshold 0 --json "$W/trigger.json"
 ```
 
@@ -117,7 +117,7 @@ python3 evals/run-manual.py --case 'behavior-*' --arm both
 
 ```bash
 claude -p "<prompt body from prompt.md>" --output-format stream-json --verbose \
-  --max-turns 6 --model claude-opus-5-5 --effort high --plugin-dir ./plugins/unknowns \
+  --max-turns 6 --model claude-opus-5-6 --effort medium --plugin-dir ./plugins/unknowns \
   --allowedTools Read Glob Grep Skill \
   --disallowedTools Bash Edit Write NotebookEdit WebFetch WebSearch Agent Task Workflow AskUserQuestion Artifact
 ```
