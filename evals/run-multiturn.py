@@ -595,6 +595,12 @@ def assistant_command(case, claude_bin, plugin_dir, session_id):
     return cmd
 
 
+def conversation_cost(turns):
+    """What the replies cost: a resumed session reports its running total, so the largest, not the sum."""
+    return round(max((t["cost_usd"] for t in turns if t["role"] == "assistant"
+                      and isinstance(t.get("cost_usd"), (int, float))), default=0), 4)
+
+
 def parse_stream(stdout):
     texts, tool_calls, skills = [], [], []
     info = {"session_id": None, "result": "", "is_error": False, "cost_usd": None,
@@ -802,7 +808,6 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
         shutil.rmtree(sandbox, ignore_errors=True)
         if config_dir:
             shutil.rmtree(config_dir, ignore_errors=True)
-    costs = [t.get("cost_usd") for t in turns if t["role"] == "assistant"]
     transcript = {
         "case": case["name"],
         "arm": arm,
@@ -814,7 +819,7 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
         "user_turns_used": sum(1 for t in turns if t["role"] == "user" and not t.get("stop")) - 1,
         "user_turns_limit": case["user_turns"],
         "duration_seconds": round(time.time() - started, 1),
-        "cost_usd": round(sum(c for c in costs if isinstance(c, (int, float))), 4),
+        "cost_usd": conversation_cost(turns),
         "files": final_files,
         "turns": turns,
     }
