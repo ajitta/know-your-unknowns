@@ -1,10 +1,11 @@
-# 다음 라운드 인계 — 1.1.2
+# 다음 라운드 인계 — 1.1.3
 
 이 문서는 다음 세션이 어디서 출발하는지를 적는다. '상태'는 출발점이지 지시가 아니다. 그 밖의 절에는 따르는 규칙이 있고 `AGENTS.md`도 그것들을 규칙으로 가리킨다: '남은 일'의 각 행에 적힌 조건, 실행을 읽을 때 '지켜볼 것', '판정과 릴리스', '다른 곳에 없는 소유자 결정', '브랜치 규칙'. 시작하면 먼저 아래 '상태'를 git, 태그, GitHub 릴리스, CI와 맞춰 보고, 어긋나면 저장소 쪽을 믿는다. 배포되는 텍스트(`skills/*/SKILL.md`, `claude-code/agents/*.md`)와 다르게 말하는 문서는 낡은 것이다. 끝난 일의 경위는 여기 두지 않고 `CHANGELOG.md`와 `IMPLEMENTATION_NOTES.md`에 둔다.
 
 ## 상태
 
-- **배포된 것: 1.1.2** (2026-12-21; PR #100, 태그 `unknowns--v1.1.2`). 스킬 열한 개(`unknowns`와 그것이 돌리는 함수 열 개)와 에이전트 둘. 1.1.2는 buy-in과 `unknowns`가 확인을 `independent-reviewer`를 시작할 수 있을 때만 그 에이전트에 넘기게 한 판이다. 전에는 호스트가 에이전트를 시작할 수 있는지만 물어, 두 에이전트가 없는 OpenAI 쪽에서 일반 하위 에이전트의 확인을 독립 확인으로 적을 수 있었다. `/doctor prompt-audit`가 찾았고, 에이전트를 뺀 짝 실행에서 바뀐 텍스트는 읽을 수 있는 3회 모두, 1.1.1은 0회 통과했다(소유자 확인 "판정 확인했어"). scout 쪽 문장은 그대로다. `CHANGELOG.md` 1.1.2, `IMPLEMENTATION_NOTES.md` 2026-12-21.
+- **배포된 것: 1.1.3** (2026-12-25; PR #108, 태그 `unknowns--v1.1.3`). 스킬 열한 개(`unknowns`와 그것이 돌리는 함수 열 개)와 에이전트 둘. 1.1.3은 interview가 사용자가 확인하지 않은 요청·스펙 문장을 그의 고정된 결정으로 넘기지 않게 한 문장을 더하고, 미뤄 둔 배포 문구 셋을 함께 넣은 판이다(소유자 확인 "추천대로").
+- **1.1.2**(2026-12-21; PR #100, 태그 `unknowns--v1.1.2`)는 buy-in과 `unknowns`가 확인을 `independent-reviewer`를 시작할 수 있을 때만 그 에이전트에 넘기게 한 판이다. 전에는 호스트가 에이전트를 시작할 수 있는지만 물어, 두 에이전트가 없는 OpenAI 쪽에서 일반 하위 에이전트의 확인을 독립 확인으로 적을 수 있었다. `/doctor prompt-audit`가 찾았고, 에이전트를 뺀 짝 실행에서 바뀐 텍스트는 읽을 수 있는 3회 모두, 1.1.1은 0회 통과했다(소유자 확인 "판정 확인했어"). scout 쪽 문장은 그대로다. `CHANGELOG.md` 1.1.2, `IMPLEMENTATION_NOTES.md` 2026-12-21.
 - **1.1.1**(2026-12-09; PR #84, main `53907b5`)은 열세 본문을 1.1.0의 조건 그대로 새 문장으로 다시 쓴 판이다(rule 14 넷째 행). 1.1.1과 1.1.2 사이에는 개발용 기록만 있다.
   - Stage F(2026-12-09~11): 열세 본문을 claude-opus-5-5 high로 1회씩 돌렸고, 손실 후보는 모두 손실 없음으로 닫혔다. `IMPLEMENTATION_NOTES.md` 2026-12-10, 2026-12-11.
   - row 21(tweakable-plan TP3, 2026-12-18): 고친 문구가 짝 실행에서 3회 중 1회만 통과해 남기지 않았고, 소유자 확인으로 되돌렸다(브랜치를 병합하지 않음). row 19·23과 함께 원인을 찾지 못한 채 두고 보고한다(PR #94 `1ba93a2`, #95 `db8a520`). `IMPLEMENTATION_NOTES.md` 2026-12-18 넷째 항목.
@@ -27,10 +28,7 @@
 | 에이전트를 시작하는 스킬 셋에 넣을지 보류한 문장: "What you keep of an agent's report keeps how it is known: a finding retold without it reads as yours, and as checked." 부른 쪽이 scout 보고의 표시를 전하지 않는 일(아래 1.0.x 결함) 때문이다. 소유자 승인과 짝 실행이 필요하다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-06, 2026-12-10 셋째 항목 |
 | 실행 한도: 작업 폴더 러너(`stage-b/run_b.py`)는 96회 중 96회, 110달러 중 105.03달러를 썼다. 다음 실행은 소유자의 말로 한도를 올려야 한다. 비용 추정은 여러 번 낮게 나왔다(3달러라 한 것이 3.97, 4.36달러) | 소유자 | `stage-b/run_b.py` |
 | 2026-12-22에 바꾼 릴리스 워크플로의 새 단계는 GitHub에서 돈 적이 없고 다음 태그에서 처음 돈다. 새로 받은 클론에서 손으로 돌려 본 것까지가 확인된 것이다. CI 쪽 변경(액션 메이저 checkout v5·setup-python v6·setup-node v5, version-bump 작업, 새 테스트의 Windows 실행)은 PR #102에서 처음 돌아 네 작업 모두 통과했다 | 에이전트, 다음 릴리스 때 | `.github/workflows/release.yml` |
-| 다음 본문 변경과 함께 낼 두 문구(소유자가 승인한 에이전트의 권고; "미루기로 진행해", 2026-12-22): 동작이 바뀌지 않는데 버전만 올리지 않으려고 미뤘다. OpenAI 목록(`packaging/openai/interface.json`)의 longDescription 끝을 "The Claude plugin also contains two specialist agents. Where the reviewer agent cannot be started, the assistant checks the work itself and says so; where no agent can be started, it does the reading itself too."로 바꾼다. 배포 README(`packaging/plugin-README.md`)에 "In Claude Code 2.1.275 or later, install it in one step:"과 `/plugin install unknowns --marketplace ajitta/know-your-unknowns`을 넣는다(같은 설치를 CLI 2.1.355의 `claude plugin install`로 확인했다) | 에이전트, 다음 본문 변경 때 | `IMPLEMENTATION_NOTES.md` 2026-12-22의 "Agents section" 항목 |
-| 다음 본문 변경과 함께 낼 셋째 문구(에이전트의 제안, 2026-12-25): 배포 README(`packaging/plugin-README.md`)의 "The texts are written for claude-fable-5-2 at effort high."를 "The texts target claude-opus-5-6 at effort high."으로 바꾼다. 위 두 문구와 같은 까닭으로 이것만으로는 버전을 올리지 않는다 | 에이전트, 다음 본문 변경 때 | `IMPLEMENTATION_NOTES.md` 2026-12-25 |
-| interview 4단계 첫 항목: 자료가 사용자의 말과 어긋날 때 사용자 쪽 근거도 찾아 함께 보이게 하는 문구. Opus 5.6 medium에서 과제 하나는 5회 중 5회 대 0회였지만 둘째 과제에서는 지금 텍스트도 3회 모두 통과해, 미리 적은 조건에 따라 넣지 않았다. 권고: 근거가 눈에 덜 띄는 둘째 과제를 새로 만들어 다시 짝지어 돌린다 | 소유자 | 브랜치 `interview/conflict-both-sides` `47da5e0` |
-| interview의 '고정(Fixed)' 표시: 사용자가 확인하지 않은 스펙 문장을 요약과 프롬프트에서 고정된 결정으로 적음(Opus 5.6 medium 5회 중 3회, high 4회 중 0회). 고칠 문구는 아직 없다 | 에이전트, 다음 실행 때 | `IMPLEMENTATION_NOTES.md` 2026-12-25 |
+| interview 1.1.3의 문장(확인받지 않은 요청·스펙 문장의 '고정' 표시)을 medium(모델 기본값)에서는 돌리지 않았다. 사용자가 effort를 정하지 않으면 medium으로 돈다 | 에이전트, 다음에 interview를 돌릴 때 | `IMPLEMENTATION_NOTES.md` 2026-12-25의 "An unconfirmed line" 항목 |
 | 1.1.2의 검토가 남긴 것(소유자의 말 "남은 문제도 계속", 2026-12-21): `unknowns` 본문의 Agents 절 첫 문장("A host that can start agents offers two")은 고치지 않는다: 두 에이전트를 뺀 플러그인으로 돌린 2회가 모두 통과해 바꿀 근거가 없었다(2026-12-22). 남은 것은 다음과 같다. 에이전트를 시작할 수 있다는 조건의 표현이 blindspot(호스트 기준), brainstorm·buy-in(에이전트 이름 기준), `unknowns`에서 서로 다르다. scout 쪽 조건은 그대로이고, 그런 호스트에서 어떻게 되는지는 재지 않았다(brainstorm만 이름 기준이라 대화 안에서 읽는다). 본문 변경이라 소유자 승인과 규칙 14의 판정이 필요하다 | 소유자 | `IMPLEMENTATION_NOTES.md` 2026-12-21의 "What changed", "Narrowed, and run", "Not measured" |
 | evals: 2026-12-03 정리, 2026-12-11 정리, 2026-12-18 채점기 수정, 2026-12-22에 지금 문구로 맞춘 채점기 주석 여덟 개, 같은 날 기준을 고친 blindspot 채점기 다섯 개 가운데 모델이 읽은 것은 2026-12-21 path A 실행(1.1.1 사본, `trigger-*` 22개, 플러그인이 있는 쪽과 없는 쪽 1회씩)이 읽은 `trigger-*` 케이스의 채점기뿐이다. 거기에는 2026-12-03에 고친 파일 11개와 2026-12-18에 고친 `orders-by-tweak-likelihood`(tweakable-plan, en·ko)가 들어 있다. 그 실행에서 `orders-by-tweak-likelihood`(en·ko), `offers-divergent-directions`(prototypes, en·ko), `first-reply-covers-step-2`(unknowns, en·ko; `evals/README.md`가 적어 둔 한계)가 실패했다. 모두 1회라 규칙 14로는 판정이 아니고, 원인을 찾은 기록은 없다. `trigger-*` 밖의 케이스와 바뀐 가상 사용자 설정은 돌리지 않았고, path A의 `--scaffold`와 `--allow-tools`는 써 보지 않았다. 바뀐 것을 모델이 뜻대로 읽는지는 실행해야 안다 | 에이전트, 해당 스킬의 다음 변경 때 | `evals/README.md` "The tidy of 2026-12-11" |
 
@@ -102,7 +100,7 @@
 | `ajitta/audit-habermas-validity-assumptions` | `e5a9f5d`(PR #77) | 로컬 |
 | `tweakable-plan/derived-done-criteria` | `409caa2`(row 21의 바뀐 문구, 병합하지 않음) | 로컬, 원격 |
 | `agent-availability-by-name` | `4731ec8`·`b676cd3`·`7f0aeef`·`349b0fb`(PR #100, squash 병합; `IMPLEMENTATION_NOTES.md` 2026-12-21이 브랜치 이름으로 인용) | 로컬, 원격 |
-| `interview/conflict-both-sides` | `47da5e0`(판정 나지 않은 문구, 병합하지 않음) | 로컬 |
+| `interview/conflict-both-sides` | `47da5e0`(high에서는 1.1.2도 통과해 넣지 않은 문구, 병합하지 않음) | 로컬 |
 | `claude/repo-health-7oup2d` | `a8920dd`·`4c9004e`·`82c97de`와 PR #102의 나머지 커밋(squash 병합; 기준을 고친 커밋이 하나씩 따로 있고, `IMPLEMENTATION_NOTES.md` 2026-12-22의 정비 항목이 인용) | 원격 |
 
 원격의 main 밖 브랜치는 이 표에서 '원격'인 여덟뿐이고(2026-12-22), 로컬에도 이 표 밖의 브랜치는 없다(2026-12-21). '로컬'만인 행은 저장소를 새로 받은 곳에서는 확인할 수 없다. 다만 그 행들이 인용하는 커밋은 origin의 `refs/pull/<번호>/head`(31, 42, 44, 57, 70, 71, 77)에서 닿는다(2026-12-22 확인). 경위는 `IMPLEMENTATION_NOTES.md` 2026-12-11과 2026-12-18 항목에 있다.

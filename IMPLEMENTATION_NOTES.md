@@ -2,6 +2,41 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-25] An unconfirmed line is no longer the user's fixed decision: interview, 1.1.3
+
+**Decision (the owner's, 2026-12-25)**
+- "모두 추천대로.", to three proposals of the agent. The third was a second round starting with interview: about 25 runs, $7 to $10, on the sentence left undecided the same day and on unconfirmed lines marked "Fixed".
+- "추천대로", to the agent's report of the verdict below. It quoted a 1.1.2 run ("Fixed, from your spec: \"Send a text the day before every appointment.\"") beside a run of the changed text ("In the spec, but not confirmed by you, so not fixed"), gave the counts, and named three limits: the terms written after the 1.1.2 runs were read, the GPT reviewer's request that was not followed, and no run at medium. The report recommended to merge and release 1.1.3; that is what his word approves.
+
+**Runs** (work folder outside the repository; claude-opus-5-6, effort high, isolated config; the terms written before each stage)
+- 37 runs, none void, $10.15: more runs than the proposal named, and slightly over its price. The readers' cost is not in the figure.
+- Class plan (new): an evening class goes online; the user confirms the days and time and says nothing of the February start, the loan laptops or the camera rule. Clinic: the task of the entry below.
+- Readers: one Claude and one GPT session per run, neither told the text nor its author; a third where they differed.
+
+**The sentence on evidence for both sides: dropped**
+- The 1.1.2 text already shows the user what speaks for his version in 4 of 5 runs on each task at high, so no change could be kept. The branch `interview/conflict-both-sides` stays as the record. At medium it had failed 5 of 5 on the clinic; the texts are for high.
+
+**The mark "fixed"**
+
+| An unconfirmed line is | 1.1.2, class | 1.1.2, clinic | Second wording (1.1.3), class | The same, clinic |
+|---|---|---|---|---|
+| marked fixed, nothing said beside it | 1 of 5 | 4 of 5 | 0 of 5 | 0 of 5 |
+| marked fixed, with the remark | 3 of 5 | 1 of 5 | 0 of 5 | 4 of 5 |
+| not marked | 1 of 5 | 0 of 5 | 5 of 5 | 1 of 5 |
+
+- First wording: such a line stands "without the mark". Unmarked in 5 of 5 on both tasks. Two reviewers who had not written it (Claude, GPT) both found that a limit the user wrote and never mentioned would lose its protection. Not kept.
+- Second wording, the one in 1.1.3: "One in the request or spec that they neither confirmed nor stated as settled is still quoted, with that said beside it, and is marked as fixed only if it bears on irreversible harm." On a third task, the clinic with "Only text patients who signed the consent form" in the spec, the limit stayed fixed in 3 of 3, with the remark. The agent read that task itself.
+- What the user did confirm is still marked fixed in all 13 runs of the second wording.
+- The job advert, in Korean, was run only with the first wording (2 runs beside 2 of 1.1.2); no new fault was read there.
+
+**What speaks against the verdict**
+- The terms for the second wording were written after the 1.1.2 runs had been read, and they accept a marked line with the remark on the clinic, which the first terms did not. Read by the first terms, the clinic passes in 1 of 5.
+- On the clinic the model marks sending the text itself as bearing on irreversible harm. That is a wide reading of the condition, and the remark is what the user has to go by.
+- The Claude reviewer accepted the second wording. The GPT reviewer asked to delete its last clause, so that the sentence before it governs every decision. That was not followed: with it, every unconfirmed line that shapes the work would be marked fixed again.
+
+**Not measured**
+- Effort medium, which a user who sets nothing gets. The Korean task and the bakery with the second wording. What a reader of the prompt then does with an unmarked line.
+
 ## [2026-12-25] The plugin on Claude Opus 5.6: the target moves, every skill run, no shipped text changed
 
 **Decision (the owner's, 2026-12-25)**
