@@ -69,6 +69,10 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# The model and effort of a judging run, and the model that plays the user and judges.
+with open(os.path.join(HERE, "engine.json"), encoding="utf-8") as _record:
+    ENGINE = json.load(_record)
+
 # A console that cannot encode a character (an old Windows code page) must not end
 # a batch with an exception.
 for _stream in (sys.stdout, sys.stderr):
@@ -950,10 +954,10 @@ def main():
     parser.add_argument("--budget-fraction", type=float, metavar="F",
                         help="skillListingBudgetFraction for the run (default budget is "
                              "0.01 of the context window); small values force overflow")
-    parser.add_argument("--model", default="claude-opus-5-5",
-                        help="model under test when a case sets none (default: claude-opus-5-5, enough for judging runs under rule 14; 'default' leaves the CLI default)")
-    parser.add_argument("--effort", default="high",
-                        help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
+    parser.add_argument("--model", default=ENGINE["model"],
+                        help="model under test when a case sets none (default: %(default)s, the model evals/engine.json records; 'default' leaves the CLI default)")
+    parser.add_argument("--effort", default=ENGINE["effort"],
+                        help="effort level of the model under test (default: %(default)s, the effort evals/engine.json records; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
     parser.add_argument("--own-config", action="store_true",
                         help="run in your own Claude config instead of a fresh one: the account's connectors and your installed plugins are loaded and the run can use them")

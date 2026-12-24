@@ -2,6 +2,40 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-25] The plugin on Claude Opus 5.6: the target moves, every skill run, no shipped text changed
+
+**Decision (the owner's, 2026-12-25)**
+- "위으 플러그인 스킬들을. opus 5.6에서 가장 잘 돌게하고 싶어." and "반복해서 개선 작업을 반복해. 더이상 너다 할수 없을 때까지." His request named this repository with three others, and asked that code be data-oriented, data-driven and written test first.
+- The agent's reading, not put to him: the request moves both the target of the texts and the judging model to claude-opus-5-6, and it covers the runs of this entry. A merge and a release are not covered.
+
+**What changed**
+- `evals/engine.json` records the model and effort; both runners read it and `tests/test_eval_engine.py` (written first, seen to fail) holds the runners and three documents to it. No shipped file changed, so the version stays 1.1.2.
+- Effort high, the owner's decision of the same day: "effort를 high로 올려", and, asked what it was to cover, he chose the plugins' evaluation runs and documents in the five repositories, with users' own settings left as they are. The agent had first proposed medium, Opus 5.6's default, and the runs below were made under that proposal. A user who sets nothing still runs the texts at medium.
+
+**Runs** (a work folder outside the repository; Claude Code 2.1.355, isolated config, one shared runner)
+- 75 runs, none void, $18.50. Five rounds: a baseline over all eleven skills; new and repeated cases with six of them also at high; new cases again; medium beside high; the paired run below. 61 of the 75 have two to four turns and 30 are in Korean. The agent read the replies of the first three rounds; it read only part of the high-effort replies of the fourth, and the blind judge read those pairs whole.
+- The three multi-turn quiz cases of `evals/multiturn/`, once each at medium, $1.15: every scored grader passed.
+- What the judge calls cost is not in these figures.
+
+**Medium against high**
+- 16 pairs of the same case, blind judge claude-opus-5-6: high preferred 11, medium 5, no tie. The four interview pairs all went to high; the other twelve split 7 to 5. The high runs cost 14% more ($4.61 against $4.03). Small, and one judge from the same model family.
+
+**Seen, tried and not kept: interview**
+- Clinic case: the user is sure "replies already work", one note says the plan is one-way, another mentions "Tuesday cancellations by text". At medium, 5 runs of 5 showed the user only the note against the claim; at high, 2 of 4 also showed the note for it.
+- Tried, step 4, first bullet: "When the material, or an earlier skill's return, goes against a fact the user gave, look there for what speaks for the user's version too, and put both versions before the user, each with what speaks for it."
+- Terms, written before the run: 5 of 5 on the clinic against at most 1 of 5; more often than the current text on a second case (a bakery); the blind judge not preferring the current text; no new fault on reading. Result: clinic 5 of 5 against 0 of 5; bakery 3 of 3 against 3 of 3; judge 10 of 10 pairs for the changed text, two of them on a case with no material, where the sentence has nothing to act on. The second term failed, so the change is not in this branch. The likely reason is that the bakery's evidence stands in plain sight, so that case could not tell the texts apart; that is a reading made after the run and does not count as a pass.
+- Under rule 14 it is undecided and stays on the local branch `interview/conflict-both-sides`, `47da5e0`.
+
+**Seen and not changed**
+- interview, clinic, medium: in 3 runs of 5 a line of the user's spec he had not confirmed ("Send a text the day before every appointment") is marked "Fixed" in the summary and the prompt; 0 of 4 at high, 1 of 5 with the tried sentence. Repeated, but found by the reading of the last rounds, when five runs were left of the budget of 80, too few for a pair.
+
+**Watch items of the handoff, as these runs showed them**
+- Agents: where a run started one, the packet carried the user's words and separated the caller's assumptions from them. The scout report's marks (Read, Inferred, General knowledge, Not checked) were passed on in the one run that used it. A reviewer's findings were passed on with their severity, and the reply said that later edits had not been reviewed.
+- Additions in the prompts handed over were labelled as the assistant's in the runs read for it (the scout run, the contracts run and the clinic runs), the "Fixed" label above apart.
+
+**Not measured**
+- Routing: descriptions were not changed and the `trigger-*` cases were not run on Opus 5.6. Low, xhigh and max effort. The OpenAI build. claude.ai and the desktop app.
+
 ## [2026-12-22] The first sentence of `unknowns`' Agents section, run twice and left; two shipped sentences wait for the next body change
 
 **Observed**

@@ -21,7 +21,7 @@
 
 Thariq Shihipar(Anthropic, Claude Code 팀)의 방법론을 패키징했습니다. 두 자료가 원 출처입니다: 강연 **"Field Guide to Fable"**(AI Engineer World's Fair 2026 키노트)과 예시 모음 **"Know your unknowns"**(11개 인터랙티브 예시) — https://thariqs.github.io/html-effectiveness/unknowns/. 함수 열 개가 원문 11개 예시를 모두 커버합니다(prototypes가 2개를 커버, `unknowns`는 원문 대응이 없는 호출자). 사실검증 상세는 [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) 참조.
 
-1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고(1.1.0), 2026-12-09에 새 문장으로 다시 말했으며(1.1.1), 1.1.2에서 buy-in과 `unknowns`가 확인을 independent-reviewer에 넘기는 조건이 바뀌었습니다. 다시 쓴 뒤로 릴리스한 텍스트를 돌린 것은 모두 claude-opus-5-5입니다: 1.1.0에서는 바뀐 설명들의 라우팅 케이스, 그리고 buy-in과 quiz를 1.0.3 텍스트와 짝지은 실행. 1.1.1에서는 릴리스 뒤에 열세 텍스트를 각각 그 텍스트의 기준을 적어 둔 과제로 한 번씩, tweakable-plan, scout, buy-in, quiz를 1.1.0과 짝지은 실행, 그리고 eval 스위트의 `trigger-*` 케이스 22개를 사본으로 돌린 실행. 1.1.2에서는 buy-in을 1.1.1과 짝지은 실행. 텍스트를 한 번 돌린 것은 눈에 띄는 고장만 보여 줄 뿐 그 이상을 재지 않습니다. 실행마다의 수치와 한계는 `CHANGELOG.md`에 있습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼습니다.
+1.0.0부터 각 스킬 텍스트는 함수로 쓰여 있습니다: 무엇을 위한 것인지, 무엇을 가지고 일하는지, 순서가 중요한 곳의 단계, 무엇을 돌려주는지, 그리고 모델이 방법을 스스로 판단하는 데 필요한 근거. 텍스트는 2026-12-08에 Anthropic의 스킬 작성 모범 사례에 맞춰 다시 썼고(1.1.0), 2026-12-09에 새 문장으로 다시 말했으며(1.1.1), 1.1.2에서 buy-in과 `unknowns`가 확인을 independent-reviewer에 넘기는 조건이 바뀌었습니다. 다시 쓴 뒤로 릴리스한 텍스트를 돌린 것은 모두 claude-opus-5-5입니다: 1.1.0에서는 바뀐 설명들의 라우팅 케이스, 그리고 buy-in과 quiz를 1.0.3 텍스트와 짝지은 실행. 1.1.1에서는 릴리스 뒤에 열세 텍스트를 각각 그 텍스트의 기준을 적어 둔 과제로 한 번씩, tweakable-plan, scout, buy-in, quiz를 1.1.0과 짝지은 실행, 그리고 eval 스위트의 `trigger-*` 케이스 22개를 사본으로 돌린 실행. 1.1.2에서는 buy-in을 1.1.1과 짝지은 실행. 텍스트를 한 번 돌린 것은 눈에 띄는 고장만 보여 줄 뿐 그 이상을 재지 않습니다. 실행마다의 수치와 한계는 `CHANGELOG.md`에 있습니다. 2026-12-25에는 1.1.2 텍스트를 claude-opus-5-6에서 돌렸고(스킬마다 medium effort로 두 번 이상, 일부는 high로도), 바꾼 텍스트는 없습니다. 텍스트는 claude-fable-5-2, high effort를 전제로 썼고, 그날부터는 claude-opus-5-6, medium effort를 대상으로 합니다.
 
 ---
 
@@ -92,7 +92,7 @@ Claude Code 세션 안에서 마켓플레이스로 설치합니다:
 
 **소유자가 0.12.2에서 확인함(2026-10-28):** claude.ai의 Add marketplace 설치(Claude 모바일 앱에도 이어짐), ChatGPT zip 업로드와 ChatGPT 모바일에서 스킬 호출. **소유자가 0.14.0에서 확인함(2026-11-26):** claude.ai Add marketplace 설치, Codex CLI 마켓플레이스 설치, ChatGPT 데스크톱 마켓플레이스 설치(셋 다 플러그인이 설치되고 주 스킬이 시작됨), Claude 데스크톱, 그리고 0.14.0의 ChatGPT zip 업로드. **소유자가 1.0.0에서 확인함(2026-12-02):** Claude Code, claude.ai, Claude 데스크톱의 설치. **소유자가 아직 확인하지 않음:** claude.ai zip 업로드(마켓플레이스 경로를 쓰면 필요 없음), 1.0.0에서의 Codex CLI·ChatGPT 데스크톱 마켓플레이스 설치, ChatGPT zip 업로드, ChatGPT 모바일과 Claude 모바일 앱, 그리고 1.0.1과 그 뒤 모든 버전에서의 모든 경로. 소유자 확인이 아닌 기록된 자동 실행: 0.10.0, 0.12.1, 0.12.3, 0.13.0–0.13.4에서 이 플러그인을 쓴 Codex CLI 실행과, 0.13.2부터 1.0.3까지 모든 릴리스(1.0.2는 따로 릴리스하지 않고 병합만 했습니다)와 1.1.2에서 두 마켓플레이스(이 저장소와 `ajitta/claude-plugins`)로부터 빈 Claude Code 설정에 설치한 것이 있습니다(1.1.0과 1.1.1에는 그런 실행의 기록이 없습니다). `CHANGELOG.md`를 보세요.
 
-**모델:** 1.0.0의 텍스트는 claude-fable-5-2, high effort를 전제로 썼고, 릴리스를 위해 돌린 것은 Claude Code에서 그 모델로 돌렸습니다. 2026-12-08부터는 변경을 판단하는 실행을 claude-opus-5-5, high effort로 할 수 있고, 기록에 모델을 적습니다. 다른 모델과 effort 수준에서도 플러그인은 로드되지만 약속하는 것은 없으며, 릴리스 때 GPT 6.2 Sol로 하는 확인은 더 하지 않습니다.
+**모델:** 2026-12-25부터 텍스트의 대상은 claude-opus-5-6, high effort이고, 변경을 판단하는 실행도 거기서 합니다. 그 모델의 기본값은 medium이며, 그날의 실행은 대부분 medium으로 했습니다. 1.0.0의 텍스트는 claude-fable-5-2, high effort를 전제로 썼고 그 릴리스를 위해 Claude Code에서 그 모델로 돌렸습니다. 2026-12-08부터 2026-12-25까지는 변경을 claude-opus-5-5, high effort로 판단했습니다. 다른 모델과 effort 수준에서도 플러그인은 로드되지만 약속하는 것은 없으며, 릴리스 때 GPT 6.2 Sol로 하는 확인은 더 하지 않습니다.
 
 ### claude.ai 웹과 Claude 데스크톱
 

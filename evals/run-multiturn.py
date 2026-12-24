@@ -64,6 +64,10 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# The model and effort of a judging run, and the model that plays the user and judges.
+with open(os.path.join(HERE, "engine.json"), encoding="utf-8") as _record:
+    ENGINE = json.load(_record)
 CASES_DIR = os.path.join(HERE, "multiturn")
 
 for _stream in (sys.stdout, sys.stderr):
@@ -591,6 +595,12 @@ def assistant_command(case, claude_bin, plugin_dir, session_id):
     return cmd
 
 
+def conversation_cost(turns):
+    """What the replies cost: a resumed session reports its running total, so the largest, not the sum."""
+    return round(max((t["cost_usd"] for t in turns if t["role"] == "assistant"
+                      and isinstance(t.get("cost_usd"), (int, float))), default=0), 4)
+
+
 def parse_stream(stdout):
     texts, tool_calls, skills = [], [], []
     info = {"session_id": None, "result": "", "is_error": False, "cost_usd": None,
@@ -798,7 +808,6 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
         shutil.rmtree(sandbox, ignore_errors=True)
         if config_dir:
             shutil.rmtree(config_dir, ignore_errors=True)
-    costs = [t.get("cost_usd") for t in turns if t["role"] == "assistant"]
     transcript = {
         "case": case["name"],
         "arm": arm,
@@ -810,7 +819,7 @@ def run_conversation(case, run_dir, arm, plugin_dir, claude_bin, user_model, tim
         "user_turns_used": sum(1 for t in turns if t["role"] == "user" and not t.get("stop")) - 1,
         "user_turns_limit": case["user_turns"],
         "duration_seconds": round(time.time() - started, 1),
-        "cost_usd": round(sum(c for c in costs if isinstance(c, (int, float))), 4),
+        "cost_usd": conversation_cost(turns),
         "files": final_files,
         "turns": turns,
     }
@@ -1139,17 +1148,17 @@ def main(argv=None):
     parser.add_argument("--timeout", type=int, help="override timeout_seconds (per reply)")
     parser.add_argument("--arm", choices=["with", "without", "both"], default="with")
     parser.add_argument("--plugin-dir", help="plugin root (default: repository plugins/unknowns/)")
-    parser.add_argument("--model", default="claude-opus-5-5",
-                        help="model under test when a case sets none (default: claude-opus-5-5, enough for judging runs under rule 14; 'default' leaves the CLI default)")
-    parser.add_argument("--effort", default="high",
-                        help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
+    parser.add_argument("--model", default=ENGINE["model"],
+                        help="model under test when a case sets none (default: %(default)s, the model evals/engine.json records; 'default' leaves the CLI default)")
+    parser.add_argument("--effort", default=ENGINE["effort"],
+                        help="effort level of the model under test (default: %(default)s, the effort evals/engine.json records; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
     parser.add_argument("--own-config", action="store_true",
                         help="run in your own Claude config instead of a fresh one: the account's connectors and your installed plugins are loaded and the run can use them")
-    parser.add_argument("--user-model", default="claude-opus-5-5",
-                        help="model for the simulated user (default: claude-opus-5-5; 'default' leaves the CLI default)")
-    parser.add_argument("--judge-model", default="claude-opus-5-5",
-                        help="model for the judge (default: claude-opus-5-5; 'default' leaves the CLI default)")
+    parser.add_argument("--user-model", default=ENGINE["model"],
+                        help="model for the simulated user (default: %(default)s; 'default' leaves the CLI default)")
+    parser.add_argument("--judge-model", default=ENGINE["model"],
+                        help="model for the judge (default: %(default)s; 'default' leaves the CLI default)")
     parser.add_argument("--jobs", type=int, default=1, help="conversations run in parallel")
     parser.add_argument("--out", help="results directory (default: evals/results/multiturn-<ts>)")
     parser.add_argument("--force", action="store_true",

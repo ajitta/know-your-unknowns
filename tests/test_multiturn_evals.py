@@ -440,5 +440,13 @@ class MultiturnTallyTest(unittest.TestCase):
         self.assertIn("[weight 0: reported, not scored]", rows["step"])
 
 
+class ConversationCostTests(unittest.TestCase):
+    def test_a_resumed_session_reports_a_running_total(self):
+        turns = [{"role": "user"}, {"role": "assistant", "cost_usd": 0.27}, {"role": "user"},
+                 {"role": "assistant", "cost_usd": 0.31}, {"role": "assistant", "cost_usd": None}]
+        self.assertEqual(mt.conversation_cost(turns), 0.31)
+        self.assertEqual(mt.conversation_cost([]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
