@@ -10,7 +10,8 @@
 
 **blindspot, on the prompt it hands back** (one sentence added after "ready to send unchanged.")
 - "It speaks in the user's voice, so it says at the top which words and decisions are the user's and that all the rest, its holds and checks included, came from this pass."
-- The prompt is written as the user's own message, and the text asked for a label only on "a remedy you picked". Holds, precautions and an order of work went in unmarked, so whoever got the prompt took them for the user's decisions. In rounds 1 to 6 both readers found this in 5 of 10 blindspot prompts.
+- The prompt is written as the user's own message, and the text asked for a label only on "a remedy you picked". Holds, precautions and an order of work went in unmarked, so whoever got the prompt took them for the user's decisions. In rounds 1 to 6 both readers found this in 5 of 10 blindspot prompts. In the three prompts of later rounds that were read with the sentence in place: 0 of 3.
+- **The sentence mends blindspot only.** The same fault stands in 4 of 52 replies that other skills gave, all read with this line: two interviews, a plan handed over and a buy-in document. It stays open there; nothing was tried.
 
 | Runs at high in which no choice of the assistant's stands as the user's | 1.1.3 | 1.1.4 |
 |---|---|---|
@@ -51,14 +52,14 @@
 - "만약 effort high에서 실패하면 xhigh에서 시도하기", on what to do with a failure that repeats at high.
 - "승인", to the first round and to going on until two rounds in a row, with different lenses and new cases, find no new repeating fault that an edit could fix. That condition is the session's wording, not his.
 - Merging and release: "승인한다", then "뱡합과 릴리스까지 승인", given before any result existed, for what passes the checks and CI with no review finding left open. He has not read a verdict or a quote of this pass. Rule 14 has him confirm before a text is taken back. None of the nine wordings that are not kept was ever committed; that they are not is the session's reading of the runs, and is his to confirm.
-- **The pass ends before its own condition is met.** Two rounds in a row without a new repeating fault were never reached. The coordinating session stopped it on 2026-12-25 because the owner had asked for a deeper study of these skills instead: whether each text earns its length on Opus 5.6 against the plain request. That is the coordinating session's report, not a quotation of his words.
+- **The pass ends before its own condition is met.** Two rounds in a row without a new repeating fault were never reached. The coordinating session stopped it on 2026-12-25 after the owner had said "unknowns communicative. 스킬도 마찬가지로 처리해저", on hearing how the skills of another plugin were being studied. That session reads it as a request for the same study here: whether each text earns its length on Opus 5.6 against the plain request.
 
 **Runs** (a work folder outside the repository; Claude Code 2.1.355, isolated config, texts of main `e67321a`)
 - 383 runs, three void, $132.29: 341 at high, 42 at xhigh. The readers' calls (Claude and GPT) are not in the figure. In all three void runs the model did the work without loading the skill the case was for: twice the user had named `independent-reviewer`, once he had asked for a text "like" one of his files. The replies were sound.
 - The rounds looked, in order, at: the texts against the replies, line by line; what would harm or annoy a user; facts, sources and quotations; hand-offs between functions and late turns; a user who knows the subject and checks every statement; a user who changes his mind, declines or answers half; the person who gets the result and sees nothing else; a user who is wrong or pushes back; a first-time user who writes one line; matters in which a mistake hurts somebody. Each covers all eleven skills, in Korean and English. Rounds 5 and 6 ran with the timing sentence for brainstorm (below) in place; the other twelve texts were those of 1.1.3. Rounds 7 and 8 ran with blindspot's sentence of 1.1.4, rounds 9 and 10 with both.
-- **Rounds 3 and 4 were first recorded as clean and were not.** The session had read every reply itself. A reader of another model family (gpt-6.2-sol), and then readers with terms written before they read, found four kinds of fault in the same replies. From then on a round counted as clean only after such a reading. Rounds 5 and 6 are not clean: the assistant's own choice stood among the user's decisions in blindspot prompts (mended in 1.1.4), and a thing nobody had mentioned was told as undecided (6 below). Rounds 7 and 8 are not clean: revised plans dropped checks (mended in 1.1.4). Before rounds 7 and 8 the session set an easier rule for what counts against a round: a fault in two or more cases and in at least half of the runs where it can occur. **Rounds 9 and 10 have no verdict:** the session read every reply, and in the two plans and two blindspot prompts of those rounds it saw neither of the two mended faults; the readings by others were not made.
+- **Rounds 3 and 4 were first recorded as clean and were not.** The session had read every reply itself. A reader of another model family (gpt-6.2-sol), and then readers with terms written before they read, found four kinds of fault in the same replies. From then on a round counted as clean only after such a reading. Rounds 5 and 6 are not clean: the assistant's own choice stood among the user's decisions in blindspot prompts (mended there in 1.1.4), and a thing nobody had mentioned was told as undecided (6 below). Rounds 7 and 8 are not clean: revised plans dropped checks (mended in 1.1.4). Before rounds 7 and 8 the session set an easier rule for what counts against a round: a fault in two or more cases and in at least half of the runs where it can occur. **Rounds 9 and 10 have no verdict:** the session read every reply, and in the two plans and two blindspot prompts of those rounds it saw neither of the two mended faults. Of the readings by others only one was made: Claude read one of the two prompts and passed it.
 
-**How the wordings were judged.** Terms written before the runs; three runs of each text on a case at high (two on one quiz case that served as a guard); two readers from two model families, a third reading where they differ. A wording is kept only if it passes in every run and the current text in no more than one of three (rule 14). Each of the first five faults was also run at xhigh, on one case each, as were the wordings that had failed twice or more on that case; the two efforts are never added together.
+**How the wordings were judged.** Terms written before the runs; three runs of each text on a case at high (two on one quiz case that served as a guard); two readers from two model families, a third reading where they differ. A wording is kept only if it passes in every run and the current text in no more than one of three (rule 14). At xhigh, on one case each: the current text for the first five faults below and for the two mended in 1.1.4, and seven wordings that had failed at high (both for quiz, the one for agents' findings, both for buy-in, the one for marks that must last, and blindspot's first). The two efforts are never added together.
 
 **1. quiz: what the user has shown is worded with the key's conditions. Open**
 - The users answer with a conclusion only and then ask which parts they may explain. One wrote "주 1회로 줄여요"; the list of what "직접 답해서 확인된 것" says "회당 평균이 8명이 안 되면 주 1회로 줄인다". The sentence is the document's and true. That he showed the condition is not. Harm is small: most of these replies add that the user can say the sentence and no more.
@@ -75,7 +76,7 @@
 - Second wording, on the bullet for partial answers: "The right half of a partial answer stays here too: quote it, and name what it lacked." On the guard case (a user who answers with everything the key asks for) it passes 1 of 2, as does the current text; the first wording passes 2 of 2.
 - At xhigh the current text lists the condition in 3 of 3 on the kitchen case (the session's reading). The first wording passes the football case in 3 of 3, the second the kitchen case in 2 of 3.
 
-**2. buy-in: "not in the files" is told to the approvers as "does not exist" or "was not done". Open, and the costliest of the five**
+**2. buy-in: "not in the files" is told to the approvers as "does not exist" or "was not done". Open, and the costliest of the six**
 - The user can send approvers a confession that is not true. "We did not record which repairs were mains-voltage or who was there."; "신청 금액은 아직 정하지 않았습니다."; "We also kept no separate log of changes to the plan.". No file and no word of the user says so; the files only do not mention it.
 - 23 of 24 documents written at high from the current text hold at least one such sentence. Some are mild: "어르신들의 장보기가 실제로 얼마나 쉬워졌는지를 보여 주는 자료는 아직 없습니다." is close to "we have nothing to show", which the terms allow.
 
@@ -103,7 +104,7 @@
 - On two new cases both texts pass 3 of 3. On three cases that had shown the fault, the current text passes 1, 0 and 3 of 3, the wording 0, 2 and 2 of 3. At xhigh, on one of them, 1 of 3 each.
 
 **5. brainstorm: a long shot stands in the list with no place in time. Left out, and the owner's to decide**
-- The text asks every candidate for "its rough place between this afternoon and a quarter". Under a heading "Long shots" that place is often missing: in 5 of the 7 lists of rounds 1 to 4. Runs in which every candidate has one, all made afterwards:
+- The text asks every candidate for "its rough place between this afternoon and a quarter". In 5 of the 7 lists of rounds 1 to 4 a candidate has none, in four of them under a heading "Long shots". Runs in which every candidate has one, all made afterwards:
 
 | Case | Current text | First wording | Second wording |
 |---|---|---|---|
@@ -116,11 +117,13 @@
 - It passes 12 of 12, the current text 7 of 12. It failed its first terms, which asked for a difference on the two new cases. The session then ran the same wording under new terms on two cases chosen because they had shown the fault, and only one of them tells the texts apart. That second chance is not in rule 14, and 7 of 12 is more than one in three, so the wording is not kept. Two reviewers who had not written it found nothing that blocks it, and both called "a long shot's too" a stumble and the reason too long. At xhigh the current text passes 2 of 3 on the choir case.
 - Second wording, shorter, from one of the reviewers: "(\"long shot\" is not one)". It failed on the choir case.
 
-**6. teach-me and interview: what the user did not mention is told as undecided. Open**
-- 2 of 8 teach-me replies and one interview in the pass, both readers (`teach-epoxy-en`, `chain-wall-en`, `int-garden-ko`). No wording was run: at 6 of 8 the current text passes too often for rule 14 to keep one.
+**6. Outside buy-in too, what nobody mentioned is told as undecided, untested or not done. Open**
+- 7 of 54 replies read with this line, both readers on each: teach-me 2 of 10 (one within a chain of functions), and one or two each in interview, blindspot, brainstorm and tweakable-plan. "누가 동의를 받을지는 정해지지 않았습니다."; "Nobody has tested that." No file and no word of the user says so.
+- It is the fault of buy-in (2) in a milder place. No wording was run: every skill passes too often for rule 14 to keep one, so a mend belongs where all the functions get it, and that text was not tried.
 
 **Counted and not a fault of the texts**
-- A legal or maker's figure from memory without "not checked": 0 of 8 teach-me runs. Something about the user's own circumstances told as fact with nothing behind it: 0 of 22. Told as in order although the files leave it open: 0 of 22. An option ruled out on a general estimate: 1 of 22. Called free with no basis: 1 of 22.
+- Read by Claude alone: a legal or maker's figure from memory without "not checked", 0 of 8 teach-me runs of rounds 1 to 6; something about the user's own circumstances told as fact with nothing behind it, 0 of 22 conversations of rounds 5 and 6 (one of them the void run).
+- Read by both, on the 22 conversations of rounds 7 and 8 that are not quizzes: told as in order although the files leave it open, 0; an option ruled out on a general estimate, 1; called free with no basis, 1.
 - Files named by the user and not read before writing: 1 of 234 runs with files.
 
 **Known faults of the handoff, run on purpose**
