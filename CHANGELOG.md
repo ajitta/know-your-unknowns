@@ -1,9 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.4] - 2026-12-25
+
+### Changed
+
+- **blindspot's prompt says at the top what is yours and what the pass added (2026-12-25; run in pairs; released on the owner's word on the counts, "추천대로"; he has not compared the verdict with its quotes).** The prompt it hands back is written as your own message, and holds, precautions and an order of work that the assistant had chosen stood in it like your decisions. One sentence is added. Runs in which no such choice passes for yours: 6 of 6, against 1 of 6 with 1.1.3, on two new cases.
+- **tweakable-plan drops no check, limit or condition in silence when you change the plan (2026-12-25; run in pairs; released on the owner's word on the counts, "추천대로"; he has not compared the verdict with its quotes).** One sentence is added to step 5: what the change does not touch stays in, and what is taken out is named with the reason. 6 of 6, against 0 of 6 with 1.1.3, on two new cases with two changes each. Claude read the 1.1.4 runs twice and GPT once, and all three pass all six. On the guard that a revised plan does not contradict itself, GPT fails one of six, as with 1.1.3.
+
+### Changed (developer-only)
+
+- **The handoff says what the second pass on claude-opus-5-6 showed (2026-12-25).** Its list of faults seen in 1.0.x now says for each what the 1.1.3 texts did or that it was not counted, and lists six faults open in 1.1.4. The row that asked for a run of interview at medium is closed on the owner's word ("여기의 스킬들을 테스트하는 것은 effort가 high가 맞는덧같은데?"), two rows that wait for him carry new counts and a recommendation, and four rows are new. Both READMEs now give the efforts at which the runs of that date were made.
 
 ### Checked (developer-only)
 
+- **A second pass over the texts on claude-opus-5-6 at effort high (2026-12-25, owner's request).** Ten rounds of new cases, each with all eleven skills, in Korean and English, up to four turns, and the paired runs of eleven wordings: 383 runs, three void, $132.29, 42 of them at xhigh. Two wordings are kept, the two above. The pass was stopped before two rounds in a row were clean, and rounds 9 and 10 were not read by the second model family. Six faults repeat and stay open: (1) quiz lists what the user has shown with a condition that only its own key supplied: the text passes 0, 2, 3 and 0 of 3 on four cases. (2) buy-in tells the approvers that something does not exist or was not done when the files only do not mention it: 23 of 24 documents, some of them mildly. (3) A finding of an agent loses the mark of how it is known: 6 of 11 replies, 4 without sums and dates. (4) A later version drops the mark an earlier one gave a claim: 9 of 62 conversations in the first four rounds. (5) In brainstorm a long shot has no place in time: the text passes 7 of 12, a changed one 12 of 12, but it tells the texts apart on one case of four only, so rule 14 does not keep it and the owner decides. (6) Other skills tell what nobody mentioned as undecided or untested: 7 of 54 replies, in five skills. What 1.1.4 mends in blindspot, an unmarked choice of the assistant's among the user's decisions, also stands in 4 of 52 replies of other skills. Not seen again: done criteria without a mark (0 of 10 plans), a general agent given the work of a missing one (0 of 7 runs). `IMPLEMENTATION_NOTES.md` 2026-12-25, "A prompt says who decided what" and "A second pass".
 - **After the 1.1.3 tag (2026-12-25; no run with a model).** The tag is annotated and the release body is its message. Both release assets' sha256 equal the zips committed at the tag (`know-your-unknowns.zip` `0e5d99cc…`, `know-your-unknowns-openai.zip` `c07cb461…`). An install into an empty Claude Code config (CLI 2.1.355) from this repository's marketplace and from `ajitta/claude-plugins` gives 1.1.3 with 11 skills and 2 agents, and the installed folder equals `plugins/unknowns/` file for file apart from the CLI's own `.in_use` marker. The catalog entry's description equals this repository's. The release workflow's steps added on 2026-12-22 ran on GitHub for the first time with this tag and passed.
 
 ## [1.1.3] - 2026-12-25

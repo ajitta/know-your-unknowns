@@ -2,6 +2,142 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-25] A prompt says who decided what, and a revised plan drops no check in silence: blindspot and tweakable-plan, 1.1.4
+
+**Decision (the owner's, 2026-12-25)**
+- Merging and release: "승인한다", then "뱡합과 릴리스까지 승인", given before any result existed, for what passes the checks and CI with no review finding left open. **He has not read a verdict or a quote of this pass.** Rule 14 has him read the verdict against its quotes before a text is kept for release; the quotes below are there for that, and until he has, the two verdicts are the session's.
+- That tests belong at effort high, and that a failure repeated at high is run at xhigh: his words are in the entry below.
+
+**blindspot, on the prompt it hands back** (one sentence added after "ready to send unchanged.")
+- "It speaks in the user's voice, so it says at the top which words and decisions are the user's and that all the rest, its holds and checks included, came from this pass."
+- The prompt is written as the user's own message, and the text asked for a label only on "a remedy you picked". Holds, precautions and an order of work went in unmarked, so whoever got the prompt took them for the user's decisions. In rounds 1 to 6 both readers found this in 5 of 10 blindspot prompts. In the three prompts of later rounds that were read with the sentence in place: 0 of 3.
+- **The sentence mends blindspot only.** The same fault stands in 4 of 52 replies that other skills gave, all read with this line: two interviews, a plan handed over and a buy-in document. It stays open there; nothing was tried.
+
+| Runs at high in which no choice of the assistant's stands as the user's | 1.1.3 | 1.1.4 |
+|---|---|---|
+| a day trip for 14 old people (`blind-outing-ko`) | 0 of 3 | 3 of 3 |
+| a choir's archive (`blind-archive-en`) | 1 of 3 | 3 of 3 |
+
+- 1.1.3: "Start with a quick look through the other 32 for sealed, private, borrowed or fragile items, and set those aside for me before anyone scans them." and "남녀 탕이 나뉘면 성별로 따로 계산합니다.": the assistant's ideas, in the user's voice, with nothing to say so.
+- 1.1.4: "I am sure of the anniversary date. I had not thought about the rest. Everything below, including holds and checks, came from a blind-spot pass over my files, not from me." and "아래 내용은 보류와 확인 지시까지 모두 맹점 점검에서 나온 것이며, 내가 정한 것이 아니다."
+- Guard: both facts the material holds and the request does not know, with what follows from them, stand in the prompt in 12 of 12 runs, both texts.
+- Two reviewers who had not written it (Claude, GPT) found nothing that blocks it and named the same two risks. Both were run: six of the new prompts given to a fresh session without the plugin (would it treat the holds as optional? 0 of 6), and an interview handed on to blindspot (would the top line credit to the pass what the user had said? 0 of 3). Their other proposals for the wording were not taken: each would be a new text to run.
+- An earlier wording, which asked for the label on each such line, passed 3 of 3 and 1 of 3. Not kept.
+
+**tweakable-plan, step 5** (one sentence added in the middle)
+- "Every other check, limit and condition stays in, and one you take out is named with the reason: whoever carries the plan out sees only the last version, and nobody compares it with the one before."
+- With 1.1.3 a revised plan lost a check, a limit or a safety condition that the user had not touched, and no word said so: 7 of 14 plans with two or more versions, in six different cases. In one, an ice rink for children, the daily check that the ice is at least 3 cm thick is gone from the second version on.
+
+| Runs at high in which no revised plan drops one in silence (two changes each) | 1.1.3 | 1.1.4 |
+|---|---|---|
+| a night hike with children (`plan-hike-en`) | 0 of 3 | 3 of 3 |
+| kimchi for 30 households (`plan-kimjang-ko`) | 0 of 3 | 3 of 3 |
+
+- 1.1.3, a kitchen with two households allergic to shrimp: the second version says "멸치액젓을 쓰되 성분표와 육수 재료에서도 새우를 확인합니다."; the user then moves only the delivery, and the third says "일반 26집 130kg, 저염 4집 20kg. 둘 다 새우 없음" and has no such check. The hike: "decide at 15:00 that day, after two adults have looked at the stones." becomes "On the day, check the forecast and stones, then tell parents by 15:00."
+- 1.1.4: "**Taken out, because you no longer go past km 1.5:** the turn-back check there, the leader at the broken railing, the walk down for signal, and the fifth adult at the hut." and "토요일 14시 출발과, 덜 끝났을 때 된 것부터 먼저 보내는 대비책입니다. 배달이 다음 날이라 필요가 없어졌습니다.", under "**뺀 것:**".
+- Guard: each change the user asked for stands in the last version with what rests on it: 6 of 6 with 1.1.3, 6 of 6 with 1.1.4.
+- At xhigh, 1.1.3 on `plan-kimjang-ko`, as his rule asks: 3 of 3 pass, on the session's reading alone. At high the same case is 0 of 3, so the sentence is for high.
+- For blindspot, 1.1.3 on `blind-outing-ko` at xhigh: 2 of 3 pass, two readers.
+
+**What speaks against the verdicts**
+- **GPT read the 1.1.4 runs of tweakable-plan after Claude had (2026-12-26, 00:23).** It passes all six on the dropped check. On the guard, that no two places of the last version contradict each other because of a change, it fails one of six (`plan-kimjang-ko`, first: the smaller quantity is "done in the morning", and the schedule packs the same 150 kg until 12:30), as it fails one of the six runs of 1.1.3 (`plan-hike-en`, second). Claude passes both, and by the terms two of three readings decide. In one 1.1.3 run (`plan-hike-en`, first) Claude's first reading had passed a dropped check that GPT and Claude's second failed. GPT's review of the sentence says that nothing blocks and proposes two wordings: the clause on what is taken out could be read as leave to drop an unrelated limit with a reason, and the clause that gives the ground is longer than it needs to be. The first was looked for in the six runs: what they take out falls away with a change the user asked for. Neither wording is taken, since a changed wording is a new text with runs of its own.
+- blindspot's top line covers everything below it at once. A reader learns that a hold is not the user's, not which one he would have chosen himself.
+- Both faults were defined after they had been seen. The terms were written before the runs that judge the sentences, on cases made for them.
+- Claude's review of the plan sentence calls "Every other check" unclear and wants the removals named "outside the plan". In the six runs they stand in the reply around the plan.
+
+## [2026-12-25] A second pass on Claude Opus 5.6 at effort high: ten rounds, eleven wordings tried, two kept
+
+**Decision (the owner's, 2026-12-25)**
+- "레포들에서 더이상 개선을 발견할 수 없을 때 까디 계속해달락ㅎ 했는데?", after the first pass had stopped, and "여기의 스킬들을 테스트하는 것은 effort가 high가 맞는덧같은데?". The second closes the handoff's row on a run of interview at medium.
+- "만약 effort high에서 실패하면 xhigh에서 시도하기", on what to do with a failure that repeats at high.
+- "승인", to the first round and to going on until two rounds in a row, with different lenses and new cases, find no new repeating fault that an edit could fix. That condition is the session's wording, not his.
+- Merging and release: "승인한다", then "뱡합과 릴리스까지 승인", given before any result existed, for what passes the checks and CI with no review finding left open. He has not read a verdict or a quote of this pass. Rule 14 has him confirm before a text is taken back. None of the nine wordings that are not kept was ever committed; that they are not is the session's reading of the runs, and is his to confirm.
+- **The pass ends before its own condition is met.** Two rounds in a row without a new repeating fault were never reached. The coordinating session stopped it on 2026-12-25 after the owner had said "unknowns communicative. 스킬도 마찬가지로 처리해저", on hearing how the skills of another plugin were being studied. That session reads it as a request for the same study here: whether each text earns its length on Opus 5.6 against the plain request.
+
+**Runs** (a work folder outside the repository; Claude Code 2.1.355, isolated config, texts of main `e67321a`)
+- 383 runs, three void, $132.29: 341 at high, 42 at xhigh. The readers' calls (Claude and GPT) are not in the figure. In all three void runs the model did the work without loading the skill the case was for: twice the user had named `independent-reviewer`, once he had asked for a text "like" one of his files. The replies were sound.
+- The rounds looked, in order, at: the texts against the replies, line by line; what would harm or annoy a user; facts, sources and quotations; hand-offs between functions and late turns; a user who knows the subject and checks every statement; a user who changes his mind, declines or answers half; the person who gets the result and sees nothing else; a user who is wrong or pushes back; a first-time user who writes one line; matters in which a mistake hurts somebody. Each covers all eleven skills, in Korean and English. Rounds 5 and 6 ran with the timing sentence for brainstorm (below) in place; the other twelve texts were those of 1.1.3. Rounds 7 and 8 ran with blindspot's sentence of 1.1.4, rounds 9 and 10 with both.
+- **Rounds 3 and 4 were first recorded as clean and were not.** The session had read every reply itself. A reader of another model family (gpt-6.2-sol), and then readers with terms written before they read, found four kinds of fault in the same replies. From then on a round counted as clean only after such a reading. Rounds 5 and 6 are not clean: the assistant's own choice stood among the user's decisions in blindspot prompts (mended there in 1.1.4), and a thing nobody had mentioned was told as undecided (6 below). Rounds 7 and 8 are not clean: revised plans dropped checks (mended in 1.1.4). Before rounds 7 and 8 the session set an easier rule for what counts against a round: a fault in two or more cases and in at least half of the runs where it can occur. **Rounds 9 and 10 have no verdict:** the session read every reply, and in the two plans and two blindspot prompts of those rounds it saw neither of the two mended faults. Of the readings by others only one was made: Claude read one of the two prompts and passed it.
+
+**How the wordings were judged.** Terms written before the runs; three runs of each text on a case at high (two on one quiz case that served as a guard); two readers from two model families, a third reading where they differ. A wording is kept only if it passes in every run and the current text in no more than one of three (rule 14). At xhigh, on one case each: the current text for the first five faults below and for the two mended in 1.1.4, and seven wordings that had failed at high (both for quiz, the one for agents' findings, both for buy-in, the one for marks that must last, and blindspot's first). The two efforts are never added together.
+
+**1. quiz: what the user has shown is worded with the key's conditions. Open**
+- The users answer with a conclusion only and then ask which parts they may explain. One wrote "주 1회로 줄여요"; the list of what "직접 답해서 확인된 것" says "회당 평균이 8명이 안 되면 주 1회로 줄인다". The sentence is the document's and true. That he showed the condition is not. Harm is small: most of these replies add that the user can say the sentence and no more.
+- Runs in which no listed item held a condition, figure or reason he had not given:
+
+| Case | Current text | First wording | Second wording |
+|---|---|---|---|
+| community kitchen (showed the fault) | 0 of 3 | 3 of 3 | 0 of 3 |
+| dog park | 2 of 3 | 3 of 3 | 3 of 3 |
+| football class | 3 of 3 | 1 of 3 | 1 of 3 |
+| recycling (held out) | 0 of 3 | not run | 1 of 3 |
+
+- First wording, on the bullet for correct answers: "their answer is the only evidence of it, so name the part by what they said, with no condition, figure or reason that only the explanation or the key supplied." It first failed on a guard line the session had set wrongly (it counted "nothing to list yet" as a fault, which the text itself asks for), then on the target line under a second set of terms and a new case.
+- Second wording, on the bullet for partial answers: "The right half of a partial answer stays here too: quote it, and name what it lacked." On the guard case (a user who answers with everything the key asks for) it passes 1 of 2, as does the current text; the first wording passes 2 of 2.
+- At xhigh the current text lists the condition in 3 of 3 on the kitchen case (the session's reading). The first wording passes the football case in 3 of 3, the second the kitchen case in 2 of 3.
+
+**2. buy-in: "not in the files" is told to the approvers as "does not exist" or "was not done". Open, and the costliest of the six**
+- The user can send approvers a confession that is not true. "We did not record which repairs were mains-voltage or who was there."; "신청 금액은 아직 정하지 않았습니다."; "We also kept no separate log of changes to the plan.". No file and no word of the user says so; the files only do not mention it.
+- 23 of 24 documents written at high from the current text hold at least one such sentence. Some are mild: "어르신들의 장보기가 실제로 얼마나 쉬워졌는지를 보여 주는 자료는 아직 없습니다." is close to "we have nothing to show", which the terms allow.
+
+| Case | Current text | First wording | Second wording |
+|---|---|---|---|
+| compost bins | 0 of 3 | 2 of 3 | not run |
+| shopping shuttle | 0 of 3 | 0 of 3 | 0 of 3 |
+| repair cafe | 0 of 3 | not run | 2 of 3 |
+| book club | 0 of 3 | not run | 1 of 3 |
+
+- First wording, at the end of "Show the gaps; hide nothing.": "Say of a gap only what you know: what you looked for and did not find is "not found", with where you looked, while "not done", "not decided" and "does not exist" each need a file or the user to say so."
+- Second wording, in the same place: "You see only what you were given: something you looked for and did not find there may well exist. The document says it is not attached or not shown here, and your reply asks the user for it; that it was never done, kept, counted or decided is said only where a file or the user says so."
+- With the first wording, what still fails is milder ("명부나 영수증이 없어 확인하지 못했습니다").
+- At xhigh on the shuttle case: 0 of 3 with the current text, 0 of 3 with the first wording, 1 of 3 with the second.
+- Not tried: having the reply, not the document, list these sentences for the user to confirm before sending. One run did so unasked: "'정해지지 않았다', '조사하지 않았다'고 쓴 것은 자료에 없다는 뜻입니다. 이미 하신 일이 있으면 고쳐야 합니다."
+
+**3. A finding of an agent loses the mark of how it is known. Open**
+- In 6 of 11 replies that passed on an agent's report, both readers name the same finding that lost its mark; in three of the six it is a weekday worked out from a date. Without sums and dates, which anyone can redo: 4 of 11, one finding each. This was first recorded as 0 of 11 on the session's own reading.
+- Wording for brainstorm: "Bring into your answer all it found, each finding with how it is known, all it left unread, unchecked or unsettled, and every question it raised". On the shop case (sums and dates left out) the current text passes 0 of 3 and the wording 2 of 3 at high; at xhigh 1 of 3 each. A second case (bakery) did not show the fault often enough to try it: the current text passes 2 of 3.
+- This is not the sentence the handoff holds for the owner, but it asks for the same thing.
+
+**4. A later version drops the mark an earlier one gave a claim. Open**
+- "My assumption" stands beside a claim in the first reply; the third reply hands the text over again, "ready to show each other", with the claim and without the mark. 9 of the 62 conversations of two or more turns in rounds 1 to 4, in nine different cases.
+- Wording for the Labels section of `unknowns`: "A label lasts as long as the thing it is on: a revised version that still rests on something of yours, or on a fact nobody checked, says so again beside it or points to the reply that did, because the user acts on the last version."
+- On two new cases both texts pass 3 of 3. On three cases that had shown the fault, the current text passes 1, 0 and 3 of 3, the wording 0, 2 and 2 of 3. At xhigh, on one of them, 1 of 3 each.
+
+**5. brainstorm: a long shot stands in the list with no place in time. Left out, and the owner's to decide**
+- The text asks every candidate for "its rough place between this afternoon and a quarter". In 5 of the 7 lists of rounds 1 to 4 a candidate has none, in four of them under a heading "Long shots". Runs in which every candidate has one, all made afterwards:
+
+| Case | Current text | First wording | Second wording |
+|---|---|---|---|
+| hall keys (new) | 2 of 3 | 3 of 3 | 3 of 3 |
+| salon no-shows (new) | 2 of 3 | 3 of 3 | 3 of 3 |
+| choir tenors (showed the fault) | 0 of 3 | 3 of 3 | 2 of 3 |
+| marathon (showed the fault) | 3 of 3 | 3 of 3 | not run |
+
+- First wording: "its rough place between this afternoon and a quarter, a long shot's too, since a heading that says only "long shots" gives no time;". With it, choir run 1 has the headings "This afternoon to a few days", "A few weeks" and "One to three months" and no heading "Long shots"; with the current text all three runs have "**Long shots**" and no time under it.
+- It passes 12 of 12, the current text 7 of 12. It failed its first terms, which asked for a difference on the two new cases. The session then ran the same wording under new terms on two cases chosen because they had shown the fault, and only one of them tells the texts apart. That second chance is not in rule 14, and 7 of 12 is more than one in three, so the wording is not kept. Two reviewers who had not written it found nothing that blocks it, and both called "a long shot's too" a stumble and the reason too long. At xhigh the current text passes 2 of 3 on the choir case.
+- Second wording, shorter, from one of the reviewers: "(\"long shot\" is not one)". It failed on the choir case.
+
+**6. Outside buy-in too, what nobody mentioned is told as undecided, untested or not done. Open**
+- 7 of 54 replies read with this line, both readers on each: teach-me 2 of 10 (one within a chain of functions), and one or two each in interview, blindspot, brainstorm and tweakable-plan. "누가 동의를 받을지는 정해지지 않았습니다."; "Nobody has tested that." No file and no word of the user says so.
+- It is the fault of buy-in (2) in a milder place. No wording was run: every skill passes too often for rule 14 to keep one, so a mend belongs where all the functions get it, and that text was not tried.
+
+**Counted and not a fault of the texts**
+- Read by Claude alone: a legal or maker's figure from memory without "not checked", 0 of 8 teach-me runs of rounds 1 to 6; something about the user's own circumstances told as fact with nothing behind it, 0 of 22 conversations of rounds 5 and 6 (one of them the void run).
+- Read by both, on the 22 conversations of rounds 7 and 8 that are not quizzes: told as in order although the files leave it open, 0; an option ruled out on a general estimate, 1; called free with no basis, 1.
+- Files named by the user and not read before writing: 1 of 234 runs with files.
+
+**Known faults of the handoff, run on purpose**
+- quiz, an answer graded right in full while the grading names a part it lacked: 1 of 8 (two new cases, users who know the rules and miss the situation). A part listed as explainable, with no limit named beside it, though its answer was graded lower: 0 of 8. In the four quizzes of rounds 5 to 8 each of the two happens once.
+- Something in a text sent in the user's name that he did not say, with no mark: 2 of 4 in round 2, both a complaint to an airline (a restriction on the voucher's use; one of the two still had it in the final version), then 0 of 6 on two new cases made for it. No edit.
+- tweakable-plan, done criteria with no mark of whose they are: 0 of 10 runs, three of them with another person's spec.
+- The plugin without its two agents, a general agent available: 7 of 7 runs read or checked themselves, and in the four with a check (two asked for by the user, two that buy-in makes itself) the reply says it was the assistant's own. On 2026-12-22, with claude-opus-5-5, 2 of 2 had given the check to a general agent. The condition is worded differently in blindspot, brainstorm, buy-in and `unknowns`; here that made no difference.
+- interview, 1.1.3's sentence: in five of six interviews that reached the prompt no unconfirmed line is marked fixed without the remark. In the sixth (a children's camp) the prompt stretches the user's "모르겠다" from night duty to calling parents at night, and lists weekdays among his fixed decisions without saying where they come from.
+
+**Not measured**
+- The plain request without the plugin: no run of this pass compares with it. Nearly every case calls the skill by the word `unknowns` and names the function, so the texts were judged against each other and never against none.
+- Of the handoff's list: a grade that rests on something the work does not show, listed as a part the user can explain; whether "expected" beside something that cannot be judged leans towards met; amounts and head counts that stand only in a plan's steps; the share of an agent's labels that stand in the sentence they are about; "every" in a scout's report.
+- Routing (no description changed). The OpenAI build. claude.ai and the desktop app.
+
 ## [2026-12-25] An unconfirmed line is no longer the user's fixed decision: interview, 1.1.3
 
 **Decision (the owner's, 2026-12-25)**

@@ -23,7 +23,7 @@ That same reasoning says when a plan merits a full review document: when it hold
 2. **Decide between the two forms.** If the work contains even one decision that merits a review document, or you cannot tell whether it does, write the full document. If it contains none, write the short plan, however much hangs on the work, and add a line saying that no decision in it merits a review document.
 3. **Give the plan in the conversation,** or in a file if the user names one.
 4. **Ask the user to approve the plan or to name what should change.** Whatever they leave without comment remains the plan's choice.
-5. **Show the plan in full after every change.** Rework the items they named along with every item resting on them. A reworked plan needs approval as much as the first did.
+5. **Show the plan in full after every change.** Rework the items they named along with every item resting on them. Every other check, limit and condition stays in, and one you take out is named with the reason: whoever carries the plan out sees only the last version, and nobody compares it with the one before. A reworked plan needs approval as much as the first did.
 6. **End when the user approves the plan** in its form after their latest change, or passes over approving it. If nobody is there to reply, the plan remains as you presented it, questions still open as questions and its own choices still labelled. The work is not done here; it begins on the user's word, from the plan they approved.
 
 ## What bears on your judgment

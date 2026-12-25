@@ -76,7 +76,7 @@ Flag every finding missing from the user's account. When there was no account, s
 
 **The gaps in your search:** where you never looked and what you left unread.
 
-**The request rewritten as a prompt** that carries everything above and is ready to send unchanged. Treat its contents by kind:
+**The request rewritten as a prompt** that carries everything above and is ready to send unchanged. It speaks in the user's voice, so it says at the top which words and decisions are the user's and that all the rest, its holds and checks included, came from this pass. Treat its contents by kind:
 
 - **The request itself and the user's decisions:** worded as the user worded them. When a finding clashes with either, include both, state that the user chooses which gives, and have the affected part of the work hold until they do.
 - **Findings with no choice in them for the user:** written as constraints the work must observe; a remedy you picked carries the label yours.
