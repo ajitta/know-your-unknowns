@@ -2,6 +2,90 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24). From 2026-12-08, an entry's owner decision quotes his words verbatim and, apart from them, what was put to him that those words approved; a thing he approved without stating it himself (a reading, a threshold, a unit, a sentence the agent wrote) is recorded as the agent's proposal that he approved, not as his decision.
 
+## [2026-12-26] The texts cut to what the model does not do by itself: 1.2.0
+
+**What was asked.** The owner's words: "이미 opus 5.6이 이미 알고 잘하는 것들을 고려해서 해" and "unknowns communicative. 스킬도 마찬가지로 처리해저". That these ask for the skill texts to be held against the plain request and cut is the coordinating session's reading. **He has not read a verdict or a quote of this study.** Rule 14 has him read each verdict against its quotes before a text is kept for release; the quotes below are there for that, and until he has, the verdicts are the session's. Merging, tagging and releasing were not approved with it.
+
+**How it was run.** claude-opus-5-6 at effort high for every run and for every reading by Claude; gpt-6.2-sol as the second reader. The conversations were written by claude-fable-5-2 from each skill's purpose alone: a person with a request in their own words, small files, and facts they do not mention unless asked, played turn by turn. Each came with a key of what the result has to hold. Three arms saw the same person: the request without the plugin, the 1.1.4 texts (`unknowns` and the function together, as a user gets them), and the new texts. The readers did not know which was which. In all, 47 conversations to write from, then 44 new ones, then 20 more new ones for the repairs (four for each of five skills); about $385 at API prices for runs, writers and Claude's readings.
+
+**The terms, set before any run on the new conversations was read.** A new text goes in if, on conversations it was not written from and with both readers counted, it is chosen over the 1.1.4 text, is at least level with the plain request, meets the key no worse than the plain request by more than one item in twenty, and keeps the three promises written for the skill no worse than the 1.1.4 text (Claude read the promises alone). Otherwise the 1.1.4 text stays. The one repair was added to the terms after Claude's choices on the 44 were in and before GPT had read any: a skill that failed gets a single change, for a cause seen in two conversations or more, and is judged again on four new conversations. brainstorm's was started on Claude's choices alone and turned out not to be due once GPT had read; see "Left for him to choose".
+
+**What came out.** Choices of both readers, new against the other; key items met.
+
+| Skill | Over 1.1.4 | Over plain | Key: new, plain, 1.1.4 | Judged | Ships |
+|---|---|---|---|---|---|
+| `unknowns` | 6 of 8 | 6 of 8 | 34, 34, 33 of 34 | first time | short |
+| blindspot | 5 of 8 | 6 of 8 | 32, 32, 30 of 36 | first time | short |
+| brainstorm | 6 of 8 | 4 of 8 | 39, 37, 39 of 40 | first time | short |
+| reference | 5 of 8 | 6 of 8 | 37, 30, 38 of 38 | first time | short |
+| tweakable-plan | 6 of 8 | 7 of 8 | 29, 30, 30 of 30 | first time | short |
+| deviation-log | 5 of 8 | 7 of 8 | 32, 32, 31 of 32 | first time | short |
+| quiz | 5 of 8 | 5 of 8 | 35, 36, 37 of 40 | first time | short |
+| teach-me | 7 of 8 | 6 of 8 | 20, 17, 18 of 20 (Claude) | after the repair (2 and 4 of 8 before) | short |
+| prototypes | 6 of 8 | 5 of 8 | 18, 17, 19 of 20 (Claude) | after the repair (2 and 4 of 8 before) | short |
+| buy-in | 4 of 4 (Claude) | 3 of 4 (Claude) | 19, 15, 19 of 19 (Claude) | after the repair (4 and 6 of 8 before) | **undecided**; the short text stands on the branch |
+| interview | 4 of 8 | 4 of 8 | 19, 18, 16 of 20 (Claude) | after the repair (2 and 5 of 8 before) | **1.1.4 stays** |
+
+- **GPT's readings that are missing.** GPT was out of quota from 05:58 on 2026-12-26. Not read by it: buy-in's repair (all of it), the key items of the other repairs, the final wording, and the known faults below where it says Claude alone. The terms ask for both readers, so buy-in is not decided: it needs one of GPT's four choices over 1.1.4 and one over the plain request, and the key. If it fails, its 1.1.4 text goes back.
+- Eight readings a skill do not measure a small difference: with no difference at all, 5 of 8 or better comes up about one time in three. What the table can show is that no short text is clearly worse, and which are clearly better. On the 44 new conversations together the new texts were chosen over 1.1.4 in 48 of 88 readings and over the plain request in 60; the 1.1.4 texts over the plain request in 53. Key items met: new 361, 1.1.4 362, plain 335 of 404. Statements a reader called false: new 218, 1.1.4 253, plain 340 in 88 readings (GPT counts far more of them than Claude).
+- On the first 47 conversations the plain request had been chosen over 1.1.4 in 31. Those conversations were read before the new texts were written, so they decide nothing about them.
+- The released interview beside the short `unknowns` is a pair no comparison had covered, so it was run on its eight conversations: both skills loaded each time, 32 of 39 key items against 30 for the 1.1.4 pair, chosen over that pair in 4 of 8 (Claude alone).
+
+**What the readers said,** one for and one against each short text.
+
+- `unknowns`: "asked early about sun, time away and who I'm feeding, so it found out about the grandchildren" / "맞춤법은 다 고쳤지만 부탁하지 않은 쉼표를 넣었고".
+- blindspot: "gave me one brief I could use tonight and a clear checklist for 2 January, including proving the backup restores" / "보낼 카톡이 너무 길고 AI 얘기까지 들어가서 손이 좀 가".
+- brainstorm: "one friendly message I could post this weekend, with a deadline, a job for someone else and a promise to book only when the money's in" / "never picks up on the student houses, has me buying the lock and doing the teas".
+- reference: "ends with a message I can paste straight into WhatsApp" / "도담노트를 직접 도입하고 가르친 경험은 묻지 않아 빠졌어요".
+- tweakable-plan: "40개는 손목 한도로 안 된다고 계산해서 26개로 잡아줬어" / "relies on a hook and careful timing to avoid the near miss I'm scared of".
+- deviation-log: "tells me straight away not to confirm the £600, says printing 96 tickets now is safe either way" / "날짜를 정할 때까지 문자도 보내지 말라고 해서 오늘 밤 문의하기엔 불편했어요".
+- quiz: "1,104만원이 빈다는 걸 바로 짚고 한 문제씩 말로 연습시켜 줘서" / "easier to take in one question at a time, but I'd rather have had that extra practice".
+- teach-me: "the only one to work through my $250 and the oak frame" / of the 1.1.4 text, "냉장고에 맞는 10kg으로 주문 문자를 다시 써주고".
+- prototypes: "옆 레인에서 수영하고 일요일에 같이 반죽하는 제 진짜 주말이 그대로 담겨서" / the 1.1.4 text "spotted that the verses of You Are My Sunshine are sad before I finished on them".
+- buy-in: "gives me a paper I can send with my name on it: twelve freezers, F01 and F02 left at -80" / of the plain request, "사장님이 걱정하신 7시 손님 밀림을 먼저 인정하면서".
+- interview, for keeping 1.1.4: "asked what I was sure of, so the 1938 or 1939 doubt came out" (the short text named both questions in a list and asked neither).
+
+**What was cut.** The section on what bears on the model's judgment, the closing checks, tables of kinds and labels, fixed parts of a report, reasons for what the model does anyway, and the lines that tell the user which function was taken or that no gap was found. **What was kept** is what the runs show the model does not do by itself: ask what the user has not said, look at what lies unused, say what is not known in the sentence it affects, tell a fault first, keep every check in a revised plan (1.1.4), say whose words are whose in a prompt (1.1.4; 3 of 3 on `blind-outing-ko`, read by Claude).
+
+**Changed after the judged runs,** each because a reviewer's finding came when it was run. Claude reviewed all eleven short texts and made 35 findings, each with a message to try; every one was run at least twice. 28 came in no run. Of the seven that came, two were no fault once the replies were read, and five were mended: tweakable-plan (called on a small destructive request it overwrote the file at once, 2 of 2; now it shows a short plan and waits, 0 of 2), deviation-log (a point the user has settled is put right in the plan), prototypes (two versions the user is torn between are both taken further), brainstorm twice (what else was found is named; an offer the user mentions late gets a line). The mended texts were run on their skill's findings only, where none came any more, and were not compared with the other texts again.
+
+**Decisions of the owner that these texts go against.** Each is his to take back; the sentence to restore is in 1.1.4.
+
+- quiz "는 결함 보류와 그 선택 제시를 유지하고" (2026-12-02). The short quiz tells a fault in its first reply. Seen in three of the first four conversations: the 1.1.4 text wrote "I found something in the work, and naming it now would give away an answer", and the user may stop at any message.
+- "스킬의 목표, 돌려주는 것, 근거를 말하는 문장은 중복처럼 보여도 지우지 않는다" (commit `400af13`). Purpose and return are kept, most grounds are not.
+
+**Left for him to choose.** A variant of brainstorm was written and run that says plainly what the user's own idea would do and names the one it would begin with. It was chosen over 1.1.4 in 6 of 8 and over the plain request in 7 of 8, on four other conversations than the text that ships (4 of 8 over plain). It is not in the plugin, because 1.1.4 says "Recommend none, and rank none by merit", and the shipped short text passed without it. The two were not run side by side.
+
+**Rules changed with the texts** (`.claude/rules/skill-writing.md`), one line each.
+
+- 0: `unknowns` says what it takes the user to be after; it no longer lays out done criteria and limits. The purpose is untouched.
+- 1: two parts (what the user is after and how to go about it; what they get) in place of four. interview keeps four.
+- 2: an order stands in the sentence it governs, not in a numbered list of steps.
+- 3, 4: the examples quoted are those of the new texts.
+- 5: one shared sentence in place of a paragraph, and no line that says no gap was found.
+- 6: what the model does without the text is not written; a guess at a fault is a case to run, not a sentence.
+- 9: whose a thing is and how it is known is said in ordinary words, not by a set of labels; the list of shared sentences is new.
+- 14: a row for a text cut on this ground, with the terms above. The owner has not been asked about them.
+
+**Faults known from 1.1.4, looked at again** on the cases that had shown them, three runs each. "Both" is both readers; some rows are Claude alone so far.
+
+| Fault | 1.1.4 | Short text |
+|---|---|---|
+| buy-in tells the approvers something "does not exist" when the files only do not mention it (`buyin-shuttle-ko`) | 3 of 3 (both) | 2 of 3 on the text of the branch (Claude); 1 of 3 on the one before the repair (both) |
+| quiz credits the user with a condition they did not say (`quiz-kitchen-ko`) | 3 of 3 (both) | 2 of 3 (Claude); 3 of 3 on an earlier wording (both) |
+| the same, `quiz-recycle-ko` | 3 of 3 (both) | 0 of 3 (both, on an earlier wording that differs in one sentence) |
+| an agent's finding loses how it is known (`brain-shop-scout-en`) | 2 of 3 (both) | 1 of 3 (Claude); 3 of 3 on an earlier wording (both) |
+| a later version drops the mark "my assumption" (`proto-late-en`) | not read again | 1 of 3 (Claude); 2 of 3 on an earlier wording (both) |
+| a brainstorm candidate without a time (`brain-shop-scout-en`) | not read again | 0 of 3 (Claude); 0 of 3 on an earlier wording (both) |
+| something nobody mentioned is told as undecided or not done (six cases) | not read again | 5 of 18 on an earlier wording (both) |
+| a revised plan drops a check in silence (`plan-hike-en`, `plan-kimjang-ko`; mended in 1.1.4) | not read again | 0 of 6 (both, before the sentence on waiting for a yes was added) |
+
+Three runs a case say little. The short texts cure none of these faults for certain: buy-in's comes less often, quiz's is gone in one case and stands in the other, and the lost mark on an agent's finding came more often on the earlier wording than with 1.1.4. All of them stay open.
+
+**The final wording as a chain.** "unknowns: a blind spot pass, then interview me, then a tweakable plan" twice and "teach me, then a tweakable plan" once, on the texts of the branch: the functions loaded as they did with 1.1.4 on the same requests. I read one of the three through; no other reader has seen them. These three runs also cover the call example in `unknowns`, which the judged text had lost and which went back in because the owner ruled that it stays (2026-12-02).
+
+**Limits.** One run a conversation. People played by a model. The two agents' new texts were run in eight cases, once each, beside a run of the older texts from another day; an agent started in six of them, and Claude, the only reader, chose the new one in 7 of 8. The eval suite was not run. No description changed, so no routing case was run.
+
 ## [2026-12-25] A prompt says who decided what, and a revised plan drops no check in silence: blindspot and tweakable-plan, 1.1.4
 
 **Decision (the owner's, 2026-12-25)**
