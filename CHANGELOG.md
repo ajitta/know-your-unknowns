@@ -4,8 +4,8 @@
 
 ### Changed
 
-- **blindspot's prompt says at the top what is yours and what the pass added (2026-12-25; run in pairs; approved in advance, the verdict not yet read by the owner).** The prompt it hands back is written as your own message, and holds, precautions and an order of work that the assistant had chosen stood in it like your decisions. One sentence is added. Runs in which no such choice passes for yours: 6 of 6, against 1 of 6 with 1.1.3, on two new cases.
-- **tweakable-plan drops no check, limit or condition in silence when you change the plan (2026-12-25; run in pairs; approved in advance, the verdict not yet read by the owner).** One sentence is added to step 5: what the change does not touch stays in, and what is taken out is named with the reason. 6 of 6, against 0 of 6 with 1.1.3, on two new cases with two changes each. The 1.1.4 runs were read by Claude twice; the GPT reading is owed.
+- **blindspot's prompt says at the top what is yours and what the pass added (2026-12-25; run in pairs; released on the owner's word on the counts, "추천대로"; he has not compared the verdict with its quotes).** The prompt it hands back is written as your own message, and holds, precautions and an order of work that the assistant had chosen stood in it like your decisions. One sentence is added. Runs in which no such choice passes for yours: 6 of 6, against 1 of 6 with 1.1.3, on two new cases.
+- **tweakable-plan drops no check, limit or condition in silence when you change the plan (2026-12-25; run in pairs; released on the owner's word on the counts, "추천대로"; he has not compared the verdict with its quotes).** One sentence is added to step 5: what the change does not touch stays in, and what is taken out is named with the reason. 6 of 6, against 0 of 6 with 1.1.3, on two new cases with two changes each. Claude read the 1.1.4 runs twice and GPT once, and all three pass all six. On the guard that a revised plan does not contradict itself, GPT fails one of six, as with 1.1.3.
 
 ### Changed (developer-only)
 
