@@ -185,7 +185,6 @@ Markdown in the conversation, and a function returns something the user reacts t
 carries on (a prompt, a requirements list, a decision summary, a plan). Up to 0.17.0
 the items were numbered for the user to pick or correct by number; 1.0.0 fixes no
 numbering. Runnable prototypes for the task may still be written to files. The
-`quiz` skill stores its answer key in a file where files can be written. The
 `deviation-log` skill, as in the original, keeps its record in a file the user can open
 later: a file the user names, a record the work already keeps, or a new one beside the plan (see the extensions below). Rationale kept from the parent post: export reactions back in a form the
 agent can read, keeping the loop short.
@@ -232,9 +231,10 @@ agent can read, keeping the loop short.
 
 ## Extensions made while building the plugin (not in the sources — design judgment)
 
-Since 1.0.0 the skill texts state what each technique returns and the grounds for
-judging how, and fix no counts or categories. Since 1.1.0 they write order that matters
-as numbered steps under `## Steps`, and deviation-log offers a default entry layout.
+Since 1.0.0 the skill texts state what each technique returns and fix no counts or
+categories. From 1.1.0 to 1.1.4 they also gave steps under `## Steps` and grounds for
+judging how; since 1.2.0 a text says what the user is after, where to look that the model
+does not look by itself, and what the user gets.
 Where an entry below names a fixed step, a count, a fixed list of categories or a fixed
 format, it describes the texts up to 0.17.0. Later texts keep the idea as a ground for
 judgment or as part of what is returned, not the fixed form: reference reads each part
@@ -244,19 +244,18 @@ take, a first step, what could go wrong and what would show that the problem has
 
 Structural extensions:
 
-- Each skill's contract and grounds (the sources are example demonstrations); up to
+- Each skill's contract (the sources are example demonstrations); up to
   0.17.0, each skill's concrete prompt templates, procedures and priority lists
 - The deviation log's entry: what was found, what the plan had, what else was built on
   it, what the work now does, and apart from these the account of why (the talk only
   says "log it"; the demo writes `docs/notes/export-feature-implementation.md`). Up to
   0.17.0 the file names were fixed too (`IMPLEMENTATION_NOTES.md` for code work,
   otherwise `DEVIATIONS.md` beside the deliverable); 1.0.0 leaves the name to the work
-- What `unknowns` returns for a task: the outcome, the done criteria and the limits
-  stated for the user to correct before the work, a deviation record, a status for each
-  done criterion and each limit set against evidence (met, partly met, not met, or "not
-  judgeable" with what would settle it), and an outcome check with the user. Up to
-  0.17.0 this was the `unknowns-loop` skill's fixed sequence of stages; since 1.1.0 it is
-  the numbered steps of the `unknowns` text
+- What `unknowns` returns for a task: what it takes the user to be after, stated for the
+  user to correct, with the few questions only they can answer; the result; and an outcome
+  check with the user. Up to 0.17.0 this was the `unknowns-loop` skill's fixed sequence of
+  stages; since 1.1.0 it is the numbered steps of the `unknowns` text (until 1.1.4 with a
+  deviation record and a status for each done criterion and limit)
 - The plugin's scope: three cells of what the user and the AI know (adapted from the
   Johari window's Blind, Hidden and Unknown panes), in any domain, judged by the outcome
 - The `independent-reviewer` agent (an extension of the talk's "stay in the
@@ -307,7 +306,7 @@ questions per round (the **example page's demo 06**, not the talk, asks one ques
 a time — "Interview me one question at a time about anything still ambiguous in the
 annotation-export feature"; the talk's only count is "ask me 40 questions about the
 spec". 4 per round traded that fidelity for fewer round-trips). In 1.0.0 how many
-questions and in what form is the model's to judge from the grounds in the text.
+questions and in what form is the model's to judge.
 
 Note: "there are no trade-offs" is not applied literally — it means **don't
 compromise too early based on yesterday's cost structure**. Model usage fees,

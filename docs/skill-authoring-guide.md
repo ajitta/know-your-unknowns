@@ -26,8 +26,8 @@ The page's per-model questions, as they apply here:
 
 | The page asks | Here |
 |---|---|
-| Opus: does the skill avoid over-explaining? | Each sentence says what the text is for, what it works from, what is done or what is returned, or is a ground for judgment (rule 17). |
-| Haiku: is there enough guidance? | Steps fix the order; grounds tell the model how to work inside a step (rules 1 and 2). When a run goes wrong, ask which fact or which order the model was missing and change that once, at its cause (rule 15). |
+| Opus: does the skill avoid over-explaining? | Each sentence is held against the plain request: what the model does without the text is not written into it (rule 6). The texts were cut to that on 2026-12-26, from about 17,400 words to about 8,700 (interview keeps its text of 1.1.4), on runs beside the plain request and the released texts (`IMPLEMENTATION_NOTES.md`). |
+| Haiku: is there enough guidance? | Not a question for the one model named here. When a run goes wrong, ask what the model was missing and change that once, at its cause (rule 15). |
 | Sonnet: is it clear and efficient? | Answered by the two rows above. |
 
 How the runners pin the model and effort and keep runs out of the signed-in account is in `evals/README.md`. No measurement covers a user on another model or effort.
@@ -46,7 +46,7 @@ Each practice has a status: **covered** (a rule or check here already does it), 
 | `name` free of the reserved words `anthropic` and `claude` | covered | `tools/package.py`; the name pattern already rules out XML tags |
 | `description` 1 to 1,024 characters | covered | `tools/package.py`. The repository's own ceiling is 200 characters (rule 18), which `tests/test_portability.py` and `tests/test_skill_descriptions.py` enforce. |
 | `description` without XML tags | covered | The packager refuses `<` and `>` in it |
-| `SKILL.md` body under 500 lines | covered | `tools/package.py` (`SKILL_BODY_MAX_LINES`). Bodies are far below the limit (the longest, `unknowns`, about 115 lines with its frontmatter, one line per paragraph or list item). |
+| `SKILL.md` body under 500 lines | covered | `tools/package.py` (`SKILL_BODY_MAX_LINES`). Bodies are far below the limit (the longest, `unknowns`, about 55 lines with its frontmatter, one line per paragraph or list item). |
 | Claude Code cuts `description` plus `when_to_use` at 1,536 characters | covered | The 1,024 limit is already tighter. |
 
 ### Structure
@@ -76,9 +76,9 @@ The page sets freedom by how fragile and how variable a task is. The tasks here 
 
 | Freedom | Covers | Written as |
 |---|---|---|
-| High | How the work inside a step is done: the search, the number and form of questions, the spread of candidates, the function `unknowns` picks | The model decides, using the grounds under `## What bears on your judgment`. |
-| Medium, ordered | Order where it matters: the user's account before the search, the versions before the questions, every answer before any grading | Numbered steps under `## Steps` (rule 2). |
-| Medium | What is returned: the labels for whose a thing is (the user's, yours, undecided) and how a fact is known (read, ran, inferred, general knowledge, not checked, unsettled), what a prompt or plan must carry, when a function is finished | Written as conditions on the very sentence that produces each thing (rule 3). |
+| High | How the work is done: the search, the number and form of questions, the spread of candidates, the function `unknowns` picks | The model decides; the text says where to look that it does not look by itself. |
+| Medium, ordered | Order where it matters: the findings in the first reply, the versions before the questions, a fault in the work before the quiz | In the sentence it governs; numbered only in `unknowns` for a task carried through (rule 2). |
+| Medium | What is returned: whose a thing is and how it is known, said in ordinary words; what a prompt or plan must carry | Conditions under `## What the user gets`, on the sentence that produces each thing (rule 3). |
 | Low | The gate of each description | One exact sentence, pinned by a test (rule 18). |
 
 A number is written only with the ground for it (rule 2). Counts the pre-1.0 texts fixed, such as at most four questions or six quiz questions, have been the model's to judge since 1.0.0.
@@ -87,9 +87,9 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 
 | Practice | Status | Note |
 |---|---|---|
-| Clear sequential steps | adopted | Rule 2 puts order that matters into numbered steps under `## Steps`; each step names a stage and, where there is one, the condition for going on, never a count. |
+| Clear sequential steps | adopted | Rule 2: an order that matters stands in the sentence it governs, and as numbered steps where a text has a sequence of its own (`unknowns`, a task carried through). |
 | A checklist the model copies into its reply and ticks off | not used | The page suggests this for workflows that are especially complex. The longest sequence here, `unknowns` carrying a task through, spans many replies, and a ticked list in each of them would compete with the result. |
-| Go back to an earlier step when a check fails | covered where the check brings outside evidence | The independent-reviewer agent, and the labels blindspot and the scout attach to how each fact is known. A loop in which the model only rereads what it wrote brings no new evidence, so none is added. |
+| Go back to an earlier step when a check fails | covered where the check brings outside evidence | The independent-reviewer agent, and how each fact is known, which blindspot and the scout say of every finding. A loop in which the model only rereads what it wrote brings no new evidence, so none is added. |
 | Plan, validate, execute with a script | n/a | There are no scripts. |
 
 ### Descriptions
@@ -107,15 +107,15 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 | Only what the model does not already know | covered | Rules 6 and 17. |
 | No time-sensitive information | covered | No skill or agent text carries a date (`tests/test_portability.py` refuses a year in any of the thirteen). |
 | One term per concept | covered | Rule 9 gives each thing one name across all thirteen texts. |
-| One default rather than a menu | covered | Each text returns one stated thing; where the way is open it gives grounds, not a list of options. |
-| Concrete examples; templates only as strict as needed | covered | Examples stay short and are never taken from a case that judges the text (rule 6). Labels are fixed while layout is free. Only deviation-log has a template: its entry layout, shown in a code block and marked as a default. |
+| One default rather than a menu | covered | Each text returns one stated thing; where the way is open the model finds it. |
+| Concrete examples; templates only as strict as needed | covered | Examples stay short and are never taken from a case that judges the text (rule 6). No text holds a template: what an entry of the deviation record must say is one sentence. |
 
 ### Evaluation
 
 | Practice | Status | Note |
 |---|---|---|
 | At least three evaluations per skill | covered, with a limit | Every skill has single-turn cases in `evals/`, and nine have multi-turn cases too. All were written against the pre-1.0 texts, and the suite has not been run as a whole since. Which graders still judge a result: `evals/README.md`. The tasks and keys used to judge 1.0.0 are kept outside the repository (`docs/handoff.md`). |
-| A baseline without the skill | covered | `--arm` in `evals/run-manual.py`. It compares with and without the plugin, not one plugin version with another; the owner does not run comparisons between releases. A paired run for one change (rule 14) is a different thing: it sets the text before that change beside the text after it. |
+| A baseline without the skill | covered | `--arm` in `evals/run-manual.py`, and since 2026-12-26 the terms of rule 14's row for a text that is cut: the plain request, the released text and the new one side by side, on cases none of them was written from. The owner does not run comparisons between releases for their own sake. A paired run for one change (rule 14) is a different thing: it sets the text before that change beside the text after it. |
 | Claude A writes, Claude B uses, watch and refine | covered | What goes wrong is taken from runs of the text, read by someone other than its author (rule 14). |
 | Test with real usage | covered, with a limit | The owner's install checks on real surfaces are recorded in the handoff, the last of them on 1.0.0; they record that the plugin installs and its main skill starts, not use. |
 
@@ -124,7 +124,7 @@ A number is written only with the ground for it (rule 2). Counts the pre-1.0 tex
 The owner approved these six on 2026-12-22. Adding one needs the owner's word.
 
 - **Testing on Haiku and Sonnet.** The model policy above takes its place.
-- **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the grounds, as rule 10 says of bold. When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
+- **Stronger wording ("MUST filter") to make a rule stand out.** The page offers it as one possible refinement. Emphasis draws attention away from the rest, as rule 10 says of bold. When a condition is missed, it is moved next to what it conditions (rule 3) or its reason is added.
 - **Guard prose around fragile steps.** Rule 17: a user who needs enforcement builds it into their own harness.
 - **A checklist to copy and tick off.** For the reason under "Workflows and feedback loops".
 - **Gerund names** (`processing-pdfs`). The page only says "consider". The names are how users call the functions (`/unknowns:quiz`); renaming would break users' habits with no routing gain. (`tests/test_renamed_skills.py` keeps four retired names from returning and holds the three names they became; it does not pin the other eight.)
@@ -133,7 +133,7 @@ The owner approved these six on 2026-12-22. Adding one needs the owner's word.
 ## Checklist for a skill change
 
 1. Read `.claude/rules/skill-writing.md`, and grep `tests/` and `evals/` for any phrase the edit touches (rule 13): eval graders quote body sentences word for word.
-2. The body stays below 500 lines, needs no other file, and keeps the parts of rule 1. A new step needs an order that matters; a new ground needs to change what the model would do (rules 2 and 6).
+2. The body stays below 500 lines, needs no other file, and keeps the parts of rule 1. A sentence that is added says something the plain request was seen to miss (rule 6), and an order stands in the sentence it governs (rule 2).
 3. If the description changes, keep its gate word for word unless the gate is the thing being changed, stay within 200 characters with no XML tags (rule 18), and make the same change in `scripts/skill-descriptions.json`.
 4. Place each new condition, with its reason, at the sentence that makes what it conditions (rule 3).
 5. Run the commands in `AGENTS.md` ("Commands"); the unit tests run both eval runners' `--verify`.

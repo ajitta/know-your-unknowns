@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.2.0] - 2026-12-26
+
+### Changed
+
+- **Ten of the eleven skills and both agents have much shorter texts (2026-12-26; run beside the 1.1.4 texts and beside the same request without the plugin; the owner has not read a verdict or a quote of this study).** The eleven skills go from about 17,400 words to about 8,700, the two agents from about 3,300 to about 1,100. What claude-opus-5-6 does without being told is left out. interview keeps its text: two shorter ones were not preferred to it. Names, descriptions and the words that start a skill are unchanged. What you will notice:
+  - Replies open with the result or the finding. No line says which function was taken or that nothing was missing, and what is assumed, remembered or not known is said in the sentence it affects instead of in labels and tables.
+  - `unknowns` with a task reads what you point to and asks first, in one short message, what only you can know. It no longer sets out done criteria and limits for you to correct, and no longer reports a status for each.
+  - blindspot gives its findings in the first reply instead of asking first what you are sure of.
+  - teach-me answers first, briefly, and settles on one course once it knows your situation.
+  - prototypes asks what put you off in a version you drop, and takes two versions further when you are torn between them.
+  - brainstorm gives a list you can take in at one reading, with the few questions that would change it.
+  - reference ends in the thing itself, made for your place, instead of a plan for it; for something short a first draft comes with the reading.
+  - tweakable-plan shows the choices first and waits for your yes even on a small request.
+  - deviation-log puts first what you have to decide, and corrects the plan once you have settled a point.
+  - **quiz tells you of a fault in the work in its first reply** instead of holding it back until the grading, and answers each answer as it comes. This goes against an owner decision of 2026-12-02, which he can restore.
+  - buy-in's document can go out as it stands when an answer does not come in time: what is open is a sentence in it, not a blank.
+
+### Changed (developer-only)
+
+- **The rules for writing the texts follow the runs.** `.claude/rules/skill-writing.md`: rule 1 has two parts in place of four, rule 2 puts an order in the sentence it governs, rule 5 has one shared sentence for a request with no gap, rule 6 leaves out what the model does by itself, rule 9 says whose a thing is in ordinary words, and rule 14 has a row for how such a cut is judged. Rule 0's purpose is untouched; its description of `unknowns` follows the text. `IMPLEMENTATION_NOTES.md` 2026-12-26 gives a line for each, `docs/skill-authoring-guide.md` and `AGENTS.md` follow, and `evals/README.md` lists the graders that ask for something the texts no longer say. No grader was changed.
+
+### Checked (developer-only)
+
+- **What the texts add to the plain request (2026-12-26, claude-opus-5-6 at effort high, read by Claude and by GPT-6.2).** On 44 conversations the new texts were not written from, both readers together chose them over 1.1.4 in 48 of 88 readings and over the request without the plugin in 60; 1.1.4 was chosen over the plain request in 53. The new texts and 1.1.4 meet the key alike (361 and 362 of 404 items; plain 335). Four skills failed the terms there and were changed once; they were judged on 16 more conversations, and a variant of brainstorm that is not in the plugin on four. Eight readings a skill show no small difference. About $385. **Not finished:** GPT ran out of quota, so buy-in's repair has been read by Claude alone (chosen over 1.1.4 in 4 of 4, over the plain request in 3 of 4) and is undecided, the key items of the other repairs have one reader, and GPT has not reviewed the final wording. `IMPLEMENTATION_NOTES.md` 2026-12-26 has the table, the quotes and the limits.
+- **After the 1.1.4 tag (2026-12-26; no run with a model).** The release workflow passed. Both release assets' sha256 equal the zips committed at the tag (`know-your-unknowns.zip` `212e2f8c…`, `know-your-unknowns-openai.zip` `64a53e56…`). An install into an empty config from `ajitta/know-your-unknowns` and from `ajitta/claude-plugins` was tried by the session that released it; its result is not recorded here.
+
 ## [1.1.4] - 2026-12-25
 
 ### Changed
