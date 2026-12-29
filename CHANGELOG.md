@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+### Changed
+
+- **Eight of the eleven skills and both agents have much shorter texts (2026-12-26 to 2026-12-29; run beside the 1.1.4 texts and beside the same request without the plugin; the owner approved the release on the counts and has not said that he read a verdict or a quote).** The eight go from about 12,400 words to about 5,800, the two agents from about 3,300 to about 1,100. What claude-opus-5-6 does without being told is left out. **blindspot, buy-in and interview keep their 1.1.4 texts:** no shorter one passed. Names, descriptions and the words that start a skill are unchanged. What you will notice in the eight:
+  - Replies open with the result or the finding. No line says which function was taken or that nothing was missing, and what is assumed, remembered or not known is said in the sentence it affects instead of in labels and tables.
+  - `unknowns` with a task reads what you point to and asks first, in one short message, what only you can know. It no longer sets out done criteria and limits for you to correct, keeps no deviation record of its own and no longer reports a status for each. A small, clear request is done without questions and without advice on what you did not ask about.
+  - `unknowns` with several functions in a row shows you what each one brought, as a part of its own, before the next builds on it; after an interview that is what you settled, what you left open and what you did not answer.
+  - teach-me answers first, briefly, and settles on one course once it knows your situation.
+  - prototypes asks what put you off in a version you drop, takes two versions further when you are torn between them, and ends in the finished version instead of a list of requirements.
+  - brainstorm gives a list you can take in at one reading, with the few questions that would change it. It still recommends nothing before you pick, but answers if you ask which it would take.
+  - reference ends in the thing itself, made for your place, instead of a plan for it; for something short a first draft comes with the reading.
+  - tweakable-plan shows the choices first and waits for your yes even on a small request.
+  - deviation-log puts first what you have to decide, and corrects the plan once you have settled a point. An entry gives the reason for the course taken and no longer the options that were turned down.
+  - **quiz tells you of a fault in the work in its first reply** instead of holding it back until the grading, and answers each answer as it comes. This replaces an owner decision of 2026-12-02; he approved it on 2026-12-29.
+
+### Changed (developer-only)
+
+- **The rules for writing the texts follow the runs.** `.claude/rules/skill-writing.md`: rule 1 has two parts in place of four, rule 2 puts an order in the sentence it governs, rule 5 has one shared sentence for a request with no gap, rule 6 leaves out what the model does by itself, rule 9 says whose a thing is in ordinary words, and rule 14 has a row for how such a cut is judged. The three texts of 1.1.4 keep the older form. Rule 0's purpose is untouched; its description of `unknowns` follows the text. `IMPLEMENTATION_NOTES.md` 2026-12-26 gives a line for each, `docs/skill-authoring-guide.md` and `AGENTS.md` follow, and `evals/README.md` lists the 58 scored graders that ask for something the new texts no longer say. No grader was changed.
+
+### Checked (developer-only)
+
+- **What the texts add to the plain request (claude-opus-5-6 at effort high, read by Claude and by GPT-6.2).** Each of the eight was judged on four conversations it was not written from, read by both: together they were chosen over 1.1.4 in 45 of 64 readings and over the request without the plugin in 46; 1.1.4 was chosen over the plain request in 36. Key items met: new 283, 1.1.4 285, plain 267 of 298. Eight readings a skill show no small difference. **quiz and tweakable-plan meet one key item fewer than the plain request and pass only by an allowance of one in twenty, which was added after the first drafts had been read and which the owner accepted on 2026-12-29.** buy-in's short text was chosen over 1.1.4 in 4 of 8 and over the plain request in 3 of 8, interview's in 4 and 4; blindspot's passed the choice (5 and 6 of 8) and missed a line set for it beforehand by one run. The new texts were not compared with a plain request that has one more sentence, which had beaten 1.1.4 by 30 to 17 on the first conversations. 867 runs, about $500. `IMPLEMENTATION_NOTES.md` 2026-12-26 has the table, the quotes and the limits.
+- **After the 1.1.4 tag (2026-12-26; no run with a model).** The release workflow passed. Both release assets' sha256 equal the zips committed at the tag (`know-your-unknowns.zip` `212e2f8c…`, `know-your-unknowns-openai.zip` `64a53e56…`). An install into an empty config from `ajitta/know-your-unknowns` and from `ajitta/claude-plugins` was tried by the session that released it; its result is not recorded here.
+
 ## [1.1.4] - 2026-12-25
 
 ### Changed
