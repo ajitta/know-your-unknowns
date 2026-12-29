@@ -4,7 +4,9 @@
 
 ## [2026-12-26] The texts cut to what the model does not do by itself: 1.2.0
 
-**What was asked.** The owner's words: "이미 opus 5.6이 이미 알고 잘하는 것들을 고려해서 해" and "unknowns communicative. 스킬도 마찬가지로 처리해저". That these ask for the skill texts to be held against the plain request and cut is the coordinating session's reading. **He has not read a verdict or a quote of this study.** Rule 14 has him read each verdict against its quotes before a text is kept for release; the quotes below are there for that, and until he has, the verdicts are the session's. Merging, tagging and releasing were not approved with it. The work was finished on 2026-12-29; this entry gives the state of that day.
+**What was asked.** The owner's words: "이미 opus 5.6이 이미 알고 잘하는 것들을 고려해서 해" and "unknowns communicative. 스킬도 마찬가지로 처리해저". That these ask for the skill texts to be held against the plain request and cut is the coordinating session's reading. Rule 14 has him read each verdict against its quotes before a text is kept for release; the quotes below are there for that, and until he has, the verdicts are the session's. Merging, tagging and releasing were not approved with it. The work was finished on 2026-12-29; this entry gives the state of that day.
+
+**The owner's word on the result.** "모두 추천대로", 2026-12-29, to three questions of the coordinating session, one of them on this version. The proposal it approved, in the session's words: merge and release 1.2.0 as it is, and with it the allowance of one key item in twenty, quiz telling a fault in its first reply, and most of the sentences that give grounds left out. The message gave the counts for the eight together, said that the evidence for quiz is the weakest (Claude's reader chose the new text four times of four, GPT's once), named the allowance as added after the drafts had been read, and offered to keep quiz at 1.1.4 instead. It linked this entry and said that an approval without reading would be recorded as one. **He did not say that he read a verdict or a quote,** so the verdicts stay the session's.
 
 **What ships.** New texts for eight skills (`unknowns`, brainstorm, deviation-log, prototypes, quiz, reference, teach-me, tweakable-plan) and for both agents. blindspot, buy-in and interview keep their 1.1.4 texts, because no short text for them passed.
 
@@ -12,7 +14,7 @@
 
 **The terms.** A new text goes in if, on conversations it was not written from and with both readers counted together, it is chosen over the 1.1.4 text in more than half of the readings, is at least level with the plain request, meets no more than one key item in twenty fewer than the plain request, and keeps the three promises written for the skill no worse than the 1.1.4 text (Claude read the promises alone). A line set beforehand for one skill counts with these. Otherwise the 1.1.4 text stays.
 
-- **The allowance came late.** Before the first run the terms said "key not below plain". The allowance of one item in twenty was added at 02:00 on 2026-12-26, after the first drafts had been read on the 47 conversations and before any run on the new ones was read. **quiz (35 against 36 of 40) and tweakable-plan (29 against 30 of 30) pass only with it.** The owner decides whether it stands; without it both get their 1.1.4 texts back.
+- **The allowance came late.** Before the first run the terms said "key not below plain". The allowance of one item in twenty was added at 02:00 on 2026-12-26, after the first drafts had been read on the 47 conversations and before any run on the new ones was read. **quiz (35 against 36 of 40) and tweakable-plan (29 against 30 of 30) pass only with it.** The owner let it stand on 2026-12-29; without it both would have their 1.1.4 texts back.
 - **The one repair** was added after Claude's choices on the 44 were in and before GPT had read any: a skill that failed gets a single change, for a cause seen in two conversations or more, and is judged on four new conversations.
 - **On 2026-12-26 at 06:30,** after a session that took no part had checked the draft (eleven findings, all of which held), blindspot, buy-in and `unknowns` were changed again and had to be judged again on four new conversations each, with no repair after that.
 
@@ -88,7 +90,7 @@ By every count the two are close. The rule keeps 1.1.4; the owner may choose oth
 - **So `unknowns` was judged word for word as it ships, and so were the files of quiz, reference and teach-me. brainstorm, deviation-log, prototypes and tweakable-plan got one to three sentences after their verdict,** each run on its own case only and not compared with the other texts again. All seven were judged together with an earlier `unknowns`, whose sentences on several functions in a row and on a task have changed since; what it says about a single function called by name has not.
 - The agents' texts were run in eight cases, once each, beside older runs from another day, six with the plugin as of 1.1.3 and two as of 1.1.4 (both agents' texts are the same in the two). An agent started in six of them, and Claude, the only reader, chose the new one in 7 of 8.
 
-**Decisions of the owner that these texts go against.** Each is his to take back; the sentence to restore is in 1.1.4.
+**Decisions of the owner that these texts go against.** He approved both on 2026-12-29 (above). Should he want either back, the sentence to restore is in 1.1.4.
 
 - quiz "는 결함 보류와 그 선택 제시를 유지하고" (2026-12-02). The short quiz tells a fault in its first reply. The 1.1.4 text held one back in three of the first four conversations and in one of the four it was judged on, and each time it said so, told the user not to use the work yet and offered to tell at once. The first three replies, whole on this point:
   - "**Hold off on presenting this until we've done the grading.** I found something in the work, and naming it now would give away an answer. If you want it straight away, say "stop" and I'll tell you."
@@ -108,7 +110,7 @@ By every count the two are close. The rule keeps 1.1.4; the owner may choose oth
 - 5: one shared sentence in place of a paragraph, and no line that says no gap was found.
 - 6: what the model does without the text is not written; a guess at a fault is a case to run, not a sentence.
 - 9: whose a thing is and how it is known is said in ordinary words, not by a set of labels; the list of shared sentences is new.
-- 14: a row for a text cut on this ground, with the terms above and the history of the allowance. The owner has not been asked about them.
+- 14: a row for a text cut on this ground, with the terms above and the history of the allowance. The owner approved the allowance on 2026-12-29; the other terms were not put to him one by one.
 
 **Faults known from 1.1.4, looked at again** on the cases that had shown them, three runs each. Only saved readings by both readers are counted, with a third reading where they differ.
 
