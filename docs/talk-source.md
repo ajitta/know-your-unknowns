@@ -233,8 +233,9 @@ agent can read, keeping the loop short.
 
 Since 1.0.0 the skill texts state what each technique returns and fix no counts or
 categories. From 1.1.0 to 1.1.4 they also gave steps under `## Steps` and grounds for
-judging how; since 1.2.0 a text says what the user is after, where to look that the model
-does not look by itself, and what the user gets.
+judging how; since 1.2.0 eight of the eleven say what the user is after, where to look
+that the model does not look by itself, and what the user gets (blindspot, buy-in and
+interview keep the older form).
 Where an entry below names a fixed step, a count, a fixed list of categories or a fixed
 format, it describes the texts up to 0.17.0. Later texts keep the idea as a ground for
 judgment or as part of what is returned, not the fixed form: reference reads each part

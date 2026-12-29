@@ -26,7 +26,7 @@ The page's per-model questions, as they apply here:
 
 | The page asks | Here |
 |---|---|
-| Opus: does the skill avoid over-explaining? | Each sentence is held against the plain request: what the model does without the text is not written into it (rule 6). The texts were cut to that on 2026-12-26, from about 17,400 words to about 8,700 (interview keeps its text of 1.1.4), on runs beside the plain request and the released texts (`IMPLEMENTATION_NOTES.md`). |
+| Opus: does the skill avoid over-explaining? | Each sentence is held against the plain request: what the model does without the text is not written into it (rule 6). Eight of the eleven texts were cut to that on 2026-12-26, from about 12,400 words to about 5,800 (blindspot, buy-in and interview keep their texts of 1.1.4), on runs beside the plain request and the released texts (`IMPLEMENTATION_NOTES.md`). |
 | Haiku: is there enough guidance? | Not a question for the one model named here. When a run goes wrong, ask what the model was missing and change that once, at its cause (rule 15). |
 | Sonnet: is it clear and efficient? | Answered by the two rows above. |
 
@@ -46,7 +46,7 @@ Each practice has a status: **covered** (a rule or check here already does it), 
 | `name` free of the reserved words `anthropic` and `claude` | covered | `tools/package.py`; the name pattern already rules out XML tags |
 | `description` 1 to 1,024 characters | covered | `tools/package.py`. The repository's own ceiling is 200 characters (rule 18), which `tests/test_portability.py` and `tests/test_skill_descriptions.py` enforce. |
 | `description` without XML tags | covered | The packager refuses `<` and `>` in it |
-| `SKILL.md` body under 500 lines | covered | `tools/package.py` (`SKILL_BODY_MAX_LINES`). Bodies are far below the limit (the longest, `unknowns`, about 55 lines with its frontmatter, one line per paragraph or list item). |
+| `SKILL.md` body under 500 lines | covered | `tools/package.py` (`SKILL_BODY_MAX_LINES`). Bodies are far below the limit (the longest, blindspot, 96 lines with its frontmatter, one line per paragraph or list item). |
 | Claude Code cuts `description` plus `when_to_use` at 1,536 characters | covered | The 1,024 limit is already tighter. |
 
 ### Structure
@@ -77,7 +77,7 @@ The page sets freedom by how fragile and how variable a task is. The tasks here 
 | Freedom | Covers | Written as |
 |---|---|---|
 | High | How the work is done: the search, the number and form of questions, the spread of candidates, the function `unknowns` picks | The model decides; the text says where to look that it does not look by itself. |
-| Medium, ordered | Order where it matters: the findings in the first reply, the versions before the questions, a fault in the work before the quiz | In the sentence it governs; numbered only in `unknowns` for a task carried through (rule 2). |
+| Medium, ordered | Order where it matters: the list in the first reply, the versions before the questions, a fault in the work before the quiz | In the sentence it governs; numbered in `unknowns` for a task carried through (rule 2) and in the three texts that keep the form of 1.1.4. |
 | Medium | What is returned: whose a thing is and how it is known, said in ordinary words; what a prompt or plan must carry | Conditions under `## What the user gets`, on the sentence that produces each thing (rule 3). |
 | Low | The gate of each description | One exact sentence, pinned by a test (rule 18). |
 

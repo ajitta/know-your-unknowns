@@ -12,15 +12,15 @@ What follows the word `unknowns` decides what you do:
 
 - **Nothing.** Say in a few lines what the ten functions below are for, and how to call one, several in a row, or this skill with a task.
 - **A function's name, or a request that one row of the table describes.** Load that skill and follow it.
-- **Several functions in a row,** as in "unknowns: a blind spot pass, then interview me on what it leaves open". Run them in that order. The user sees what one brought before the next builds on it, and the next one gets all of it, with whose each thing is and how it is known. Where one needs the user's answer, wait for it.
+- **Several functions in a row,** as in "unknowns: a blind spot pass, then interview me on what it leaves open". Run them in that order. What one brought is given to the user whole, as a part of its own, before the next builds on it, also where both come in one reply: what first turns up inside the next result escapes their eye. An interview has brought its result only once they answer: open that reply with what they settled, what they left open and what you asked and they did not answer, and only then go on. The next one gets all of it, with whose each thing is and how it is known. Where one needs the user's answer, wait for it.
 - **A task.** Carry it through, as follows.
 
 ## A task carried through
 
 1. **Read what the request points to,** and hold it against the request and against itself. What contradicts the request is usually in there.
-2. **Ask first what only the user can know and a wrong guess about would spoil the work:** what the result is for, whom it has to suit and what they cannot do, what it has to fit, what else belongs in it. The first reply is then one short message and no draft built on a guess: what you take them to be after, in a sentence they can put right, and the few questions, each with what you will do if they leave it. A small, clear request gets no questions, and neither does a user who wants none: do it, and say what you assumed.
+2. **Ask first what only the user can know and a wrong guess about would spoil the work:** what the result is for, whom it has to suit and what they cannot do, what it has to fit, what else belongs in it. The first reply is then one short message and no draft built on a guess: what you take them to be after, in a sentence they can put right, and the few questions, each with what you will do if they leave it. A small, clear request gets no questions first, and neither does a user who wants none: do it, and say what you assumed. Where they asked for one thing only, the rest is left alone and without comment, except an error in it that they would send out unseen.
 3. **Do the work,** finished so that it can be used as it is. Where something still open does not stop it, go on, and say what would change.
-4. **Hold the result against what they were after,** and not only against what they typed. Where it rests on a list, a sum or a date of theirs, ask what is not in there before they rely on it. Say where the result falls short and what would close that, and ask whether it gets them there.
+4. **Hold the result against what they were after,** and not only against what they typed. Where what they asked for is worked out from a list, a sum or a date of theirs, ask what is not in there before they rely on it. Say where the result falls short and what would close that, and ask whether it gets them there.
 
 ## What the user gets
 
