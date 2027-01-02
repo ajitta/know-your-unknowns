@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed (developer-only)
+
+- **Four open items of the handoff closed (2027-01-02, owner's word; no run, no shipped file changed).** blindspot keeps its 1.1.4 text; a sentence on how an agent's finding is passed on and a wording on the time of a long shot in brainstorm are not put in; the condition on starting an agent stays worded as it is in four skills. The two faults behind them stay on the handoff's list. Its branch section names six merged remote branches that are not in its table, and one branch in the table that was not found. `IMPLEMENTATION_NOTES.md` 2027-01-02.
+
 ### Checked (developer-only)
 
 - **After the 1.2.0 tag (2026-12-29; no run with a model).** The tag is annotated, stands on the merge commit of #111 and is the text of the release. The release workflow passed. Both release assets' sha256 equal the zips committed at the tag (`know-your-unknowns.zip` `41d7df22…`, `know-your-unknowns-openai.zip` `7a58c701…`). An install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gives 1.2.0 with 11 skills and 2 agents, and the installed folder equals `plugins/unknowns/` file for file apart from the CLI's own `.in_use` marker.
